@@ -1,0 +1,45 @@
+from typing import ClassVar
+
+from .. import catalog
+from . import bases
+
+
+class TestLinear(bases.DarkAgesTestBase):
+    options: ClassVar = {"chapter_order": "linear"}
+
+    def test_shrine_budget(self) -> None:
+        self.collect(self.multiworld.itempool)
+        for unit, packs in catalog.currencies.items():
+            with self.subTest(currency=unit):
+                levels = [level for level in catalog.shop_checks if level["currency"] == unit]
+                amounts = {pack["name"]: pack["amount"] for pack in packs}
+                coins = self.get_items_by_name(amounts)
+                self.assertEqual(sum(amounts[item.name] for item in coins), sum(level["cost"] for level in levels))
+                self.assertTrue(all(self.can_reach_location(level["name"]) for level in levels))
+                self.remove(coins[0])
+                self.assertFalse(any(self.can_reach_location(level["name"]) for level in levels))
+                self.collect(coins[0])
+
+
+class TestChapterAccess(bases.DarkAgesTestBase):
+    options: ClassVar = {
+        "chapter_order": "chapter_access", "goal_chapter_as_item": True,
+        "death_link": True, "death_link_mode": "hardcore",
+    }
+
+    def test_public_ids(self) -> None:
+        for item_id, location_id, item, location in (
+            (51000052, 51101002, "Life Sigil", "Hebeth - Shrine Tutorial Medium Gold 01"),
+            (51000061, 51100001, "500 Gold", "Village of Khalim - Imp Toy"),
+            (51000101, 51102001, "Combat Shotgun Upgrade 1", "Sentinel Shrine - Combat Shotgun 1"),
+            (51000083, 51102101, "Barrier Core Access", "Mastery Challenge - Combat Shotgun"),
+        ):
+            self.assertEqual(self.get_item_by_name(item).code, item_id)
+            self.assertEqual(self.world.get_location(location).address, location_id)
+        self.assertFalse(self.can_reach_region("Barrier Core"))
+        self.collect_by_name("Barrier Core Access")
+        self.assertTrue(self.can_reach_region("Barrier Core"))
+
+
+class TestRandomOrder(bases.DarkAgesTestBase):
+    options: ClassVar = {"chapter_order": "random_order"}

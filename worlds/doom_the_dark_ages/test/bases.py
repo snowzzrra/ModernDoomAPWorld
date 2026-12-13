@@ -1,0 +1,52 @@
+from test.bases import WorldTestBase
+
+from .. import DoomTheDarkAgesWorld, catalog
+
+
+class DarkAgesTestBase(WorldTestBase):
+    game = catalog.GAME
+    world: DoomTheDarkAgesWorld
+
+    def setUp(self) -> None:
+        self.world_setup(seed=2)
+
+    def test_empty_state_can_reach_something(self) -> None:
+        reachable = self.multiworld.get_reachable_locations(self.multiworld.state, self.player)
+        self.assertTrue(any(location.address is not None for location in reachable))
+
+    def test_slot_data(self) -> None:
+        slot = self.world.fill_slot_data()
+        self.assertEqual(set(slot), {
+            "world_version", "campaign", "chapter_order", "chapters", "starting_chapters",
+            "goal_chapter_as_item", "loadout", "death_link", "death_link_mode",
+        })
+        self.assertEqual(slot["world_version"], self.world.world_version.as_simple_string())
+        self.assertEqual(slot["campaign"], catalog.campaign["key"])
+        self.assertEqual(slot["chapter_order"], self.options["chapter_order"])
+        self.assertIs(slot["goal_chapter_as_item"], self.options.get("goal_chapter_as_item", False))
+        self.assertIs(slot["death_link"], self.options.get("death_link", False))
+        self.assertEqual(slot["death_link_mode"], self.options.get("death_link_mode", "soft"))
+
+        route = slot["chapters"]
+        regions = {ch["number"]: self.world.get_region(ch["name"]) for ch in catalog.chapters}
+        self.assertCountEqual(route, regions)
+        self.assertEqual(route[-1], catalog.chapters[-1]["number"])
+        state = self.multiworld.state
+        starts = [n for n, region in regions.items() if region.can_reach(state)]
+        self.assertCountEqual(slot["starting_chapters"], starts)
+        if slot["chapter_order"] == "linear":
+            self.assertEqual(route, sorted(route))
+        if slot["chapter_order"] != "chapter_access":
+            self.assertEqual(slot["starting_chapters"], route[:1])
+            for index, chapter in enumerate(route):
+                self.assertFalse(self.multiworld.has_beaten_game(state, self.player))
+                self.assertEqual([n for n in route[index:] if regions[n].can_reach(state)], [chapter])
+                state.sweep_for_advancements(regions[chapter].locations)
+            self.assertTrue(self.multiworld.has_beaten_game(state, self.player))
+
+        initial = self.multiworld.precollected_items[self.player]
+        self.assertCountEqual(slot["loadout"], [item.code for item in initial])
+        weapon, melee, shield = (self.world.item_id_to_name[code] for code in slot["loadout"])
+        self.assertIn(weapon, catalog.starters)
+        self.assertIn(melee, catalog.melees)
+        self.assertEqual(shield, catalog.shield)
