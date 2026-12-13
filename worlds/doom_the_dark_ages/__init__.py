@@ -1,0 +1,158 @@
+from collections import Counter
+from typing import Any
+
+from BaseClasses import Item, ItemClassification, Location, Region, Tutorial
+from Options import OptionError
+from worlds.AutoWorld import WebWorld, World
+
+from . import catalog, rules
+from .options import DarkAgesOptions, option_groups, presets
+
+GAME = "DOOM: The Dark Ages"
+
+
+class DarkAgesItem(Item):
+    game = GAME
+
+
+class DarkAgesLocation(Location):
+    game = GAME
+
+
+class DoomTheDarkAgesWeb(WebWorld):
+    theme = "partyTime"
+    tutorials = [Tutorial(
+        "Multiworld Setup Guide",
+        "Set up The Dark Archipelago, generate a campaign and join a room.",
+        "English", "setup_en.md", "setup/en", ["The Dark Archipelago"],
+    )]
+    option_groups = option_groups
+    options_presets = presets
+
+
+class DoomTheDarkAgesWorld(World):
+    """Explore the Sentinel homeworld, trade at the Shrine and defend the Barrier Core."""
+
+    game = GAME
+    web = DoomTheDarkAgesWeb()
+    options_dataclass = DarkAgesOptions
+    options: DarkAgesOptions
+    topology_present = True
+    required_client_version = (0, 6, 7)
+    item_name_to_id = {name: item["id"] for name, item in catalog.items.items()}
+    location_name_to_id = {name: loc["id"] for name, loc in catalog.locations.items()}
+    item_name_groups = dict(catalog.item_groups)
+    location_name_groups = dict(catalog.location_groups)
+
+    def generate_early(self) -> None:
+        order = self.options.chapter_order
+        self.individual_access = order == "chapter_access"
+        self.goal_as_item = self.individual_access and bool(self.options.goal_chapter_as_item)
+        count = min(self.options.chapter_count.value, len(catalog.chapters))
+        available = catalog.chapters[:-1]
+        goal = catalog.chapters[-1]
+        selected = self.random.sample(available, count - 1)
+        if not any(ch.get("shrines") for ch in selected):
+            selected[0] = self.random.choice([ch for ch in available if ch.get("shrines")])
+        if order != "random_order":
+            selected.sort(key=lambda chapter: chapter["number"])
+        self.route = [*selected, goal]
+        self.starts = selected[:1]
+        self.locked: list[catalog.Chapter] = []
+        if self.individual_access:
+            self.starts = self.random.sample(selected, min(self.options.starting_chapters.value, len(selected)))
+            self.locked = [ch for ch in selected if ch not in self.starts]
+            if self.goal_as_item:
+                self.locked.append(goal)
+
+        initial = self.options.start_inventory.value
+        for name, count in initial.items():
+            action = catalog.items[name]["action"]
+            if action == "chapter_access":
+                raise OptionError(f"{self.player_name}: use Starting Chapters instead of putting {name} in start_inventory.")
+            if count > 1 and action not in {"ammo", "currency", "life_sigil"}:
+                raise OptionError(f"{self.player_name}: {name} can only be granted once.")
+
+        self.loadout = [self.random.choice(catalog.starters), self.random.choice(catalog.melees), catalog.shield]
+        for name in self.loadout:
+            if not initial.get(name):
+                self.multiworld.push_precollected(self.create_item(name))
+
+    def create_regions(self) -> None:
+        def region(name: str, checks: list[catalog.Check]) -> Region:
+            result = Region(name, self.player, self.multiworld)
+            result.add_locations({check["name"]: check["id"] for check in checks}, DarkAgesLocation)
+            self.multiworld.regions.append(result)
+            return result
+
+        menu = region(self.origin_region_name, [])
+        shrine = region("Sentinel Shrine", catalog.shop_checks)
+        challenges = region("Mastery Challenges", catalog.masteries)
+        for chapter in self.route:
+            area = region(chapter["name"], chapter["locations"])
+            menu.connect(area, chapter["access"]["name"])
+            if chapter.get("shrines"):
+                area.connect(shrine)
+            if chapter.get("slayer"):
+                area.connect(challenges)
+            event = rules.cleared(chapter)
+            finish = DarkAgesLocation(self.player, event, None, area)
+            finish.place_locked_item(DarkAgesItem(event, ItemClassification.progression, None, self.player))
+            area.locations.append(finish)
+
+    def create_item(self, name: str) -> DarkAgesItem:
+        if name in catalog.progression:
+            classification = ItemClassification.progression
+        elif name == catalog.filler:
+            classification = ItemClassification.filler
+        else:
+            classification = ItemClassification.useful
+        return DarkAgesItem(name, classification, self.item_name_to_id[name], self.player)
+
+    def get_filler_item_name(self) -> str:
+        return catalog.filler
+
+    def create_items(self) -> None:
+        initial = Counter(item.name for item in self.multiworld.precollected_items[self.player])
+        pool = Counter(it["name"] for it in catalog.campaign["items"]
+                       if it["action"] in {"weapon", "melee", "shield", "shield_ability", "rune"})
+        pool.update(level["upgrade"]["name"] for level in catalog.shop_checks)
+        pool.update(ch["access"]["name"] for ch in self.locked)
+        for chapter in self.route:
+            for check in chapter["locations"]:
+                if reward := check.get("reward"):
+                    if catalog.items[reward]["action"] in {"life_sigil", "essence", "secret_key"}:
+                        pool[reward] += 1
+        pool -= initial
+
+        for unit, packs in catalog.currencies.items():
+            credit = sum(initial[pack["name"]] * pack["amount"] for pack in packs)
+            remaining = max(0, catalog.budget[unit] - credit)
+            for pack in sorted(packs, key=lambda p: -p["amount"]):
+                count, remaining = divmod(remaining, pack["amount"])
+                pool[pack["name"]] += count
+            if remaining:
+                raise OptionError(f"{self.player_name}: cannot supply the remaining {remaining} {unit} for the Shrine.")
+
+        slots = len(self.multiworld.get_unfilled_locations(self.player))
+        if pool.total() > slots:
+            raise OptionError(f"{self.player_name}: {pool.total()} items need {slots} available checks. "
+                              "Increase Chapter Count or reduce the starting inventory's small currency packs.")
+        pool[self.get_filler_item_name()] += slots - pool.total()
+        self.multiworld.itempool.extend(self.create_item(name) for name in pool.elements())
+
+    def set_rules(self) -> None:
+        rules.set_rules(self)
+
+    def fill_slot_data(self) -> dict[str, Any]:
+        return {
+            "world_version": self.world_version.as_simple_string(),
+            "campaign": catalog.campaign["key"],
+            "chapter_order": self.options.chapter_order.current_key,
+            "chapters": [chapter["number"] for chapter in self.route],
+            "starting_chapters": [chapter["number"] for chapter in self.starts],
+            "goal_chapter_as_item": self.goal_as_item,
+            "loadout": [self.item_name_to_id[name] for name in self.loadout],
+            "death_link": bool(self.options.death_link),
+            "death_link_mode": self.options.death_link_mode.current_key,
+        }

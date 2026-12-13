@@ -1,0 +1,134 @@
+import json
+from collections import Counter, defaultdict
+from importlib.resources import files
+from typing import NotRequired, TypedDict
+
+
+class Entry(TypedDict):
+    id: int
+    name: str
+
+
+class ItemData(Entry):
+    action: str
+    starter: NotRequired[bool]
+    requires: NotRequired[list[str]]
+
+
+class Pack(ItemData):
+    amount: int
+
+
+class Currency(TypedDict):
+    name: str
+    packs: list[Pack]
+
+
+class Check(Entry):
+    category: str
+    reward: NotRequired[str]
+    requires: NotRequired[list[str]]
+    physical: NotRequired[dict[str, int]]
+    collect: NotRequired[dict[str, int]]
+    needs_secret_key: NotRequired[bool]
+
+
+class Level(Check):
+    currency: str
+    cost: int
+    upgrade: ItemData
+
+
+class Tree(TypedDict):
+    base: str
+    levels: list[Level]
+    mastery: NotRequired[Check]
+
+
+class Chapter(TypedDict):
+    number: int
+    name: str
+    access: ItemData
+    locations: list[Check]
+    shrines: NotRequired[list[str]]
+
+
+class Campaign(TypedDict):
+    key: str
+    published_through: int
+    items: list[ItemData]
+    currencies: list[Currency]
+    chapters: list[Chapter]
+    shop: list[Tree]
+
+
+def resource(name: str) -> bytes:
+    return files(__package__).joinpath(name).read_bytes()
+
+
+campaigns: list[Campaign] = json.loads(resource("catalog.json"))["campaigns"]
+campaign = next(c for c in campaigns if c["key"] == "campaign/main")
+chapters = [c for c in campaign["chapters"] if c["number"] <= campaign["published_through"]]
+currencies = {currency["name"]: currency["packs"] for currency in campaign["currencies"]}
+budget: Counter[str] = Counter()
+items: dict[str, ItemData] = {it["name"]: it for it in campaign["items"]}
+locations: dict[str, Check] = {}
+location_groups: dict[str, set[str]] = defaultdict(set)
+shop_checks: list[Level] = []
+masteries: list[Check] = []
+requirements: dict[str, set[str]] = {}
+
+
+def required_items(names: list[str]) -> set[str]:
+    result = set(names)
+    for name in names:
+        if deps := items[name].get("requires"):
+            result.update(required_items(deps))
+    return result
+
+
+for packs in currencies.values():
+    items.update((pack["name"], pack) for pack in packs)
+
+for chapter in chapters:
+    access = chapter["access"]
+    items[access["name"]] = access
+    for check in chapter["locations"]:
+        name = check["name"]
+        locations[name] = check
+        location_groups[chapter["name"]].add(name)
+        deps = check.get("requires", []).copy()
+        if check.get("needs_secret_key"):
+            deps.extend(source["reward"] for source in chapter["locations"] if source["category"] == "Secret Key")
+        requirements[name] = required_items(deps)
+
+for tree in campaign["shop"]:
+    for level in tree["levels"]:
+        upgrade = level["upgrade"]
+        items[upgrade["name"]] = upgrade
+        locations[level["name"]] = level
+        shop_checks.append(level)
+        budget[level["currency"]] += level["cost"]
+    if mastery := tree.get("mastery"):
+        masteries.append(mastery)
+        locations[mastery["name"]] = mastery
+        requirements[mastery["name"]] = required_items([
+            tree["base"], tree["levels"][-1]["upgrade"]["name"], *mastery.get("requires", [])
+        ])
+
+for check in locations.values():
+    location_groups[check["category"]].add(check["name"])
+
+item_groups: dict[str, set[str]] = defaultdict(set)
+for name, data in items.items():
+    item_groups[data["action"].replace("_", " ").title() + " Items"].add(name)
+
+progression = {tree["base"] for tree in campaign["shop"]}
+for required in requirements.values():
+    progression.update(required)
+progression.update(name for name, it in items.items() if it["action"] in {"currency", "chapter_access"})
+
+starters = [it["name"] for it in campaign["items"] if it.get("starter")]
+melees = [it["name"] for it in campaign["items"] if it["action"] == "melee"]
+shield, = (it["name"] for it in campaign["items"] if it["action"] == "shield")
+filler, = (it["name"] for it in campaign["items"] if it["action"] == "ammo")
