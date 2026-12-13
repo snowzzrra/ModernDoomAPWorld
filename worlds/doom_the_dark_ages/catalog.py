@@ -3,6 +3,8 @@ from collections import Counter, defaultdict
 from importlib.resources import files
 from typing import NotRequired, TypedDict
 
+GAME = "DOOM: The Dark Ages"
+
 
 class Entry(TypedDict):
     id: int
@@ -50,6 +52,7 @@ class Chapter(TypedDict):
     name: str
     access: ItemData
     locations: list[Check]
+    slayer: NotRequired[bool]
     shrines: NotRequired[list[str]]
 
 
@@ -62,11 +65,7 @@ class Campaign(TypedDict):
     shop: list[Tree]
 
 
-def resource(name: str) -> bytes:
-    return files(__package__).joinpath(name).read_bytes()
-
-
-campaigns: list[Campaign] = json.loads(resource("catalog.json"))["campaigns"]
+campaigns: list[Campaign] = json.loads(files(__package__).joinpath("catalog.json").read_bytes())["campaigns"]
 campaign = next(c for c in campaigns if c["key"] == "campaign/main")
 chapters = [c for c in campaign["chapters"] if c["number"] <= campaign["published_through"]]
 currencies = {currency["name"]: currency["packs"] for currency in campaign["currencies"]}
@@ -97,7 +96,7 @@ for chapter in chapters:
         name = check["name"]
         locations[name] = check
         location_groups[chapter["name"]].add(name)
-        deps = check.get("requires", []).copy()
+        deps = list(check.get("requires", []))
         if check.get("needs_secret_key"):
             deps.extend(source["reward"] for source in chapter["locations"] if source["category"] == "Secret Key")
         requirements[name] = required_items(deps)
@@ -112,18 +111,18 @@ for tree in campaign["shop"]:
     if mastery := tree.get("mastery"):
         masteries.append(mastery)
         locations[mastery["name"]] = mastery
-        requirements[mastery["name"]] = required_items([
-            tree["base"], tree["levels"][-1]["upgrade"]["name"], *mastery.get("requires", [])
-        ])
+        requirements[mastery["name"]] = required_items(
+            [tree["base"], tree["levels"][-1]["upgrade"]["name"], *mastery.get("requires", [])]
+        )
 
 for check in locations.values():
     location_groups[check["category"]].add(check["name"])
 
 item_groups: dict[str, set[str]] = defaultdict(set)
 for name, data in items.items():
-    item_groups[data["action"].replace("_", " ").title() + " Items"].add(name)
+    item_groups[f"{data['action'].replace('_', ' ').title()} Items"].add(name)
 
-progression = {tree["base"] for tree in campaign["shop"]}
+progression = required_items([tree["base"] for tree in campaign["shop"]])
 for required in requirements.values():
     progression.update(required)
 progression.update(name for name, it in items.items() if it["action"] in {"currency", "chapter_access"})

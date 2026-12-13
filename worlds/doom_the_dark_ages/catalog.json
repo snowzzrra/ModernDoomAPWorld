@@ -189,7 +189,7 @@
               "name": "Hebeth - Blue UAC Key",
               "category": "Story Key",
               "entity": "s1_facility_v2_game_target_relay_keycard_pickedup",
-              "event": "Activate on Complete",
+              "event": "activate on start",
               "local": "map_objects/keycard/uac_blue",
               "source": "s1_facility_v2_game_________info_logic_keycard______109482278"
             },
@@ -558,7 +558,7 @@
             "quest": "quest_unlockable_weapon_rail_spike_gun_blackjack_mastery",
             "stat": "STAT_WEAPON_RAILSPIKE_SHREDDER_MASTERY_HIT",
             "threshold": 100,
-            "requires": ["Shredder Upgrade 1"]
+            "requires": ["Shredder Upgrade 1", "Shield Throw"]
           }
         },
         {
@@ -645,7 +645,7 @@
             "quest": "quest_unlockable_weapon_plasma_rifle_accelerator_mastery",
             "stat": "STAT_WEAPON_PLASMA_ACCELERATOR_MASTERY_HIT",
             "threshold": 1000,
-            "requires": ["Accelerator Upgrade 3"]
+            "requires": ["Accelerator Upgrade 1", "Accelerator Upgrade 3"]
           }
         },
         {
@@ -1001,6 +1001,7 @@
         },
         {
           "base": "Holy Swarm",
+          "prerequisite_quest": "quest_unlockable_shield_rune_holy_swarm",
           "levels": [
             {
               "id": 51102046,
@@ -1036,6 +1037,7 @@
         },
         {
           "base": "Auto Cannon",
+          "prerequisite_quest": "quest_unlockable_shield_rune_auto_cannon",
           "levels": [
             {
               "id": 51102049,
@@ -1071,6 +1073,7 @@
         },
         {
           "base": "Heaven Splitter",
+          "prerequisite_quest": "quest_unlockable_shield_rune_heaven_splitter",
           "levels": [
             {
               "id": 51102052,

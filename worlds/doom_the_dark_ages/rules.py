@@ -1,7 +1,11 @@
+from __future__ import annotations
+
 from collections import Counter
+from dataclasses import dataclass
 from typing import TYPE_CHECKING
 
 from BaseClasses import CollectionState
+from rule_builder.rules import Has, HasAll, Rule
 
 from . import catalog
 
@@ -13,67 +17,83 @@ def cleared(chapter: catalog.Chapter) -> str:
     return f"{chapter['name']} Complete"
 
 
-def entry_items(world: "DoomTheDarkAgesWorld", index: int) -> list[str]:
-    chapter = world.route[index]
-    if chapter in world.starts:
-        return []
-    if chapter in world.locked:
-        return [chapter["access"]["name"]]
-    if world.individual_access:
-        return [cleared(other) for other in world.route[:-1]]
-    return [cleared(world.route[index - 1])]
+@dataclass
+class ShrineBudget(Rule["DoomTheDarkAgesWorld"], game=catalog.GAME):
+    unit: str
+
+    def _instantiate(self, world: DoomTheDarkAgesWorld) -> Rule.Resolved:
+        return self.Resolved(self.unit, player=world.player)
+
+    class Resolved(Rule.Resolved):
+        unit: str
+
+        def _evaluate(self, state: CollectionState) -> bool:
+            # reserve the full budget so buying in a different order can't block progression
+            return sum(
+                pack["amount"] * state.count(pack["name"], self.player) for pack in catalog.currencies[self.unit]
+            ) >= catalog.budget[self.unit]
+
+        def item_dependencies(self) -> dict[str, set[int]]:
+            return {pack["name"]: {id(self)} for pack in catalog.currencies[self.unit]}
 
 
-def check_rule(player: int, check: catalog.Check, sources: list[catalog.Check]):
-    required = catalog.requirements[check["name"]]
-    collect = check.get("collect", {})
+@dataclass
+class PhysicalCollection(Rule["DoomTheDarkAgesWorld"], game=catalog.GAME):
+    challenge: str
+    sources: tuple[str, ...]
 
-    def can_check(state: CollectionState) -> bool:
-        if not state.has_all(required, player):
-            return False
-        if not collect:
-            return True
-        # Count each reachable physical source once, independently of its AP reward.
-        totals: Counter[str] = Counter()
-        for source in sources:
-            if state.has_all(catalog.requirements[source["name"]], player):
-                totals.update(source["physical"])
-        return all(totals[key] >= count for key, count in collect.items())
+    def _instantiate(self, world: DoomTheDarkAgesWorld) -> Rule.Resolved:
+        return self.Resolved(self.challenge, tuple(self.sources), player=world.player)
 
-    return can_check
+    class Resolved(Rule.Resolved):
+        challenge: str
+        sources: tuple[str, ...]
 
+        def _evaluate(self, state: CollectionState) -> bool:
+            # challenges count the original pickups, regardless of their AP rewards
+            totals: Counter[str] = Counter()
+            for name in self.sources:
+                if state.has_all(catalog.requirements[name], self.player):
+                    totals.update(catalog.locations[name]["physical"])
+            return all(totals[key] >= count for key, count in catalog.locations[self.challenge]["collect"].items())
 
-def shop_rule(player: int, base: str, units: frozenset[str]):
-    def can_buy(state: CollectionState) -> bool:
-        if not state.has(base, player):
-            return False
-        # Reserve every competing purchase, including earlier tiers, in each required currency.
-        for unit in units:
-            balance = sum(pack["amount"] * state.count(pack["name"], player) for pack in catalog.currencies[unit])
-            if balance < catalog.budget[unit]:
-                return False
-        return True
-
-    return can_buy
+        def item_dependencies(self) -> dict[str, set[int]]:
+            return {item: {id(self)} for name in self.sources for item in catalog.requirements[name]}
 
 
-def set_rules(world: "DoomTheDarkAgesWorld") -> None:
-    player = world.player
-    for i, chapter in enumerate(world.route):
-        entrance = world.get_entrance(chapter["access"]["name"])
-        needed = entry_items(world, i)
-        world.set_rule(entrance, lambda state, needed=needed: state.has_all(needed, player))
-        sources = [source for source in chapter["locations"] if "physical" in source]
+def set_rules(world: DoomTheDarkAgesWorld) -> None:
+    for index, chapter in enumerate(world.route):
+        if chapter not in world.starts:
+            access = chapter["access"]["name"]
+            entry: Rule
+            if chapter in world.locked:
+                entry = Has(access)
+            elif world.options.chapter_order == "chapter_access":
+                entry = HasAll(*(cleared(other) for other in world.route[:-1]))
+            else:
+                entry = Has(cleared(world.route[index - 1]))
+            world.set_rule(world.get_entrance(access), entry)
+
         for check in chapter["locations"]:
-            world.set_rule(world.get_location(check["name"]), check_rule(player, check, sources))
+            name = check["name"]
+            rule: Rule = HasAll(*catalog.requirements[name])
+            if check.get("collect"):
+                sources = tuple(source["name"] for source in chapter["locations"] if "physical" in source)
+                rule &= PhysicalCollection(name, sources)
+            world.set_rule(world.get_location(name), rule)
 
     for tree in catalog.campaign["shop"]:
-        units: set[str] = set()
+        rule = HasAll(*sorted(catalog.required_items([tree["base"]])))
+        reserved: set[str] = set()
         for level in tree["levels"]:
-            units.add(level["currency"])
-            world.set_rule(world.get_location(level["name"]), shop_rule(player, tree["base"], frozenset(units)))
-    for mastery in catalog.masteries:
-        world.set_rule(world.get_location(mastery["name"]), check_rule(player, mastery, []))
+            currency = level["currency"]
+            if currency not in reserved:
+                rule &= ShrineBudget(currency)
+                reserved.add(currency)
+            world.set_rule(world.get_location(level["name"]), rule)
 
-    goal = cleared(world.route[-1])
-    world.set_completion_rule(lambda state: state.has(goal, player))
+    for mastery in catalog.masteries:
+        name = mastery["name"]
+        world.set_rule(world.get_location(name), HasAll(*catalog.requirements[name]))
+
+    world.set_completion_rule(Has(cleared(world.route[-1])))
