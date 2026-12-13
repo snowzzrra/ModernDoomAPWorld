@@ -1,21 +1,27 @@
+import asyncio
 import json
 import os
 import re
 import subprocess
 import tempfile
 import time
+from argparse import Namespace
 from collections.abc import Iterator
 from contextlib import suppress
 from pathlib import Path
 from urllib.parse import urlsplit
 
+import colorama
+
 import Utils
+from CommonClient import ClientCommandProcessor, CommonContext, get_base_parser, gui_enabled, handle_url_arg, logger
 
 from . import CLIENT_NAME
+from .catalog import GAME
 
 APP_ID = "3017860"
 STEAM_URI = f"steam://rungameid/{APP_ID}"
-HISTORY_FILE = "doom_the_dark_ages.json"
+REQUEST_LIFETIME = 300
 
 
 def steam_roots() -> Iterator[Path]:
@@ -95,124 +101,132 @@ def server_url(address: str) -> str:
     return f"{url.scheme}://{host}:{port or 38281}"
 
 
-def write_json(path: Path, data: object) -> None:
+def write_json(path: Path, data: object) -> os.stat_result:
     path.parent.mkdir(mode=0o700, parents=True, exist_ok=True)
     temp = tempfile.NamedTemporaryFile(dir=path.parent, delete=False)
     pending = Path(temp.name)
     try:
         with temp:
             temp.write(json.dumps(data, ensure_ascii=False).encode("utf-8"))
+        identity = pending.stat()
         pending.replace(path)
+        return identity
     finally:
         pending.unlink(missing_ok=True)
 
 
-def recent_rooms() -> list[list[str]]:
+class DarkAgesCommandProcessor(ClientCommandProcessor):
+    ctx: "DarkAgesContext"
+
+    def _cmd_launch(self) -> bool:
+        """Launch DOOM: The Dark Ages through Steam for the connected slot."""
+        if not self.ctx.prepare_request():
+            return False
+        try:
+            if Utils.is_windows:
+                os.startfile(STEAM_URI)
+            else:
+                subprocess.run(["xdg-open", STEAM_URI], env=Utils.env_cleared_lib_path(), check=True)
+        except (OSError, subprocess.CalledProcessError):
+            self.ctx.discard_request()
+            self.output("Couldn't open Steam. Check that Steam handles steam:// links.")
+            return False
+        self.output("Launch requested. Leave this client open for chat and hints.")
+        return True
+
+
+class DarkAgesContext(CommonContext):
+    game = GAME
+    tags = CommonContext.tags | {"TextOnly"}
+    items_handling = 0b111
+    want_slot_data = False
+    command_processor = DarkAgesCommandProcessor
+    pending_request: tuple[Path, os.stat_result, asyncio.TimerHandle] | None = None
+    prepared_for: tuple[str, int, int] | None = None
+
+    async def server_auth(self, password_requested: bool = False) -> None:
+        await super().server_auth(password_requested)
+        await self.get_username()
+        await self.send_connect()
+
+    def on_package(self, cmd: str, args: dict) -> None:
+        # Maykr reconnects on its own after consuming the request.
+        if cmd != "Connected" or self.prepared_for == self.connected_identity:
+            return
+        if self.prepare_request():
+            logger.info("Type /launch to start DOOM: The Dark Ages through Steam.")
+
+    def prepare_request(self) -> bool:
+        if (not self.server or self.server.socket.closed or self.slot is None
+                or not self.server_address or not self.auth):
+            logger.info("Connect to your Archipelago slot before using /launch.")
+            return False
+        self.discard_request()
+        try:
+            path = connection_path()
+            identity = write_json(path, {
+                "server": server_url(self.server_address),
+                "slot": self.auth,
+                "password": self.password or "",
+                "expires_at": int(time.time()) + REQUEST_LIFETIME,
+            })
+        except ValueError as error:
+            logger.error("%s", error)
+            return False
+        except OSError:
+            logger.error("Couldn't save connection.json. Check your profile's folder permissions.")
+            return False
+        timer = asyncio.get_running_loop().call_later(REQUEST_LIFETIME, self.discard_request)
+        self.pending_request = path, identity, timer
+        self.prepared_for = self.connected_identity
+        return True
+
+    def discard_request(self) -> None:
+        if self.pending_request is None:
+            return
+        path, identity, timer = self.pending_request
+        self.pending_request = None
+        timer.cancel()
+        try:
+            if os.path.samestat(identity, path.stat()):
+                path.unlink()
+        except FileNotFoundError:
+            pass
+        except OSError:
+            logger.warning("Couldn't remove the pending connection.json.")
+
+    async def disconnect(self, allow_autoreconnect: bool = False) -> None:
+        await super().disconnect(allow_autoreconnect)
+        if not allow_autoreconnect:
+            self.prepared_for = None
+            self.discard_request()
+
+    async def shutdown(self) -> None:
+        self.discard_request()
+        await super().shutdown()
+
+
+async def run_client(args: Namespace) -> None:
+    ctx = DarkAgesContext(password=args.password)
+    ctx.username = args.name
+    await ctx.connect(args.connect)
+    if gui_enabled and not getattr(args, "nogui", False):
+        ctx.run_gui()
+    ctx.run_cli()
+    await ctx.exit_event.wait()
+    await ctx.shutdown()
+
+
+def main(*args: str) -> None:
+    Utils.init_logging("DarkAgesClient", exception_logger="Client")
+    parser = get_base_parser(description=CLIENT_NAME)
+    parser.add_argument("--name", help="Slot name to connect as.")
+    parser.add_argument("url", nargs="?", help="Archipelago connection URL.")
+    options = handle_url_arg(parser.parse_args(args), parser)
+    if options.url:
+        options.connect = options.url.netloc.rsplit("@", 1)[-1]
+    colorama.just_fix_windows_console()
     try:
-        rooms = json.loads(Path(Utils.cache_path(HISTORY_FILE)).read_bytes())
-        return [
-            [server_url(server), slot] for server, slot in rooms
-            if isinstance(server, str) and isinstance(slot, str) and slot
-        ]
-    except (OSError, ValueError, TypeError):
-        return []
-
-
-def start_game(address: str, slot: str, password: str) -> None:
-    server = server_url(address)
-    slot = slot.strip()
-    if not slot:
-        raise ValueError("Enter your slot name.")
-    path = connection_path()
-    request = {"server": server, "slot": slot, "password": password, "expires_at": int(time.time()) + 300}
-    write_json(path, request)
-    try:
-        if Utils.is_windows:
-            os.startfile(STEAM_URI)
-        else:
-            subprocess.run(["xdg-open", STEAM_URI], env=Utils.env_cleared_lib_path(), check=True)
-    except (OSError, subprocess.CalledProcessError):
-        path.unlink(missing_ok=True)
-        raise ValueError("Couldn't open Steam. Check that Steam handles steam:// links.") from None
-
-    room = [server, slot]
-    history = [room, *(other for other in recent_rooms() if other != room)]
-    with suppress(OSError):
-        write_json(Path(Utils.cache_path(HISTORY_FILE)), history[:8])
-
-
-def main() -> None:
-    os.environ["KIVY_NO_ARGS"] = "1"
-    os.environ["KIVY_NO_FILELOG"] = "1"
-    if Utils.is_frozen():
-        os.environ["KIVY_DATA_DIR"] = Utils.local_path("data")
-
-    from kivy.app import App
-    from kivy.core.window import Window
-    from kivy.metrics import dp
-    from kivy.uix.boxlayout import BoxLayout
-    from kivy.uix.button import Button
-    from kivy.uix.label import Label
-    from kivy.uix.spinner import Spinner
-    from kivy.uix.textinput import TextInput
-
-    class RoomApp(App):
-        title = CLIENT_NAME
-
-        def build(self) -> BoxLayout:
-            Window.size = (512, 352)
-            Window.clearcolor = (0.11, 0.12, 0.15, 1)
-            form = BoxLayout(orientation="vertical", spacing=dp(10), padding=dp(20))
-            rooms = {f"{slot} @ {server}": (server, slot) for server, slot in recent_rooms()}
-            recent = Spinner(text="Recent rooms", values=list(rooms), disabled=not rooms)
-            form.add_widget(recent)
-
-            def field(label: str, hint: str, secret: bool = False) -> TextInput:
-                row = BoxLayout()
-                row.add_widget(Label(text=label, size_hint_x=None, width=dp(100)))
-                entry = TextInput(
-                    hint_text=hint, multiline=False, password=secret, write_tab=False,
-                    padding=(dp(10), dp(11)), background_normal="", background_active="",
-                    background_color=(0.18, 0.20, 0.24, 1), foreground_color=(1, 1, 1, 1),
-                    hint_text_color=(0.72, 0.75, 0.81, 1), cursor_color=(0.46, 0.78, 1, 1),
-                )
-                row.add_widget(entry)
-                form.add_widget(row)
-                return entry
-
-            server = field("Server", "archipelago.gg:38281")
-            slot = field("Slot name", "Your name in the room")
-            password = field("Password", "Optional", True)
-            status = Label(
-                text="WSS is the default. Use ws:// for unencrypted rooms.", halign="center", valign="middle",
-            )
-            status.bind(size=status.setter("text_size"))
-            form.add_widget(status)
-
-            def select_room(widget: Spinner, choice: str) -> None:
-                if choice in rooms:
-                    server.text, slot.text = rooms[choice]
-                    password.text = ""
-                    widget.text = "Recent rooms"
-
-            def submit(*_args: object) -> None:
-                try:
-                    start_game(server.text, slot.text, password.text)
-                except ValueError as error:
-                    status.text = str(error)
-                except OSError:
-                    status.text = "Couldn't save the connection. Check your profile's folder permissions."
-                else:
-                    self.stop()
-
-            recent.bind(text=select_room)
-            password.bind(on_text_validate=submit)
-            form.add_widget(
-                Button(
-                    text="Launch through Steam", on_release=submit,
-                    background_normal="", background_color=(0.10, 0.39, 0.68, 1),
-                )
-            )
-            return form
-
-    RoomApp().run()
+        asyncio.run(run_client(options))
+    finally:
+        colorama.deinit()

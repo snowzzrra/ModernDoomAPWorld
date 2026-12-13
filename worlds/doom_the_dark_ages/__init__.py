@@ -17,7 +17,7 @@ CLIENT_NAME = "DOOM The Dark Ages Client"
 def launch_client(*args: str) -> None:
     from .client import main
 
-    launch(main, name=CLIENT_NAME)
+    launch(main, name=CLIENT_NAME, args=args)
 
 
 components.append(
@@ -25,8 +25,9 @@ components.append(
         CLIENT_NAME,
         func=launch_client,
         game_name=GAME,
+        supports_uri=True,
         component_type=Type.CLIENT,
-        description="Enter your room details and start DOOM: The Dark Ages through Steam.",
+        description="Connect to Archipelago, chat and launch DOOM: The Dark Ages through Steam.",
     )
 )
 
