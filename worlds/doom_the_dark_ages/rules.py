@@ -5,7 +5,7 @@ from dataclasses import dataclass
 from typing import TYPE_CHECKING
 
 from BaseClasses import CollectionState
-from rule_builder.rules import Has, HasAll, Rule
+from rule_builder.rules import Has, HasAll, HasAny, Rule
 
 from . import catalog
 
@@ -74,9 +74,19 @@ def set_rules(world: DoomTheDarkAgesWorld) -> None:
                 entry = Has(cleared(world.route[index - 1]))
             world.set_rule(world.get_entrance(access), entry)
 
+        readiness: Rule = HasAll()
+        if any(check["category"] == "Essence" for check in chapter["locations"]):
+            if world.options.logic_difficulty == "relaxed":
+                readiness = HasAll(*catalog.capacities, "Shield Block")
+            elif world.options.logic_difficulty == "standard":
+                readiness = HasAny(*catalog.capacities)
+            world.set_rule(world.get_location(cleared(chapter)), readiness)
+
         for check in chapter["locations"]:
             name = check["name"]
             rule: Rule = HasAll(*catalog.requirements[name])
+            if check["category"] == "Essence":
+                rule &= readiness
             if check.get("collect"):
                 sources = tuple(source["name"] for source in chapter["locations"] if "physical" in source)
                 rule &= PhysicalCollection(name, sources)

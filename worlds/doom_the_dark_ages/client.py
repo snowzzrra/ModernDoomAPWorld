@@ -150,7 +150,7 @@ class DarkAgesContext(CommonContext):
         await self.send_connect()
 
     def on_package(self, cmd: str, args: dict) -> None:
-        # Maykr reconnects on its own after consuming the request.
+        # Maykr reconnects without a second launch request
         if cmd != "Connected" or self.prepared_for == self.connected_identity:
             return
         if self.prepare_request():

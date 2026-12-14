@@ -30,10 +30,12 @@
         {"id": 51000042, "name": "Holy Swarm", "action": "rune", "key": "perk/slayer/shield/rune_holy_swarm", "requires": ["Shield Parry"]},
         {"id": 51000043, "name": "Auto Cannon", "action": "rune", "key": "perk/slayer/shield/rune_auto_cannon", "requires": ["Shield Parry"]},
         {"id": 51000044, "name": "Heaven Splitter", "action": "rune", "key": "perk/slayer/shield/rune_heaven_splitter", "requires": ["Shield Parry"]},
-        {"id": 51000051, "name": "Demonic Essence - Health", "action": "essence", "key": "perk/slayer/essence/health_capacity_1"},
+        {"id": 51000051, "name": "Progressive Health", "action": "essence", "tiers": 2, "perks": ["health"]},
         {"id": 51000052, "name": "Life Sigil", "action": "life_sigil", "key": "extraLife/extra_life"},
         {"id": 51000053, "name": "Village of Khalim Secret Key", "action": "secret_key", "key": "map_objects/keycard/secret", "chapter": 1},
-        {"id": 51000054, "name": "Ammo Cache", "action": "ammo", "key": "initialAmmoDecl"}
+        {"id": 51000054, "name": "Ammo Cache", "action": "ammo", "key": "initialAmmoDecl"},
+        {"id": 51000055, "name": "Progressive Armor", "action": "essence", "tiers": 2, "perks": ["armor"]},
+        {"id": 51000056, "name": "Progressive Ammo", "action": "essence", "tiers": 2, "perks": ["ammo_shells", "ammo_spikes", "ammo_cells", "ammo_skulls", "ammo_rockets", "ammo_souls"]}
       ],
       "currencies": [
         {
@@ -128,7 +130,7 @@
           "access": {"id": 51000082, "name": "Hebeth Access", "action": "chapter_access"},
           "completion": {"entity": "s3c_atlan_church_exterior_game_target_relay_end_level", "event": "TriggerEndOfLevel", "quest": "m2_map_completion"},
           "locations": [
-            {"id": 51101001, "name": "Hebeth - Shrine Tutorial Gold Chest", "category": "Gold", "entity": "s1_facility_v2_gold_target_melee_gold_large_melee_475136550", "event": "EntityOnActivated", "physical": {"Gold": 50, "chests": 1}},
+            {"id": 51101001, "name": "Hebeth - Shrine Tutorial Gold Chest", "category": "Gold", "entity": "s1_facility_v2_gold_target_melee_gold_large_melee_475136550", "event": "EntityOnPickUp", "physical": {"Gold": 50, "chests": 1}},
             {"id": 51101002, "name": "Hebeth - Shrine Tutorial Medium Gold 01", "category": "Gold", "entity": "objective_pickup_gold_gold_medium_1", "event": "EntityOnPickUp", "physical": {"Gold": 8}},
             {"id": 51101003, "name": "Hebeth - Shrine Tutorial Medium Gold 02", "category": "Gold", "entity": "objective_pickup_gold_gold_medium_2", "event": "EntityOnPickUp", "physical": {"Gold": 8}},
             {"id": 51101004, "name": "Hebeth - Shrine Tutorial Small Gold 01", "category": "Gold", "entity": "objective_pickup_gold_gold_small_1", "event": "EntityOnPickUp", "physical": {"Gold": 1}},
@@ -140,7 +142,7 @@
             {"id": 51101010, "name": "Hebeth - Shrine Tutorial Small Gold 07", "category": "Gold", "entity": "objective_pickup_gold_gold_small_8", "event": "EntityOnPickUp", "physical": {"Gold": 1}},
             {"id": 51101011, "name": "Hebeth - Shrine Tutorial Small Gold 08", "category": "Gold", "entity": "objective_pickup_gold_gold_small_9", "event": "EntityOnPickUp", "physical": {"Gold": 1}},
             {"id": 51101012, "name": "Hebeth - Shrine Tutorial Small Gold 09", "category": "Gold", "entity": "objective_pickup_gold_gold_small_10", "event": "EntityOnPickUp", "physical": {"Gold": 1}},
-            {"id": 51101013, "name": "Hebeth - Facility Gold Chest", "category": "Gold", "entity": "s1_facility_v2_gold_target_melee_gold_large_melee_986148819", "event": "EntityOnActivated", "physical": {"Gold": 50, "chests": 1}},
+            {"id": 51101013, "name": "Hebeth - Facility Gold Chest", "category": "Gold", "entity": "s1_facility_v2_gold_target_melee_gold_large_melee_986148819", "event": "EntityOnPickUp", "physical": {"Gold": 50, "chests": 1}},
             {"id": 51101014, "name": "Hebeth - Facility Medium Gold 01", "category": "Gold", "entity": "s1_facility_v2_gold_pickup_gold_gold_medium_19", "event": "EntityOnPickUp", "physical": {"Gold": 8}},
             {"id": 51101015, "name": "Hebeth - Facility Medium Gold 02", "category": "Gold", "entity": "s1_facility_v2_gold_pickup_gold_gold_medium_26", "event": "EntityOnPickUp", "physical": {"Gold": 8}},
             {"id": 51101016, "name": "Hebeth - Facility Medium Gold 03", "category": "Gold", "entity": "s1_facility_v2_gold_pickup_gold_gold_medium_27", "event": "EntityOnPickUp", "physical": {"Gold": 8}},
@@ -215,7 +217,7 @@
               "category": "Essence",
               "entity": "s3c_atlan_church_exterior_combat_combat_encounter_manager_goredeck_leader",
               "event": "giveEssence",
-              "reward": "Demonic Essence - Health",
+              "reward": "Progressive Health",
               "event_id": 1369839315,
               "spawn": "s3c_atlan_church_exterior_combat_combat_target_spawn_394"
             }
@@ -238,7 +240,7 @@
           "checkpoint": "cp_01_start",
           "locations": [
             {"id": 51103001, "name": "Sentinel Barracks - Rip and Tear", "category": "Mission Challenge", "quest": "m3a_mission_challenge_1"},
-            {"id": 51103002, "name": "Sentinel Barracks - Plunderer", "category": "Mission Challenge", "quest": "m3a_mission_challenge_2", "collect": {"Gold": 150}, "stat": "STAT_ACQUIRED_GOLD_PICKUP"},
+            {"id": 51103002, "scout": ["ui/challenges/mission_m3a_challenge_2_title"], "name": "Sentinel Barracks - Plunderer", "category": "Mission Challenge", "quest": "m3a_mission_challenge_2", "collect": {"Gold": 150}, "stat": "STAT_ACQUIRED_GOLD_PICKUP"},
             {"id": 51103003, "name": "Sentinel Barracks - Prize Fighter", "category": "Mission Challenge", "quest": "m3a_mission_challenge_3", "requires": ["Power Gauntlet"]}
           ]
         },
@@ -378,7 +380,7 @@
           "checkpoint": "cp_01_start",
           "locations": [
             {
-              "id": 51103037,
+              "id": 51103037, "scout": ["ui/challenges/mission_m10_challenge_1_title"],
               "name": "Temple of Lomarith - Swashbuckler",
               "category": "Mission Challenge",
               "quest": "m10_mission_challenge_1",
@@ -406,7 +408,7 @@
           "checkpoint": "cp_01_wellofsouls",
           "locations": [
             {"id": 51103041, "name": "Harbor of Souls - Berserker", "category": "Mission Challenge", "quest": "m11_mission_challenge_1"},
-            {"id": 51103042, "name": "Harbor of Souls - Dragon Hoard", "category": "Mission Challenge", "quest": "m11_mission_challenge_2", "collect": {"chests": 3}, "stat": "STAT_ACQUIRED_GOLD_PICKUP_LARGE"},
+            {"id": 51103042, "scout": ["ui/challenges/mission_m11_challenge_2_title"], "name": "Harbor of Souls - Dragon Hoard", "category": "Mission Challenge", "quest": "m11_mission_challenge_2", "collect": {"chests": 3}, "stat": "STAT_ACQUIRED_GOLD_PICKUP_LARGE"},
             {"id": 51103043, "name": "Harbor of Souls - Executioner", "category": "Mission Challenge", "quest": "m11_mission_challenge_3"}
           ]
         },
@@ -444,6 +446,7 @@
           "levels": [
             {
               "id": 51102001,
+              "scout": ["ui/playermenu/upgrades/shotgun_combat_incendiary_shells_dec"],
               "name": "Sentinel Shrine - Combat Shotgun 1",
               "category": "Shrine",
               "step": "perks_t1",
@@ -453,6 +456,7 @@
             },
             {
               "id": 51102002,
+              "scout": ["ui/playermenu/upgrades/shotgun_combat_generated_armor_desc", "ui/playermenu/upgrades/shotgun_combat_explode_on_max_burn_desc"],
               "name": "Sentinel Shrine - Combat Shotgun 2",
               "category": "Shrine",
               "step": "perks_t2",
@@ -462,6 +466,7 @@
             },
             {
               "id": 51102003,
+              "scout": ["ui/playermenu/upgrades/shotgun_combat_headshot_damage_desc", "ui/playermenu/upgrades/shotgun_combat_enhanced_incendiary_shells_desc"],
               "name": "Sentinel Shrine - Combat Shotgun 3",
               "category": "Shrine",
               "step": "perks_t3",
@@ -471,6 +476,7 @@
             },
             {
               "id": 51102004,
+              "scout": ["ui/playermenu/upgrades/shotgun_combat_spawn_count_desc"],
               "name": "Sentinel Shrine - Combat Shotgun 4",
               "category": "Shrine",
               "step": "perks_t4",
@@ -481,13 +487,14 @@
           ],
           "quest": "quest_unlockable_weapon_combat_shotgun",
           "stat": "STAT_WEAPON_ACQUIRED_SUPER_SHOTGUN_COMBAT",
-          "mastery": {"id": 51102101, "name": "Mastery Challenge - Combat Shotgun", "category": "Mastery Challenge", "quest": "quest_unlockable_weapon_combat_shotgun_mastery", "stat": "STAT_WEAPON_MASTERY_SHOTGUN_COMBAT_HIT", "threshold": 150}
+          "mastery": {"id": 51102101, "scout": ["ui/challenges/weapon_mastery_combat_title"], "name": "Mastery Challenge - Combat Shotgun", "category": "Mastery Challenge", "quest": "quest_unlockable_weapon_combat_shotgun_mastery", "stat": "STAT_WEAPON_MASTERY_SHOTGUN_COMBAT_HIT", "threshold": 150}
         },
         {
           "base": "Super Shotgun",
           "levels": [
             {
               "id": 51102005,
+              "scout": ["ui/playermenu/upgrades/shotgun_super_rate_of_fire_desc"],
               "name": "Sentinel Shrine - Super Shotgun 1",
               "category": "Shrine",
               "step": "perks_t1",
@@ -497,6 +504,7 @@
             },
             {
               "id": 51102006,
+              "scout": ["ui/playermenu/upgrades/shotgun_super_armor_damage_desc"],
               "name": "Sentinel Shrine - Super Shotgun 2",
               "category": "Shrine",
               "step": "perks_t2",
@@ -506,6 +514,7 @@
             },
             {
               "id": 51102007,
+              "scout": ["ui/playermenu/upgrades/shotgun_super_spawn_count_desc"],
               "name": "Sentinel Shrine - Super Shotgun 3",
               "category": "Shrine",
               "step": "perks_t3",
@@ -516,13 +525,14 @@
           ],
           "quest": "quest_unlockable_weapon_super_shotgun",
           "stat": "STAT_WEAPON_ACQUIRED_SUPER_SHOTGUN",
-          "mastery": {"id": 51102102, "name": "Mastery Challenge - Super Shotgun", "category": "Mastery Challenge", "quest": "quest_unlockable_weapon_super_shotgun_mastery", "stat": "STAT_WEAPON_MASTERY_SHOTGUN_SUPER_HIT", "threshold": 50}
+          "mastery": {"id": 51102102, "scout": ["ui/challenges/weapon_mastery_super_title"], "name": "Mastery Challenge - Super Shotgun", "category": "Mastery Challenge", "quest": "quest_unlockable_weapon_super_shotgun_mastery", "stat": "STAT_WEAPON_MASTERY_SHOTGUN_SUPER_HIT", "threshold": 50}
         },
         {
           "base": "Shredder",
           "levels": [
             {
               "id": 51102008,
+              "scout": ["ui/playermenu/upgrades/blackjack_pincushion_aoe_alt_desc", "ui/playermenu/upgrades/blackjack_ricochet_desc"],
               "name": "Sentinel Shrine - Shredder 1",
               "category": "Shrine",
               "step": "perks_t1",
@@ -532,6 +542,7 @@
             },
             {
               "id": 51102009,
+              "scout": ["ui/playermenu/upgrades/blackjack_rate_of_fire_desc"],
               "name": "Sentinel Shrine - Shredder 2",
               "category": "Shrine",
               "step": "perks_t2",
@@ -541,6 +552,7 @@
             },
             {
               "id": 51102010,
+              "scout": ["ui/playermenu/upgrades/blackjack_barbed_aoe_desc"],
               "name": "Sentinel Shrine - Shredder 3",
               "category": "Shrine",
               "step": "perks_t3",
@@ -552,7 +564,7 @@
           "quest": "quest_unlockable_weapon_rail_spike_gun_blackjack",
           "stat": "STAT_WEAPON_ACQUIRED_RAIL_SPIKE_GUN_BLACKJACK",
           "mastery": {
-            "id": 51102103,
+            "id": 51102103, "scout": ["ui/challenges/weapon_mastery_blackjack_title"],
             "name": "Mastery Challenge - Shredder",
             "category": "Mastery Challenge",
             "quest": "quest_unlockable_weapon_rail_spike_gun_blackjack_mastery",
@@ -566,6 +578,7 @@
           "levels": [
             {
               "id": 51102011,
+              "scout": ["ui/playermenu/upgrades/harpoon_ammo_on_shield_action_desc"],
               "name": "Sentinel Shrine - Impaler 1",
               "category": "Shrine",
               "step": "perks_t1",
@@ -575,6 +588,7 @@
             },
             {
               "id": 51102012,
+              "scout": ["ui/playermenu/upgrades/harpoon_salvage_desc_alt", "ui/playermenu/upgrades/harpoon_chronospike_desc_alt_2"],
               "name": "Sentinel Shrine - Impaler 2",
               "category": "Shrine",
               "step": "perks_t2",
@@ -584,6 +598,7 @@
             },
             {
               "id": 51102013,
+              "scout": ["ui/playermenu/upgrades/harpoon_melee_pip_on_headshot_alt_desc"],
               "name": "Sentinel Shrine - Impaler 3",
               "category": "Shrine",
               "step": "perks_t3",
@@ -594,13 +609,14 @@
           ],
           "quest": "quest_unlockable_weapon_rail_spike_gun_harpoon",
           "stat": "STAT_WEAPON_ACQUIRED_RAIL_SPIKE_GUN_HARPOON",
-          "mastery": {"id": 51102104, "name": "Mastery Challenge - Impaler", "category": "Mastery Challenge", "quest": "quest_unlockable_weapon_rail_spike_gun_harpoon_mastery", "stat": "STAT_AMMO_LOOT_MELEE_HARPOON_UPGRADE", "threshold": 100}
+          "mastery": {"id": 51102104, "scout": ["ui/challenges/weapon_mastery_harpoon_title"], "name": "Mastery Challenge - Impaler", "category": "Mastery Challenge", "quest": "quest_unlockable_weapon_rail_spike_gun_harpoon_mastery", "stat": "STAT_AMMO_LOOT_MELEE_HARPOON_UPGRADE", "threshold": 100}
         },
         {
           "base": "Accelerator",
           "levels": [
             {
               "id": 51102014,
+              "scout": ["ui/playermenu/upgrades/accelerator_charge_damage_desc"],
               "name": "Sentinel Shrine - Accelerator 1",
               "category": "Shrine",
               "step": "perks_t1",
@@ -610,6 +626,7 @@
             },
             {
               "id": 51102015,
+              "scout": ["ui/playermenu/upgrades/accelerator_reduced_recoil_desc", "ui/playermenu/upgrades/accelerator_rate_of_fire_desc"],
               "name": "Sentinel Shrine - Accelerator 2",
               "category": "Shrine",
               "step": "perks_t2",
@@ -619,6 +636,7 @@
             },
             {
               "id": 51102016,
+              "scout": ["ui/playermenu/upgrades/accelerator_heatblast_alt_desc", "ui/playermenu/upgrades/accelerator_headshot_charge_desc"],
               "name": "Sentinel Shrine - Accelerator 3",
               "category": "Shrine",
               "step": "perks_t3",
@@ -628,6 +646,7 @@
             },
             {
               "id": 51102017,
+              "scout": ["ui/playermenu/upgrades/accelerator_supercharge_alt_2_desc"],
               "name": "Sentinel Shrine - Accelerator 4",
               "category": "Shrine",
               "step": "perks_t4",
@@ -639,7 +658,7 @@
           "quest": "quest_unlockable_weapon_plasma_rifle_accelerator",
           "stat": "STAT_WEAPON_ACQUIRED_PLASMA_RIFLE_ACCELERATOR",
           "mastery": {
-            "id": 51102105,
+            "id": 51102105, "scout": ["ui/challenges/weapon_mastery_accelerator_title"],
             "name": "Mastery Challenge - Accelerator",
             "category": "Mastery Challenge",
             "quest": "quest_unlockable_weapon_plasma_rifle_accelerator_mastery",
@@ -653,6 +672,7 @@
           "levels": [
             {
               "id": 51102018,
+              "scout": ["ui/playermenu/upgrades/twin_barrel_chain_lightning_alt_desc"],
               "name": "Sentinel Shrine - Cycler 1",
               "category": "Shrine",
               "step": "perks_t1",
@@ -662,6 +682,7 @@
             },
             {
               "id": 51102019,
+              "scout": ["ui/playermenu/upgrades/twin_barrel_shock_damage_amp_alt_desc"],
               "name": "Sentinel Shrine - Cycler 2",
               "category": "Shrine",
               "step": "perks_t2",
@@ -671,6 +692,7 @@
             },
             {
               "id": 51102020,
+              "scout": ["ui/playermenu/upgrades/twin_barrel_enhanced_chain_lightning_alt_3_desc"],
               "name": "Sentinel Shrine - Cycler 3",
               "category": "Shrine",
               "step": "perks_t3",
@@ -680,6 +702,7 @@
             },
             {
               "id": 51102021,
+              "scout": ["ui/playermenu/upgrades/twin_barrel_supercharge_alt_desc"],
               "name": "Sentinel Shrine - Cycler 4",
               "category": "Shrine",
               "step": "perks_t4",
@@ -691,7 +714,7 @@
           "quest": "quest_unlockable_weapon_plasma_rifle_twin_barrel",
           "stat": "STAT_WEAPON_ACQUIRED_PLASMA_RIFLE_TWIN_BARREL",
           "mastery": {
-            "id": 51102106,
+            "id": 51102106, "scout": ["ui/challenges/weapon_mastery_twin_barrel_title"],
             "name": "Mastery Challenge - Cycler",
             "category": "Mastery Challenge",
             "quest": "quest_unlockable_weapon_plasma_rifle_twin_barrel_mastery",
@@ -705,6 +728,7 @@
           "levels": [
             {
               "id": 51102022,
+              "scout": ["ui/playermenu/upgrades/skullcrusher_choke_armor_drop_alt_desc"],
               "name": "Sentinel Shrine - Ravager 1",
               "category": "Shrine",
               "step": "perks_t1",
@@ -714,6 +738,7 @@
             },
             {
               "id": 51102023,
+              "scout": ["ui/playermenu/upgrades/skullcrusher_choke_spinup_movespeed_alt_desc1", "ui/playermenu/upgrades/skullcrusher_choke_slow_firerate_alt_desc"],
               "name": "Sentinel Shrine - Ravager 2",
               "category": "Shrine",
               "step": "perks_t2",
@@ -723,6 +748,7 @@
             },
             {
               "id": 51102024,
+              "scout": ["ui/playermenu/upgrades/skullcrusher_choke_ammo_drop_desc"],
               "name": "Sentinel Shrine - Ravager 3",
               "category": "Shrine",
               "step": "perks_t3",
@@ -733,13 +759,14 @@
           ],
           "quest": "quest_unlockable_weapon_skullcrusher_choke",
           "stat": "STAT_WEAPON_ACQUIRED_SKULLCRUSHER_CHOKE",
-          "mastery": {"id": 51102107, "name": "Mastery Challenge - Ravager", "category": "Mastery Challenge", "quest": "quest_unlockable_weapon_skullcrusher_choke_mastery", "stat": "STAT_AMMO_LOOT_SKULLS_CHOKE_UPGRADE", "threshold": 100}
+          "mastery": {"id": 51102107, "scout": ["ui/challenges/weapon_mastery_choke_title"], "name": "Mastery Challenge - Ravager", "category": "Mastery Challenge", "quest": "quest_unlockable_weapon_skullcrusher_choke_mastery", "stat": "STAT_AMMO_LOOT_SKULLS_CHOKE_UPGRADE", "threshold": 100}
         },
         {
           "base": "Pulverizer",
           "levels": [
             {
               "id": 51102025,
+              "scout": ["ui/playermenu/upgrades/skullcrusher_pulverizer_runic_alt_desc"],
               "name": "Sentinel Shrine - Pulverizer 1",
               "category": "Shrine",
               "step": "perks_t1",
@@ -749,6 +776,7 @@
             },
             {
               "id": 51102026,
+              "scout": ["ui/playermenu/upgrades/skullcrusher_pulverizer_melee_charge_desc_alt"],
               "name": "Sentinel Shrine - Pulverizer 2",
               "category": "Shrine",
               "step": "perks_t2",
@@ -758,6 +786,7 @@
             },
             {
               "id": 51102027,
+              "scout": ["ui/playermenu/upgrades/skullcrusher_pulverizer_all_kills_desc"],
               "name": "Sentinel Shrine - Pulverizer 3",
               "category": "Shrine",
               "step": "perks_t3",
@@ -769,7 +798,7 @@
           "quest": "quest_unlockable_weapon_skullcrusher_pulverizer",
           "stat": "STAT_WEAPON_ACQUIRED_SKULLCRUSHER_PULVERIZER",
           "mastery": {
-            "id": 51102108,
+            "id": 51102108, "scout": ["ui/challenges/weapon_mastery_pulverizer_title"],
             "name": "Mastery Challenge - Pulverizer",
             "category": "Mastery Challenge",
             "quest": "quest_unlockable_weapon_skullcrusher_pulverizer_mastery",
@@ -783,6 +812,7 @@
           "levels": [
             {
               "id": 51102028,
+              "scout": ["ui/playermenu/upgrades/launcher_rocket_fire_rate_alt_desc"],
               "name": "Sentinel Shrine - Rocket Launcher 1",
               "category": "Shrine",
               "step": "perks_t1",
@@ -792,6 +822,7 @@
             },
             {
               "id": 51102029,
+              "scout": ["ui/playermenu/upgrades/launcher_rocket_explosion_damage_alt_desc", "ui/playermenu/upgrades/launcher_impulse_self_damage_alt_desc"],
               "name": "Sentinel Shrine - Rocket Launcher 2",
               "category": "Shrine",
               "step": "perks_t2",
@@ -801,6 +832,7 @@
             },
             {
               "id": 51102030,
+              "scout": ["ui/playermenu/upgrades/launcher_rocket_ignite_desc"],
               "name": "Sentinel Shrine - Rocket Launcher 3",
               "category": "Shrine",
               "step": "perks_t3",
@@ -812,7 +844,7 @@
           "quest": "quest_unlockable_weapon_launcher_rocket",
           "stat": "STAT_WEAPON_ACQUIRED_LAUNCHER_ROCKET",
           "mastery": {
-            "id": 51102109,
+            "id": 51102109, "scout": ["ui/challenges/weapon_mastery_rocket_title"],
             "name": "Mastery Challenge - Rocket Launcher",
             "category": "Mastery Challenge",
             "quest": "quest_unlockable_weapon_launcher_rocket_mastery",
@@ -826,6 +858,7 @@
           "levels": [
             {
               "id": 51102031,
+              "scout": ["ui/playermenu/upgrades/grenade_death_clusters_alt_desc"],
               "name": "Sentinel Shrine - Grenade Launcher 1",
               "category": "Shrine",
               "step": "perks_t1",
@@ -835,6 +868,7 @@
             },
             {
               "id": 51102032,
+              "scout": ["ui/playermenu/upgrades/grenade_impact_clusters_alt_desc"],
               "name": "Sentinel Shrine - Grenade Launcher 2",
               "category": "Shrine",
               "step": "perks_t2",
@@ -844,6 +878,7 @@
             },
             {
               "id": 51102033,
+              "scout": ["ui/playermenu/upgrades/grenade_rapid_clusters_alt_desc"],
               "name": "Sentinel Shrine - Grenade Launcher 3",
               "category": "Shrine",
               "step": "perks_t3",
@@ -855,7 +890,7 @@
           "quest": "quest_unlockable_weapon_launcher_grenade",
           "stat": "STAT_WEAPON_ACQUIRED_LAUNCHER_GRENADE",
           "mastery": {
-            "id": 51102110,
+            "id": 51102110, "scout": ["ui/challenges/weapon_mastery_grenade_title"],
             "name": "Mastery Challenge - Grenade Launcher",
             "category": "Mastery Challenge",
             "quest": "quest_unlockable_weapon_launcher_grenade_mastery",
@@ -869,6 +904,7 @@
           "levels": [
             {
               "id": 51102034,
+              "scout": ["ui/playermenu/upgrades/striker_refund_on_perfect_catch_desc"],
               "name": "Sentinel Shrine - Chainshot 1",
               "category": "Shrine",
               "step": "perks_t1",
@@ -878,6 +914,7 @@
             },
             {
               "id": 51102035,
+              "scout": ["ui/playermenu/upgrades/striker_explosion_alt_desc"],
               "name": "Sentinel Shrine - Chainshot 2",
               "category": "Shrine",
               "step": "perks_t2",
@@ -887,6 +924,7 @@
             },
             {
               "id": 51102036,
+              "scout": ["ui/playermenu/upgrades/striker_perfect_catch_alt_desc"],
               "name": "Sentinel Shrine - Chainshot 3",
               "category": "Shrine",
               "step": "perks_t3",
@@ -897,13 +935,14 @@
           ],
           "quest": "quest_unlockable_weapon_reanimator_striker",
           "stat": "STAT_WEAPON_ACQUIRED_REANIMATOR",
-          "mastery": {"id": 51102111, "name": "Mastery Challenge - Chainshot", "category": "Mastery Challenge", "quest": "quest_unlockable_weapon_reanimator_striker_mastery", "stat": "STAT_WEAPON_CHAINSHOT_REAVER_MASTERY_HIT", "threshold": 100}
+          "mastery": {"id": 51102111, "scout": ["ui/challenges/weapon_mastery_striker_title"], "name": "Mastery Challenge - Chainshot", "category": "Mastery Challenge", "quest": "quest_unlockable_weapon_reanimator_striker_mastery", "stat": "STAT_WEAPON_CHAINSHOT_REAVER_MASTERY_HIT", "threshold": 100}
         },
         {
           "base": "Shield",
           "levels": [
             {
               "id": 51102037,
+              "scout": ["player/slayer/unlockable_shield_parry_shockwave_large_desc_alt"],
               "name": "Sentinel Shrine - Shield 1",
               "category": "Shrine",
               "step": "quest_unlockable_shield_parry_shockwave_large",
@@ -914,6 +953,7 @@
             },
             {
               "id": 51102038,
+              "scout": ["player/slayer/unlockable_shield_throw_break_energy_shield_desc_alt"],
               "name": "Sentinel Shrine - Shield 2",
               "category": "Shrine",
               "step": "quest_unlockable_shield_throw_break_energy_shield",
@@ -924,6 +964,7 @@
             },
             {
               "id": 51102039,
+              "scout": ["player/slayer/unlockable_shield_throw_fodder_width_desc"],
               "name": "Sentinel Shrine - Shield 3",
               "category": "Shrine",
               "step": "quest_unlockable_shield_throw_fodder_width",
@@ -934,6 +975,7 @@
             },
             {
               "id": 51102040,
+              "scout": ["player/slayer/unlockable_shield_block_recharge_speed_desc_alt2"],
               "name": "Sentinel Shrine - Shield 4",
               "category": "Shrine",
               "step": "quest_unlockable_shield_block_recharge_speed",
@@ -944,6 +986,7 @@
             },
             {
               "id": 51102041,
+              "scout": ["player/slayer/unlockable_shield_throw_flesh_shield_boost_desc_alt"],
               "name": "Sentinel Shrine - Shield 5",
               "category": "Shrine",
               "step": "quest_unlockable_shield_throw_flesh_shield_boost",
@@ -954,6 +997,7 @@
             },
             {
               "id": 51102042,
+              "scout": ["player/slayer/unlockable_shield_saw_increase_duration_desc_alt"],
               "name": "Sentinel Shrine - Shield 6",
               "category": "Shrine",
               "step": "quest_unlockable_shield_saw_increase_duration",
@@ -969,6 +1013,7 @@
           "levels": [
             {
               "id": 51102043,
+              "scout": ["player/slayer/unlockable_shield_rune_ground_fissure_distance_desc_alt"],
               "name": "Sentinel Shrine - Ground Fissure 1",
               "category": "Shrine",
               "step": "quest_unlockable_shield_rune_ground_fissure_distance",
@@ -979,6 +1024,7 @@
             },
             {
               "id": 51102044,
+              "scout": ["player/slayer/unlockable_shield_rune_ground_fissure_loot_desc_alt3"],
               "name": "Sentinel Shrine - Ground Fissure 2",
               "category": "Shrine",
               "step": "quest_unlockable_shield_rune_ground_fissure_loot",
@@ -989,6 +1035,7 @@
             },
             {
               "id": 51102045,
+              "scout": ["player/slayer/unlockable_shield_rune_ground_fissure_number_desc_alt"],
               "name": "Sentinel Shrine - Ground Fissure 3",
               "category": "Shrine",
               "step": "quest_unlockable_shield_rune_ground_fissure_number",
@@ -1005,6 +1052,7 @@
           "levels": [
             {
               "id": 51102046,
+              "scout": ["player/slayer/unlockable_shield_rune_holy_swarm_damage_1_desc_alt"],
               "name": "Sentinel Shrine - Holy Swarm 1",
               "category": "Shrine",
               "step": "quest_unlockable_shield_rune_holy_swarm_damage_1",
@@ -1015,6 +1063,7 @@
             },
             {
               "id": 51102047,
+              "scout": ["player/slayer/unlockable_shield_rune_holy_swarm_damage_2_desc_alt"],
               "name": "Sentinel Shrine - Holy Swarm 2",
               "category": "Shrine",
               "step": "quest_unlockable_shield_rune_holy_swarm_damage_2",
@@ -1025,6 +1074,7 @@
             },
             {
               "id": 51102048,
+              "scout": ["player/slayer/unlockable_shield_rune_holy_swarm_damage_3_desc_alt1"],
               "name": "Sentinel Shrine - Holy Swarm 3",
               "category": "Shrine",
               "step": "quest_unlockable_shield_rune_holy_swarm_damage_3",
@@ -1041,6 +1091,7 @@
           "levels": [
             {
               "id": 51102049,
+              "scout": ["player/slayer/unlockable_shield_rune_auto_cannon_duration_desc_alt"],
               "name": "Sentinel Shrine - Auto Cannon 1",
               "category": "Shrine",
               "step": "quest_unlockable_shield_rune_auto_cannon_duration",
@@ -1051,6 +1102,7 @@
             },
             {
               "id": 51102050,
+              "scout": ["player/slayer/unlockable_shield_rune_auto_cannon_mitigation_desc"],
               "name": "Sentinel Shrine - Auto Cannon 2",
               "category": "Shrine",
               "step": "quest_unlockable_shield_rune_auto_cannon_mitigation",
@@ -1061,6 +1113,7 @@
             },
             {
               "id": 51102051,
+              "scout": ["player/slayer/unlockable_shield_rune_auto_cannon_firerate_desc_alt"],
               "name": "Sentinel Shrine - Auto Cannon 3",
               "category": "Shrine",
               "step": "quest_unlockable_shield_rune_auto_cannon_firerate",
@@ -1077,6 +1130,7 @@
           "levels": [
             {
               "id": 51102052,
+              "scout": ["player/slayer/unlockable_shield_rune_heaven_splitter_duration_desc_alt"],
               "name": "Sentinel Shrine - Heaven Splitter 1",
               "category": "Shrine",
               "step": "quest_unlockable_shield_rune_heaven_splitter_duration",
@@ -1087,6 +1141,7 @@
             },
             {
               "id": 51102053,
+              "scout": ["player/slayer/unlockable_shield_rune_heaven_splitter_radius_desc_alt"],
               "name": "Sentinel Shrine - Heaven Splitter 2",
               "category": "Shrine",
               "step": "quest_unlockable_shield_rune_heaven_splitter_radius",
@@ -1097,6 +1152,7 @@
             },
             {
               "id": 51102054,
+              "scout": ["player/slayer/unlockable_shield_rune_heaven_splitter_shock_desc_alt1"],
               "name": "Sentinel Shrine - Heaven Splitter 3",
               "category": "Shrine",
               "step": "quest_unlockable_shield_rune_heaven_splitter_shock",
@@ -1112,6 +1168,7 @@
           "levels": [
             {
               "id": 51102055,
+              "scout": ["ui/playermenu/upgrades/melee_gauntlet_combo_damage_desc"],
               "name": "Sentinel Shrine - Power Gauntlet 1",
               "category": "Shrine",
               "step": "quest_unlockable_slayer_gauntlet_combo_damage",
@@ -1122,6 +1179,7 @@
             },
             {
               "id": 51102056,
+              "scout": ["ui/playermenu/upgrades/melee_flail_parry_two_pips_desc_alt"],
               "name": "Sentinel Shrine - Power Gauntlet 2",
               "category": "Shrine",
               "step": "quest_unlockable_slayer_gauntlet_parry_two_pips",
@@ -1132,6 +1190,7 @@
             },
             {
               "id": 51102057,
+              "scout": ["ui/playermenu/upgrades/melee_gauntlet_shock_desc"],
               "name": "Sentinel Shrine - Power Gauntlet 3",
               "category": "Shrine",
               "step": "quest_unlockable_slayer_gauntlet_shock",
@@ -1142,6 +1201,7 @@
             },
             {
               "id": 51102058,
+              "scout": ["ui/playermenu/upgrades/melee_gauntlet_additional_hit_desc"],
               "name": "Sentinel Shrine - Power Gauntlet 4",
               "category": "Shrine",
               "step": "quest_unlockable_slayer_gauntlet_additional_hit",
@@ -1157,6 +1217,7 @@
           "levels": [
             {
               "id": 51102059,
+              "scout": ["ui/playermenu/upgrades/melee_flail_cooldown_reduction_desc_alt1"],
               "name": "Sentinel Shrine - Flail 1",
               "category": "Shrine",
               "step": "quest_unlockable_slayer_flail_cooldown_reduction",
@@ -1167,6 +1228,7 @@
             },
             {
               "id": 51102060,
+              "scout": ["ui/playermenu/upgrades/melee_flail_burn_desc_alt"],
               "name": "Sentinel Shrine - Flail 2",
               "category": "Shrine",
               "step": "quest_unlockable_slayer_flail_burn",
@@ -1177,6 +1239,7 @@
             },
             {
               "id": 51102061,
+              "scout": ["ui/playermenu/upgrades/melee_flail_break_armor_desc_alt"],
               "name": "Sentinel Shrine - Flail 3",
               "category": "Shrine",
               "step": "quest_unlockable_slayer_flail_break_armor",
@@ -1187,6 +1250,7 @@
             },
             {
               "id": 51102062,
+              "scout": ["ui/playermenu/upgrades/melee_flail_aoe_burn_desc_alt"],
               "name": "Sentinel Shrine - Flail 4",
               "category": "Shrine",
               "step": "quest_unlockable_slayer_flail_aoe_burn",
@@ -1202,6 +1266,7 @@
           "levels": [
             {
               "id": 51102063,
+              "scout": ["ui/playermenu/upgrades/melee_mace_execution_health_desc"],
               "name": "Sentinel Shrine - Dreadmace 1",
               "category": "Shrine",
               "step": "quest_unlockable_slayer_mace_execution_health",
@@ -1212,6 +1277,7 @@
             },
             {
               "id": 51102064,
+              "scout": ["ui/playermenu/upgrades/melee_mace_aoe_damage_desc_alt2"],
               "name": "Sentinel Shrine - Dreadmace 2",
               "category": "Shrine",
               "step": "quest_unlockable_slayer_mace_aoe_damage",
@@ -1222,6 +1288,7 @@
             },
             {
               "id": 51102065,
+              "scout": ["ui/playermenu/upgrades/melee_mace_riposte_desc_alt"],
               "name": "Sentinel Shrine - Dreadmace 3",
               "category": "Shrine",
               "step": "quest_unlockable_slayer_mace_riposte",

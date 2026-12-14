@@ -42,9 +42,21 @@ class GoalChapterAsItem(Toggle):
     display_name = "Goal Chapter as Item"
 
 
+class LogicDifficulty(Choice):
+    """How much equipment the generator expects for the Hebeth commander and chapter clear.
+
+    Expert needs no capacity upgrades. Standard expects any one capacity upgrade.
+    Relaxed expects one of each and Shield Block. Choose your difficulty in the game.
+    """
+    display_name = "Logic Difficulty"
+    option_expert = 0
+    option_standard = 1
+    option_relaxed = 2
+    default = option_standard
+
+
 class DarkAgesDeathLink(DeathLink):
-    """Share deaths with other DeathLink players on normal campaign difficulties.
-    Unavailable on Pandemonium and Ultra-Nightmare."""
+    """Share deaths with other DeathLink players while controlling the Slayer on a standard difficulty."""
     display_name = "DeathLink"
 
 
@@ -58,6 +70,7 @@ class DeathLinkMode(Choice):
 
 @dataclass
 class DarkAgesOptions(PerGameCommonOptions):
+    logic_difficulty: LogicDifficulty
     chapter_order: ChapterOrder
     chapter_count: ChapterCount
     starting_chapters: StartingChapters
@@ -67,7 +80,7 @@ class DarkAgesOptions(PerGameCommonOptions):
 
 
 option_groups = [
-    OptionGroup("Campaign", [ChapterOrder, ChapterCount, StartingChapters, GoalChapterAsItem]),
+    OptionGroup("Campaign", [LogicDifficulty, ChapterOrder, ChapterCount, StartingChapters, GoalChapterAsItem]),
     OptionGroup("Multiworld", [DarkAgesDeathLink, DeathLinkMode]),
 ]
 option_presets = {

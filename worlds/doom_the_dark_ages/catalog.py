@@ -14,6 +14,7 @@ class Entry(TypedDict):
 class ItemData(Entry):
     action: str
     starter: NotRequired[bool]
+    tiers: NotRequired[int]
     requires: NotRequired[list[str]]
 
 
@@ -122,7 +123,9 @@ item_groups: dict[str, set[str]] = defaultdict(set)
 for name, data in items.items():
     item_groups[f"{data['action'].replace('_', ' ').title()} Items"].add(name)
 
+capacities = {name: item["tiers"] for name, item in items.items() if item["action"] == "essence"}
 progression = required_items([tree["base"] for tree in campaign["shop"]])
+progression.update(capacities)
 for required in requirements.values():
     progression.update(required)
 progression.update(name for name, it in items.items() if it["action"] in {"currency", "chapter_access"})

@@ -103,7 +103,12 @@ class DoomTheDarkAgesWorld(World):
             action = catalog.items[name]["action"]
             if action == "chapter_access":
                 raise OptionError(f"{self.player_name} must use Starting Chapters to unlock {name}.")
-            if count > 1 and action not in {"ammo", "currency", "life_sigil"}:
+            if action == "essence":
+                if count > catalog.capacities[name]:
+                    raise OptionError(
+                        f"{self.player_name} can only start with {catalog.capacities[name]} copies of {name}."
+                    )
+            elif count > 1 and action not in {"ammo", "currency", "life_sigil"}:
                 raise OptionError(f"{self.player_name} can only start with one copy of {name}.")
 
         self.loadout = [self.random.choice(catalog.starters), self.random.choice(catalog.melees), catalog.shield]
@@ -151,12 +156,13 @@ class DoomTheDarkAgesWorld(World):
             item["name"] for item in catalog.campaign["items"]
             if item["action"] in {"weapon", "melee", "shield", "shield_ability", "rune"}
         )
+        pool.update(catalog.capacities)
         pool.update(level["upgrade"]["name"] for level in catalog.shop_checks)
         pool.update(ch["access"]["name"] for ch in self.locked)
         for chapter in self.route:
             for check in chapter["locations"]:
                 reward = check.get("reward")
-                if reward and catalog.items[reward]["action"] in {"life_sigil", "essence", "secret_key"}:
+                if reward and catalog.items[reward]["action"] in {"life_sigil", "secret_key"}:
                     pool[reward] += 1
         pool -= initial
 
