@@ -41,6 +41,15 @@ class DarkAgesTestBase(WorldTestBase):
             for index, chapter in enumerate(route):
                 self.assertFalse(self.multiworld.has_beaten_game(state, self.player))
                 self.assertEqual([n for n in route[index:] if regions[n].can_reach(state)], [chapter])
+                if chapter == 2:
+                    leader = self.world.get_location("Hebeth - Demonic Essence")
+                    mode = self.world.options.logic_difficulty
+                    self.assertEqual(leader.can_reach(state), mode == "expert")
+                    state.collect(self.world.create_item("Progressive Health"), prevent_sweep=True)
+                    self.assertEqual(leader.can_reach(state), mode != "relaxed")
+                    for item in ("Progressive Armor", "Progressive Ammo", "Shield Block"):
+                        state.collect(self.world.create_item(item), prevent_sweep=True)
+                    self.assertTrue(leader.can_reach(state))
                 state.sweep_for_advancements(regions[chapter].locations)
             self.assertTrue(self.multiworld.has_beaten_game(state, self.player))
 

@@ -5,7 +5,7 @@ from . import bases
 
 
 class TestLinear(bases.DarkAgesTestBase):
-    options: ClassVar = {"chapter_order": "linear"}
+    options: ClassVar = {"chapter_order": "linear", "logic_difficulty": "relaxed"}
 
     def test_shrine_budget(self) -> None:
         self.collect(self.multiworld.itempool)
@@ -42,4 +42,4 @@ class TestChapterAccess(bases.DarkAgesTestBase):
 
 
 class TestRandomOrder(bases.DarkAgesTestBase):
-    options: ClassVar = {"chapter_order": "random_order"}
+    options: ClassVar = {"chapter_order": "random_order", "logic_difficulty": "expert"}
