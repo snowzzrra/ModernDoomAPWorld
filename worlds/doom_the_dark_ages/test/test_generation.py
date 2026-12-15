@@ -29,9 +29,10 @@ class TestChapterAccess(bases.DarkAgesTestBase):
 
     def test_public_ids(self) -> None:
         for item_id, location_id, item, location in (
-            (51000052, 51101002, "Life Sigil", "Hebeth - Shrine Tutorial Medium Gold 01"),
+            (51000052, 51101002, "Life Sigil", "Hebeth - Shrine Approach - Gold Stack"),
             (51000061, 51100001, "500 Gold", "Village of Khalim - Imp Toy"),
-            (51000101, 51102001, "Combat Shotgun Upgrade 1", "Sentinel Shrine - Combat Shotgun 1"),
+            (51000101, 51102001, "Combat Shotgun - Incendiary Shells", "Sentinel Shrine - Combat Shotgun - Incendiary Shells"),
+            (51000035, 51101069, "Shield Throw Damage", "Hebeth - Shield Saw - Armament Pod"),
             (51000083, 51102101, "Barrier Core Access", "Mastery Challenge - Combat Shotgun"),
         ):
             self.assertEqual(self.get_item_by_name(item).code, item_id)
@@ -43,3 +44,19 @@ class TestChapterAccess(bases.DarkAgesTestBase):
 
 class TestRandomOrder(bases.DarkAgesTestBase):
     options: ClassVar = {"chapter_order": "random_order", "logic_difficulty": "expert"}
+
+
+class TestHebethStart(bases.DarkAgesTestBase):
+    options: ClassVar = {"chapter_order": "random_order", "chapter_count": 2}
+
+    def test_shield_damage_and_saw(self) -> None:
+        leader = "Hebeth - Commander - Demonic Essence"
+        self.assertTrue(self.can_reach_location("Hebeth - Shield Saw - Armament Pod"))
+        self.collect_by_name("Shield Saw")
+        self.assertFalse(self.can_reach_location(leader))
+        self.collect_by_name("Shield Throw Damage")
+        self.assertTrue(self.can_reach_location(leader))
+
+    def test_defensive_loadout(self) -> None:
+        self.collect_by_name("Shield Block")
+        self.assertTrue(self.can_reach_location("Hebeth - Commander - Demonic Essence"))

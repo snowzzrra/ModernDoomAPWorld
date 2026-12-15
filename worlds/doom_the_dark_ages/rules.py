@@ -5,7 +5,7 @@ from dataclasses import dataclass
 from typing import TYPE_CHECKING
 
 from BaseClasses import CollectionState
-from rule_builder.rules import Has, HasAll, HasAny, Rule
+from rule_builder.rules import Has, HasAll, Rule
 
 from . import catalog
 
@@ -61,6 +61,47 @@ class PhysicalCollection(Rule["DoomTheDarkAgesWorld"], game=catalog.GAME):
             return {item: {id(self)} for name in self.sources for item in catalog.requirements[name]}
 
 
+def combat_rating(state: CollectionState, player: int) -> int:
+    owned = {name for name in catalog.combat_items if state.has(name, player)}
+    classes = {catalog.items[name]["weapon_class"] for name in owned if "weapon_class" in catalog.items[name]}
+    melee = len(owned.intersection(catalog.melees))
+    score = 10 + 4 * (len(classes) - 1) if classes else 0
+    if melee:
+        score += 3 + 2 * (melee - 1)
+    if catalog.shield in owned:
+        score += 2
+        for name in owned:
+            item = catalog.items[name]
+            if item["action"] == "shield_ability" and catalog.required_items([name]) <= owned:
+                score += 4 if name == "Shield Block" else 2
+    return score + 4 * sum(min(tiers, state.count(name, player)) for name, tiers in catalog.capacities.items())
+
+
+@dataclass
+class CombatRating(Rule["DoomTheDarkAgesWorld"], game=catalog.GAME):
+    minimum: int
+
+    def _instantiate(self, world: DoomTheDarkAgesWorld) -> Rule.Resolved:
+        return self.Resolved(self.minimum, player=world.player)
+
+    class Resolved(Rule.Resolved):
+        minimum: int
+
+        def _evaluate(self, state: CollectionState) -> bool:
+            return combat_rating(state, self.player) >= self.minimum
+
+        def item_dependencies(self) -> dict[str, set[int]]:
+            return {name: {id(self)} for name in catalog.combat_items}
+
+
+def rating_target(world: DoomTheDarkAgesWorld, chapter: catalog.Chapter) -> int:
+    mode = world.options.logic_difficulty
+    if mode == "expert" or not chapter.get("slayer"):
+        return 0
+    base = {1: 15, 2: 19}[chapter["number"]]
+    return base + (0 if chapter in world.starts else 4) + (8 if mode == "relaxed" else 0)
+
+
 def set_rules(world: DoomTheDarkAgesWorld) -> None:
     for index, chapter in enumerate(world.route):
         if chapter not in world.starts:
@@ -74,12 +115,9 @@ def set_rules(world: DoomTheDarkAgesWorld) -> None:
                 entry = Has(cleared(world.route[index - 1]))
             world.set_rule(world.get_entrance(access), entry)
 
-        readiness: Rule = HasAll()
-        if any(check["category"] == "Essence" for check in chapter["locations"]):
-            if world.options.logic_difficulty == "relaxed":
-                readiness = HasAll(*catalog.capacities, "Shield Block")
-            elif world.options.logic_difficulty == "standard":
-                readiness = HasAny(*catalog.capacities)
+        target = rating_target(world, chapter)
+        readiness: Rule = CombatRating(target) if target else HasAll()
+        if target:
             world.set_rule(world.get_location(cleared(chapter)), readiness)
 
         for check in chapter["locations"]:

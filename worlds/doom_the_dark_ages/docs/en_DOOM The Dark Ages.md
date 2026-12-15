@@ -16,12 +16,17 @@ other chapters or find its Access item if **Goal Chapter as Item** is enabled.
 **Chapter Count** includes Hebeth and Barrier Core. Set it to three or more to
 include Village of Khalim.
 
-**Logic Difficulty** sets how much equipment the generator expects for Hebeth.
+**Logic Difficulty** sets the Combat Rating for Slayer chapter clears and the Hebeth commander.
+Starting equipment scores 15. Standard expects 15 for Village of Khalim and 19 for Hebeth.
+Relaxed adds 8. Both add 4 outside your starting chapters. Expert skips the rating check.
+Shield Block, each capacity level and each additional weapon class give 4 points.
+Extra melee weapons and other usable shield abilities give 2 each.
 Pick your difficulty and modifiers in the game. Tutorials stay off during the AP session.
 
 You start with the shield, the first weapon of a random class and a random melee
 weapon. Every other weapon and the shield's combat abilities come from checks.
-The shield always does what the map needs from it.
+You can throw the shield immediately. Shield Throw Damage enables damage.
+Shield Saw needs Shield Throw Damage.
 
 ## Find rewards
 
@@ -30,8 +35,8 @@ codex pages, weapon skins, Sentinel Shrine purchases and Weapon Mastery Challeng
 send checks to the server. Their rewards may belong to any player.
 The automap marks each Archipelago pickup with a `?` until you collect it.
 
-The Hebeth commander sends a check. Progressive Health, Progressive Armor and
-Progressive Ammo each have two levels.
+The Hebeth commander sends a check. Progressive Health Upgrade, Progressive Armor
+Upgrade and Progressive Ammo Upgrade each have two levels.
 
 Spend Gold, Rubies and Wraithstones from the room at the Sentinel Shrine. Purchases and
 challenges show the item and its recipient. You receive upgrades separately.

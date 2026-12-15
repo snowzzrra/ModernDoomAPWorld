@@ -43,10 +43,11 @@ class GoalChapterAsItem(Toggle):
 
 
 class LogicDifficulty(Choice):
-    """How much equipment the generator expects for the Hebeth commander and chapter clear.
+    """Combat Rating required for Slayer chapter clears and the Hebeth commander.
 
-    Expert needs no capacity upgrades. Standard expects any one capacity upgrade.
-    Relaxed expects one of each and Shield Block. Choose your difficulty in the game.
+    Starting gear scores 15. Standard expects 15 for Khalim and 19 for Hebeth.
+    Add 4 for non-starting chapters. Relaxed adds 8. Expert skips the rating check.
+    This changes item placement. Choose your gameplay difficulty in the game.
     """
     display_name = "Logic Difficulty"
     option_expert = 0

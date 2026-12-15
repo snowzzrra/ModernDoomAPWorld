@@ -28,7 +28,8 @@ class DarkAgesTestBase(WorldTestBase):
         self.assertEqual(slot["death_link_mode"], self.options.get("death_link_mode", "soft"))
 
         route = slot["chapters"]
-        regions = {ch["number"]: self.world.get_region(ch["name"]) for ch in catalog.chapters}
+        regions = {ch["number"]: self.world.get_region(ch["name"]) for ch in self.world.route}
+        self.assertEqual(len(route), self.options.get("chapter_count", len(catalog.chapters)))
         self.assertCountEqual(route, regions)
         self.assertEqual(route[-1], catalog.chapters[-1]["number"])
         state = self.multiworld.state
@@ -41,15 +42,18 @@ class DarkAgesTestBase(WorldTestBase):
             for index, chapter in enumerate(route):
                 self.assertFalse(self.multiworld.has_beaten_game(state, self.player))
                 self.assertEqual([n for n in route[index:] if regions[n].can_reach(state)], [chapter])
-                if chapter == 2:
-                    leader = self.world.get_location("Hebeth - Demonic Essence")
+                if chapter in (1, 2):
+                    event = self.world.get_location(regions[chapter].name + " Complete")
                     mode = self.world.options.logic_difficulty
-                    self.assertEqual(leader.can_reach(state), mode == "expert")
-                    state.collect(self.world.create_item("Progressive Health"), prevent_sweep=True)
-                    self.assertEqual(leader.can_reach(state), mode != "relaxed")
-                    for item in ("Progressive Armor", "Progressive Ammo", "Shield Block"):
+                    if not index:
+                        self.assertEqual(event.can_reach(state), mode == "expert" or (chapter == 1 and mode == "standard"))
+                    for item in (*catalog.capacities, "Shield Block"):
+                        if event.can_reach(state):
+                            break
                         state.collect(self.world.create_item(item), prevent_sweep=True)
-                    self.assertTrue(leader.can_reach(state))
+                    self.assertTrue(event.can_reach(state))
+                    if chapter == 2:
+                        self.assertTrue(self.can_reach_location("Hebeth - Commander - Demonic Essence"))
                 state.sweep_for_advancements(regions[chapter].locations)
             self.assertTrue(self.multiworld.has_beaten_game(state, self.player))
 

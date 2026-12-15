@@ -13,6 +13,7 @@ class Entry(TypedDict):
 
 class ItemData(Entry):
     action: str
+    weapon_class: NotRequired[str]
     starter: NotRequired[bool]
     tiers: NotRequired[int]
     requires: NotRequired[list[str]]
@@ -125,7 +126,9 @@ for name, data in items.items():
 
 capacities = {name: item["tiers"] for name, item in items.items() if item["action"] == "essence"}
 progression = required_items([tree["base"] for tree in campaign["shop"]])
-progression.update(capacities)
+combat_items = {name for name, item in items.items()
+                if item["action"] in {"weapon", "melee", "shield", "shield_ability", "essence"}}
+progression.update(combat_items)
 for required in requirements.values():
     progression.update(required)
 progression.update(name for name, it in items.items() if it["action"] in {"currency", "chapter_access"})
