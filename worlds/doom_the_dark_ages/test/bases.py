@@ -53,7 +53,7 @@ class DarkAgesTestBase(WorldTestBase):
                         state.collect(self.world.create_item(item), prevent_sweep=True)
                     self.assertTrue(event.can_reach(state))
                     if chapter == 2:
-                        self.assertTrue(self.can_reach_location("Hebeth - Commander - Demonic Essence"))
+                        self.assertTrue(self.can_reach_location("Hebeth - Demonic Essence - Commander"))
                 state.sweep_for_advancements(regions[chapter].locations)
             self.assertTrue(self.multiworld.has_beaten_game(state, self.player))
 

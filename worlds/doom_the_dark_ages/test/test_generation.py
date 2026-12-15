@@ -29,10 +29,10 @@ class TestChapterAccess(bases.DarkAgesTestBase):
 
     def test_public_ids(self) -> None:
         for item_id, location_id, item, location in (
-            (51000052, 51101002, "Life Sigil", "Hebeth - Shrine Approach - Gold Stack"),
-            (51000061, 51100001, "500 Gold", "Village of Khalim - Imp Toy"),
-            (51000101, 51102001, "Combat Shotgun - Incendiary Shells", "Sentinel Shrine - Combat Shotgun - Incendiary Shells"),
-            (51000035, 51101069, "Shield Throw Damage", "Hebeth - Shield Saw - Armament Pod"),
+            (51000052, 51101002, "Life Sigil", "Hebeth - Gold - Shrine Approach"),
+            (51000061, 51100001, "500 Gold", "Village of Khalim - Toy - Village"),
+            (51000101, 51102001, "Combat Shotgun Incendiary Shells", "Sentinel Shrine - Combat Shotgun - Incendiary Shells"),
+            (51000035, 51101069, "Shield Throw Damage", "Hebeth - Shield Saw Pod - Landing Site"),
             (51000083, 51102101, "Barrier Core Access", "Mastery Challenge - Combat Shotgun"),
         ):
             self.assertEqual(self.get_item_by_name(item).code, item_id)
@@ -46,12 +46,29 @@ class TestRandomOrder(bases.DarkAgesTestBase):
     options: ClassVar = {"chapter_order": "random_order", "logic_difficulty": "expert"}
 
 
+class TestExtraRewards(bases.DarkAgesTestBase):
+    options: ClassVar = {
+        "chapter_order": "linear", "trap_percentage": 50,
+        "enabled_traps": {"Imp Trap", "Soldier Trap"}, "trap_weights": {"Soldier Trap": 0},
+        "filler_weights": {name: int(name == "10 Gold") for name in catalog.fillers},
+    }
+
+    def test_extra_rewards_preserve_shrine_budget(self) -> None:
+        items = self.multiworld.itempool
+        extras = [item for item in items if item.name in catalog.traps or item.name in catalog.fillers]
+        self.assertEqual({item.name for item in extras}, {"Imp Trap", "10 Gold"})
+        self.assertEqual(sum(item.trap for item in extras), len(extras) // 2)
+        self.assertFalse(any(item.advancement for item in extras))
+        self.collect([item for item in items if item not in extras])
+        self.assertTrue(all(self.can_reach_location(level["name"]) for level in catalog.shop_checks))
+
+
 class TestHebethStart(bases.DarkAgesTestBase):
     options: ClassVar = {"chapter_order": "random_order", "chapter_count": 2}
 
     def test_shield_damage_and_saw(self) -> None:
-        leader = "Hebeth - Commander - Demonic Essence"
-        self.assertTrue(self.can_reach_location("Hebeth - Shield Saw - Armament Pod"))
+        leader = "Hebeth - Demonic Essence - Commander"
+        self.assertTrue(self.can_reach_location("Hebeth - Shield Saw Pod - Landing Site"))
         self.collect_by_name("Shield Saw")
         self.assertFalse(self.can_reach_location(leader))
         self.collect_by_name("Shield Throw Damage")
@@ -59,4 +76,4 @@ class TestHebethStart(bases.DarkAgesTestBase):
 
     def test_defensive_loadout(self) -> None:
         self.collect_by_name("Shield Block")
-        self.assertTrue(self.can_reach_location("Hebeth - Commander - Demonic Essence"))
+        self.assertTrue(self.can_reach_location("Hebeth - Demonic Essence - Commander"))
