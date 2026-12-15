@@ -43,6 +43,13 @@ challenges show the item and its recipient. You receive upgrades separately.
 The last upgrade unlocks the weapon's Mastery Challenge. Complete it to send a
 check and keep the golden skin.
 
+Extra rewards include health, armor, ammo, 10 Gold, Berserk and Speed Boost.
+**Trap Percentage** replaces 10% of the extra rewards by default. Choose Imp Trap,
+Soldier Trap, Ammo Drain Trap or BFC Drain Trap under **Enabled Traps**.
+An empty list disables traps. **Filler Weights** and **Trap Weights** control
+how often each reward appears. Zero excludes it. The generator reserves the
+full Shrine budget before rolling extra rewards.
+
 **DeathLink** shares deaths while you control the Slayer on regular difficulties.
 Soft lets a life sigil protect you. Hardcore bypasses life sigils.
 DeathLink stays off in Pandemonium and Ultra-Nightmare.
