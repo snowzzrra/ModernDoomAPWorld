@@ -7,6 +7,12 @@ from . import bases
 class TestLinear(bases.DarkAgesTestBase):
     options: ClassVar = {"chapter_order": "linear", "logic_difficulty": "relaxed"}
 
+    def test_local_key(self) -> None:
+        self.assertNotIn("Secret Key Village of Khalim", [item.name for item in self.multiworld.itempool])
+        locations = {location.name for location in self.multiworld.get_locations(self.player)}
+        self.assertNotIn("Village of Khalim - Secret Key - Outer Ruins", locations)
+        self.assertTrue(self.can_reach_location("Village of Khalim - Life Sigil - Secret Door"))
+
     def test_shrine_budget(self) -> None:
         self.collect(self.multiworld.itempool)
         for unit, packs in catalog.currencies.items():
@@ -25,7 +31,17 @@ class TestChapterAccess(bases.DarkAgesTestBase):
     options: ClassVar = {
         "chapter_order": "chapter_access", "goal_chapter_as_item": True,
         "death_link": True, "death_link_mode": "hardcore",
+        "split_shield_saw_capabilities": True, "add_secret_keys_to_pool": True,
     }
+
+    def test_secret_door(self) -> None:
+        if not self.can_reach_region("Village of Khalim"):
+            self.collect_by_name("Village of Khalim Access")
+        self.assertTrue(self.can_reach_location("Village of Khalim - Secret Key - Outer Ruins"))
+        behind_door = "Village of Khalim - Life Sigil - Secret Door"
+        self.assertFalse(self.can_reach_location(behind_door))
+        self.collect_by_name("Secret Key Village of Khalim")
+        self.assertTrue(self.can_reach_location(behind_door))
 
     def test_public_ids(self) -> None:
         for item_id, location_id, item, location in (
@@ -43,7 +59,7 @@ class TestChapterAccess(bases.DarkAgesTestBase):
 
 
 class TestRandomOrder(bases.DarkAgesTestBase):
-    options: ClassVar = {"chapter_order": "random_order", "logic_difficulty": "expert"}
+    options: ClassVar = {"chapter_order": "random_order", "logic_difficulty": "expert", "add_secret_keys_to_pool": True}
 
 
 class TestExtraRewards(bases.DarkAgesTestBase):
@@ -64,7 +80,7 @@ class TestExtraRewards(bases.DarkAgesTestBase):
 
 
 class TestHebethStart(bases.DarkAgesTestBase):
-    options: ClassVar = {"chapter_order": "random_order", "chapter_count": 2}
+    options: ClassVar = {"chapter_order": "random_order", "chapter_count": 2, "split_shield_saw_capabilities": True}
 
     def test_shield_damage_and_saw(self) -> None:
         leader = "Hebeth - Demonic Essence - Commander"

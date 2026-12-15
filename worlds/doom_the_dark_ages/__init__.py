@@ -101,6 +101,8 @@ class DoomTheDarkAgesWorld(World):
         initial = self.options.start_inventory.value
         for name, count in initial.items():
             action = catalog.items[name]["action"]
+            if action == "secret_key" and count and not self.options.add_secret_keys_to_pool:
+                raise OptionError(f"{self.player_name} must enable Add Secret Keys to Pool to start with {name}.")
             if action == "chapter_access":
                 raise OptionError(f"{self.player_name} must use Starting Chapters to unlock {name}.")
             if action == "essence":
@@ -112,9 +114,15 @@ class DoomTheDarkAgesWorld(World):
                 raise OptionError(f"{self.player_name} can only start with one copy of {name}.")
 
         self.loadout = [self.random.choice(catalog.starters), self.random.choice(catalog.melees), catalog.shield]
-        for name in self.loadout:
+        capabilities = [] if self.options.split_shield_saw_capabilities else catalog.shield_capabilities
+        for name in [*self.loadout, *capabilities]:
             if not initial.get(name):
                 self.push_precollected(self.create_item(name))
+
+    def chapter_checks(self, chapter: catalog.Chapter) -> list[catalog.Check]:
+        if self.options.add_secret_keys_to_pool:
+            return chapter["locations"]
+        return [check for check in chapter["locations"] if check["category"] != "Secret Key"]
 
     def create_regions(self) -> None:
         def region(name: str, checks: Sequence[catalog.Check] = ()) -> Region:
@@ -127,7 +135,7 @@ class DoomTheDarkAgesWorld(World):
         shrine = region("Sentinel Shrine", catalog.shop_checks)
         challenges = region("Mastery Challenges", catalog.masteries)
         for chapter in self.route:
-            area = region(chapter["name"], chapter["locations"])
+            area = region(chapter["name"], self.chapter_checks(chapter))
             menu.connect(area, chapter["access"]["name"])
             if chapter.get("shrines"):
                 area.connect(shrine)
@@ -165,7 +173,7 @@ class DoomTheDarkAgesWorld(World):
         pool.update(level["upgrade"]["name"] for level in catalog.shop_checks)
         pool.update(ch["access"]["name"] for ch in self.locked)
         for chapter in self.route:
-            for check in chapter["locations"]:
+            for check in self.chapter_checks(chapter):
                 reward = check.get("reward")
                 if reward and catalog.items[reward]["action"] in {"life_sigil", "secret_key"}:
                     pool[reward] += 1
@@ -208,6 +216,8 @@ class DoomTheDarkAgesWorld(World):
             "chapters": [chapter["number"] for chapter in self.route],
             "starting_chapters": [chapter["number"] for chapter in self.starts],
             "goal_chapter_as_item": self.goal_as_item,
+            "split_shield_saw_capabilities": bool(self.options.split_shield_saw_capabilities),
+            "add_secret_keys_to_pool": bool(self.options.add_secret_keys_to_pool),
             "loadout": [self.item_name_to_id[name] for name in self.loadout],
             "death_link": bool(self.options.death_link),
             "death_link_mode": self.options.death_link_mode.current_key,

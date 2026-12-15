@@ -19,7 +19,7 @@
         {"id": 51000021, "name": "Power Gauntlet", "action": "melee", "key": "weapon/slayer/charged_melee/cm_gauntlet", "base_perk": "perk/player/charged_melee/base_gauntlet"},
         {"id": 51000022, "name": "Flail", "action": "melee", "key": "weapon/slayer/charged_melee/flail", "base_perk": "perk/player/charged_melee/base_flail"},
         {"id": 51000023, "name": "Dreadmace", "action": "melee", "key": "weapon/slayer/charged_melee/cm_mace", "base_perk": "perk/player/charged_melee/base_mace"},
-        {"id": 51000031, "name": "Shield", "action": "shield", "key": "weapon/slayer/shield", "ability": "ability_ShieldThrow/ability_shieldthrow", "perks": ["perk/player/abilities/shield_amp_meter"], "environment": ["throw", "bash", "recall_jump"]},
+        {"id": 51000031, "name": "Shield", "action": "shield", "key": "weapon/slayer/shield", "ability": "ability_ShieldThrow/ability_shieldthrow", "perks": ["perk/player/abilities/shield_amp_meter"], "environment": ["throw", "bash", "recall_jump"], "base_capabilities": ["Shield Block", "Shield Parry", "Shield Throw Damage"]},
         {"id": 51000032, "name": "Shield Block", "action": "shield_ability", "key": "entityDef/player/slayer/shield_block", "field": "blockValidAngle"},
         {"id": 51000033, "name": "Shield Parry", "action": "shield_ability", "key": "perk/player/abilities/shield_enable_parry", "requires": ["Shield Block"]},
         {"id": 51000034, "name": "Shield Charge", "action": "shield_ability", "key": "weapondata/base/shield_base", "field": "shieldLockonChargeParameters"},

@@ -120,9 +120,12 @@ def set_rules(world: DoomTheDarkAgesWorld) -> None:
         if target:
             world.set_rule(world.get_location(cleared(chapter)), readiness)
 
-        for check in chapter["locations"]:
+        for check in world.chapter_checks(chapter):
             name = check["name"]
-            rule: Rule = HasAll(*catalog.requirements[name])
+            required = catalog.requirements[name]
+            if not world.options.add_secret_keys_to_pool:
+                required = required - catalog.secret_keys
+            rule: Rule = HasAll(*required)
             if check["category"] == "Essence":
                 rule &= readiness
             if check.get("collect"):

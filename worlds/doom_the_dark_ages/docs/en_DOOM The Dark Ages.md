@@ -17,20 +17,28 @@ other chapters or find its Access item if **Goal Chapter as Item** is enabled.
 include Village of Khalim.
 
 **Logic Difficulty** sets the Combat Rating for Slayer chapter clears and the Hebeth commander.
-Starting equipment scores 15. Standard expects 15 for Village of Khalim and 19 for Hebeth.
+Starting equipment scores 23, or 15 with **Split Shield Saw Capabilities** enabled.
+Standard expects 15 for Village of Khalim and 19 for Hebeth.
 Relaxed adds 8. Both add 4 outside your starting chapters. Expert skips the rating check.
 Shield Block, each capacity level and each additional weapon class give 4 points.
 Extra melee weapons and other usable shield abilities give 2 each.
 Pick your difficulty and modifiers in the game. Tutorials stay off during the AP session.
 
 You start with the shield, the first weapon of a random class and a random melee
-weapon. Every other weapon and the shield's combat abilities come from checks.
-You can throw the shield immediately. Shield Throw Damage enables damage.
-Shield Saw needs Shield Throw Damage.
+weapon. You can always use the shield for traversal.
+
+**Split Shield Saw Capabilities** is off by default. You start with Shield Block,
+Shield Parry and Shield Throw Damage. Turn it on to shuffle all three into the pool.
+Shield Charge, Shield Saw and Shield Recall Slam are separate items in both modes.
+Parry needs Block. Saw and Recall Slam need Throw Damage.
 
 ## Find rewards
 
-Gold, life sigils, demonic essences, secret keys, toys,
+**Add Secret Keys to Pool** is off by default. Pick up the Secret Key in Khalim
+to open its door. With the option on, the pickup sends a check and you need
+the key from the room to reach the life sigil behind the door. Story keys stay local.
+
+Gold, life sigils, demonic essences, toys,
 codex pages, weapon skins, Sentinel Shrine purchases and Weapon Mastery Challenges
 send checks to the server. Their rewards may belong to any player.
 The automap marks each Archipelago pickup with a `?` until you collect it.

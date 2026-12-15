@@ -15,6 +15,7 @@ class ItemData(Entry):
     action: str
     weapon_class: NotRequired[str]
     starter: NotRequired[bool]
+    base_capabilities: NotRequired[list[str]]
     tiers: NotRequired[int]
     weight: NotRequired[int]
     requires: NotRequired[list[str]]
@@ -137,6 +138,8 @@ progression.update(name for name, it in items.items() if it["action"] in {"curre
 starters = [it["name"] for it in campaign["items"] if it.get("starter")]
 melees = [it["name"] for it in campaign["items"] if it["action"] == "melee"]
 shield, = (it["name"] for it in campaign["items"] if it["action"] == "shield")
+shield_capabilities = items[shield]["base_capabilities"]
+secret_keys = {name for name, item in items.items() if item["action"] == "secret_key"}
 fillers = {name: item["weight"] for name, item in items.items() if "weight" in item}
 traps = frozenset(name for name, item in items.items() if item["action"] in {"enemy", "drain"})
 item_groups["Filler"] = set(fillers)

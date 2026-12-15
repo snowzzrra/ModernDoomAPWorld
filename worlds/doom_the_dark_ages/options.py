@@ -42,10 +42,23 @@ class GoalChapterAsItem(Toggle):
     display_name = "Goal Chapter as Item"
 
 
+class SplitShieldSawCapabilities(Toggle):
+    """Shuffle Shield Block, Shield Parry and Shield Throw Damage as separate items.
+    When disabled, you start with all three. Environmental uses are always available."""
+    display_name = "Split Shield Saw Capabilities"
+
+
+class AddSecretKeysToPool(Toggle):
+    """Shuffle Secret Keys and turn their pickups into checks.
+    When disabled, pick up each key in its usual spot to open the local secret door."""
+    display_name = "Add Secret Keys to Pool"
+
+
 class LogicDifficulty(Choice):
     """Combat Rating required for Slayer chapter clears and the Hebeth commander.
 
-    Starting gear scores 15. Standard expects 15 for Khalim and 19 for Hebeth.
+    Starting gear scores 23, or 15 with Split Shield Saw Capabilities.
+    Standard expects 15 for Khalim and 19 for Hebeth.
     Add 4 for non-starting chapters. Relaxed adds 8. Expert skips the rating check.
     This changes item placement. Choose your gameplay difficulty in the game.
     """
@@ -112,6 +125,8 @@ class DarkAgesOptions(PerGameCommonOptions):
     chapter_count: ChapterCount
     starting_chapters: StartingChapters
     goal_chapter_as_item: GoalChapterAsItem
+    split_shield_saw_capabilities: SplitShieldSawCapabilities
+    add_secret_keys_to_pool: AddSecretKeysToPool
     filler_weights: FillerWeights
     trap_percentage: TrapPercentage
     enabled_traps: EnabledTraps
@@ -122,6 +137,7 @@ class DarkAgesOptions(PerGameCommonOptions):
 
 option_groups = [
     OptionGroup("Campaign", [LogicDifficulty, ChapterOrder, ChapterCount, StartingChapters, GoalChapterAsItem]),
+    OptionGroup("Equipment", [SplitShieldSawCapabilities, AddSecretKeysToPool]),
     OptionGroup("Items and Traps", [FillerWeights, TrapPercentage, EnabledTraps, TrapWeights]),
     OptionGroup("Multiworld", [DarkAgesDeathLink, DeathLinkMode]),
 ]

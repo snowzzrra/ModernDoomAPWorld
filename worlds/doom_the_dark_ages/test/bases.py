@@ -19,6 +19,7 @@ class DarkAgesTestBase(WorldTestBase):
         self.assertEqual(set(slot), {
             "world_version", "campaign", "chapter_order", "chapters", "starting_chapters",
             "goal_chapter_as_item", "loadout", "death_link", "death_link_mode",
+            "split_shield_saw_capabilities", "add_secret_keys_to_pool",
         })
         self.assertEqual(slot["world_version"], self.world.world_version.as_simple_string())
         self.assertEqual(slot["campaign"], catalog.campaign["key"])
@@ -26,6 +27,10 @@ class DarkAgesTestBase(WorldTestBase):
         self.assertIs(slot["goal_chapter_as_item"], self.options.get("goal_chapter_as_item", False))
         self.assertIs(slot["death_link"], self.options.get("death_link", False))
         self.assertEqual(slot["death_link_mode"], self.options.get("death_link_mode", "soft"))
+
+        split = self.options.get("split_shield_saw_capabilities", False)
+        self.assertIs(slot["split_shield_saw_capabilities"], split)
+        self.assertIs(slot["add_secret_keys_to_pool"], self.options.get("add_secret_keys_to_pool", False))
 
         route = slot["chapters"]
         regions = {ch["number"]: self.world.get_region(ch["name"]) for ch in self.world.route}
@@ -46,7 +51,8 @@ class DarkAgesTestBase(WorldTestBase):
                     event = self.world.get_location(regions[chapter].name + " Complete")
                     mode = self.world.options.logic_difficulty
                     if not index:
-                        self.assertEqual(event.can_reach(state), mode == "expert" or (chapter == 1 and mode == "standard"))
+                        ready = mode == "expert" or (mode == "standard" and (chapter == 1 or not split))
+                        self.assertEqual(event.can_reach(state), ready or (chapter == 1 and not split))
                     for item in (*catalog.capacities, "Shield Block"):
                         if event.can_reach(state):
                             break
@@ -58,7 +64,14 @@ class DarkAgesTestBase(WorldTestBase):
             self.assertTrue(self.multiworld.has_beaten_game(state, self.player))
 
         initial = self.multiworld.precollected_items[self.player]
-        self.assertCountEqual(slot["loadout"], [item.code for item in initial])
+        pool = [item.name for item in self.multiworld.itempool]
+        base = ["Shield Block", "Shield Parry", "Shield Throw Damage"]
+        expected = [self.world.item_id_to_name[code] for code in slot["loadout"]]
+        self.assertCountEqual([item.name for item in initial], expected if split else expected + base)
+        for name in base:
+            self.assertEqual(pool.count(name), int(split))
+        for name in ("Shield Saw", "Shield Charge", "Shield Recall Slam"):
+            self.assertEqual(pool.count(name), 1)
         weapon, melee, shield = (self.world.item_id_to_name[code] for code in slot["loadout"])
         self.assertIn(weapon, catalog.starters)
         self.assertIn(melee, catalog.melees)
