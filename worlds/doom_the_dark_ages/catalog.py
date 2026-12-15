@@ -16,6 +16,7 @@ class ItemData(Entry):
     weapon_class: NotRequired[str]
     starter: NotRequired[bool]
     tiers: NotRequired[int]
+    weight: NotRequired[int]
     requires: NotRequired[list[str]]
 
 
@@ -136,4 +137,7 @@ progression.update(name for name, it in items.items() if it["action"] in {"curre
 starters = [it["name"] for it in campaign["items"] if it.get("starter")]
 melees = [it["name"] for it in campaign["items"] if it["action"] == "melee"]
 shield, = (it["name"] for it in campaign["items"] if it["action"] == "shield")
-filler, = (it["name"] for it in campaign["items"] if it["action"] == "ammo")
+fillers = {name: item["weight"] for name, item in items.items() if "weight" in item}
+traps = frozenset(name for name, item in items.items() if item["action"] in {"enemy", "drain"})
+item_groups["Filler"] = set(fillers)
+item_groups["Traps"] = set(traps)

@@ -25,17 +25,35 @@
         {"id": 51000034, "name": "Shield Charge", "action": "shield_ability", "key": "weapondata/base/shield_base", "field": "shieldLockonChargeParameters"},
         {"id": 51000035, "name": "Shield Throw Damage", "action": "shield_ability", "key": "ability_ShieldThrow/ability_shieldthrow", "field": "shieldCollisionParms"},
         {"id": 51000036, "name": "Shield Saw", "action": "shield_ability", "key": "ability_ShieldThrow/ability_shieldthrow", "field": "sawParms", "requires": ["Shield Throw Damage"]},
-        {"id": 51000037, "name": "Recall Slam", "action": "shield_ability", "key": "perk/player/abilities/shield_throw_enable_recall_slam", "requires": ["Shield Throw Damage"]},
+        {"id": 51000037, "name": "Shield Recall Slam", "action": "shield_ability", "key": "perk/player/abilities/shield_throw_enable_recall_slam", "requires": ["Shield Throw Damage"]},
         {"id": 51000041, "name": "Ground Fissure", "action": "rune", "key": "perk/slayer/shield/rune_ground_fissure", "requires": ["Shield Parry"]},
         {"id": 51000042, "name": "Holy Swarm", "action": "rune", "key": "perk/slayer/shield/rune_holy_swarm", "requires": ["Shield Parry"]},
         {"id": 51000043, "name": "Auto Cannon", "action": "rune", "key": "perk/slayer/shield/rune_auto_cannon", "requires": ["Shield Parry"]},
         {"id": 51000044, "name": "Heaven Splitter", "action": "rune", "key": "perk/slayer/shield/rune_heaven_splitter", "requires": ["Shield Parry"]},
         {"id": 51000051, "name": "Progressive Health Upgrade", "action": "essence", "tiers": 2, "perks": ["health"]},
         {"id": 51000052, "name": "Life Sigil", "action": "life_sigil", "key": "extraLife/extra_life"},
-        {"id": 51000053, "name": "Village of Khalim Secret Key", "action": "secret_key", "key": "map_objects/keycard/secret", "chapter": 1},
-        {"id": 51000054, "name": "Ammo Refill", "action": "ammo", "key": "initialAmmoDecl"},
+        {"id": 51000053, "name": "Secret Key Village of Khalim", "action": "secret_key", "key": "map_objects/keycard/secret", "chapter": 1},
+        {"id": 51000054, "name": "Ammo Refill", "action": "ammo", "key": "initialAmmoDecl", "weight": 20},
         {"id": 51000055, "name": "Progressive Armor Upgrade", "action": "essence", "tiers": 2, "perks": ["armor"]},
-        {"id": 51000056, "name": "Progressive Ammo Upgrade", "action": "essence", "tiers": 2, "perks": ["ammo_shells", "ammo_spikes", "ammo_cells", "ammo_skulls", "ammo_rockets", "ammo_souls"]}
+        {"id": 51000056, "name": "Progressive Ammo Upgrade", "action": "essence", "tiers": 2, "perks": ["ammo_shells", "ammo_spikes", "ammo_cells", "ammo_skulls", "ammo_rockets", "ammo_souls"]},
+        {"id": 51000201, "name": "Small Health", "action": "supply", "key": "health", "amount": 25, "weight": 10},
+        {"id": 51000202, "name": "Large Health", "action": "supply", "key": "health", "amount": 100, "weight": 10},
+        {"id": 51000203, "name": "Small Armor", "action": "supply", "key": "armor", "amount": 25, "weight": 10},
+        {"id": 51000204, "name": "Large Armor", "action": "supply", "key": "armor", "amount": 100, "weight": 10},
+        {"id": 51000205, "name": "Shotgun Ammo", "action": "supply", "key": "ammo/slayer/pool/shells", "amount": 10, "weight": 6},
+        {"id": 51000206, "name": "Spike Ammo", "action": "supply", "key": "ammo/slayer/pool/spikes", "amount": 20, "weight": 6},
+        {"id": 51000207, "name": "Cell Ammo", "action": "supply", "key": "ammo/slayer/pool/cells", "amount": 50, "weight": 6},
+        {"id": 51000208, "name": "Skull Ammo", "action": "supply", "key": "ammo/slayer/pool/skulls", "amount": 50, "weight": 6},
+        {"id": 51000209, "name": "Rocket Ammo", "action": "supply", "key": "ammo/slayer/pool/launcher", "amount": 3, "weight": 6},
+        {"id": 51000210, "name": "Soul Ammo", "action": "supply", "key": "ammo/slayer/pool/souls", "amount": 10, "weight": 6},
+        {"id": 51000211, "name": "BFC Ammo", "action": "supply", "key": "ammo/slayer/base/bfg", "amount": 1, "weight": 3},
+        {"id": 51000212, "name": "10 Gold", "action": "bonus_gold", "key": "Gold", "amount": 10, "weight": 10},
+        {"id": 51000213, "name": "Berserk", "action": "powerup", "effects": ["statuseffect/berserk_haste", "statuseffect/berserk_toughness", "statuseffect/berserk_damageboost"], "weight": 3},
+        {"id": 51000214, "name": "Speed Boost", "action": "powerup", "effects": ["statuseffect/speed_boost"], "weight": 3},
+        {"id": 51000215, "name": "Imp Trap", "action": "enemy", "key": "ai/fodder/imp"},
+        {"id": 51000216, "name": "Soldier Trap", "action": "enemy", "key": "ai/fodder/soldier_blaster"},
+        {"id": 51000217, "name": "Ammo Drain Trap", "action": "drain", "pools": {"ammo/slayer/pool/shells": 5, "ammo/slayer/pool/spikes": 10, "ammo/slayer/pool/cells": 25, "ammo/slayer/pool/skulls": 25, "ammo/slayer/pool/launcher": 2, "ammo/slayer/pool/souls": 5}},
+        {"id": 51000218, "name": "BFC Drain Trap", "action": "drain", "pools": {"ammo/slayer/base/bfg": 1}}
       ],
       "currencies": [
         {
@@ -74,10 +92,10 @@
           "access": {"id": 51000081, "name": "Village of Khalim Access", "action": "chapter_access"},
           "completion": {"entity": "cinematic_sequence_m1_after_info_logic_1", "event": "TriggerEndOfLevel", "quest": "m1_map_completion"},
           "locations": [
-            {"id": 51100001, "name": "Village of Khalim - Imp Toy", "category": "Toy", "entity": "s1_village_progression_pickup_collectible_toys_imp_legacy_toy_pickup_1", "event": "EntityOnPickUp"},
+            {"id": 51100001, "name": "Village of Khalim - Toy - Village", "category": "Toy", "entity": "s1_village_progression_pickup_collectible_toys_imp_legacy_toy_pickup_1", "event": "EntityOnPickUp"},
             {
               "id": 51100002,
-              "name": "Village of Khalim - Power Gauntlet Pod",
+              "name": "Village of Khalim - Power Gauntlet Pod - Village Arena",
               "category": "Equipment",
               "entity": "village_combat_target_relay_flail_pickup",
               "event": "Activate On complete",
@@ -86,39 +104,39 @@
             },
             {
               "id": 51100003,
-              "name": "Village of Khalim - Blue Sentinel Key",
+              "name": "Village of Khalim - Blue Sentinel Key - Village Gate",
               "category": "Story Key",
               "entity": "objective_target_relay_opendoor",
               "event": "Activate on complete",
               "source": "village_game_________info_logic_keycard______536403483",
               "local": "map_objects/keycard/sentinel_blue"
             },
-            {"id": 51100004, "name": "Village of Khalim - Village - Life Sigil", "category": "Life Sigil", "entity": "village_game_pickup_extra_life_extra_life_1_2", "event": "EntityOnPickUp", "reward": "Life Sigil"},
+            {"id": 51100004, "name": "Village of Khalim - Life Sigil - Village", "category": "Life Sigil", "entity": "village_game_pickup_extra_life_extra_life_1_2", "event": "EntityOnPickUp", "reward": "Life Sigil"},
             {
               "id": 51100005,
-              "name": "Village of Khalim - Shredder Pod",
+              "name": "Village of Khalim - Shredder Pod - Beach Approach",
               "category": "Equipment",
               "entity": "sandbox_combat_target_relay_e3_weapon_check",
               "event": "Activate On complete",
               "source": "sandbox_game____logic_mobile_armament_pod_______526402692",
               "reward": "Shredder"
             },
-            {"id": 51100006, "name": "Village of Khalim - Secret Key", "category": "Secret Key", "entity": "sandbox_game_pickup_secret_door_key_1_1370916971", "event": "EntityOnPickUp", "reward": "Village of Khalim Secret Key"},
-            {"id": 51100007, "name": "Village of Khalim - Outside - Life Sigil", "category": "Life Sigil", "entity": "sandbox_game_pickup_extra_life_extra_life_1_5", "event": "EntityOnPickUp", "reward": "Life Sigil"},
+            {"id": 51100006, "name": "Village of Khalim - Secret Key - Outer Ruins", "category": "Secret Key", "entity": "sandbox_game_pickup_secret_door_key_1_1370916971", "event": "EntityOnPickUp", "reward": "Secret Key Village of Khalim"},
+            {"id": 51100007, "name": "Village of Khalim - Life Sigil - Outside the Village", "category": "Life Sigil", "entity": "sandbox_game_pickup_extra_life_extra_life_1_5", "event": "EntityOnPickUp", "reward": "Life Sigil"},
             {
               "id": 51100008,
-              "name": "Village of Khalim - Secret Door - Life Sigil",
+              "name": "Village of Khalim - Life Sigil - Secret Door",
               "category": "Life Sigil",
               "entity": "sandbox_game_pickup_extra_life_extra_life_1_3",
               "event": "EntityOnPickUp",
               "reward": "Life Sigil",
-              "requires": ["Village of Khalim Secret Key"],
+              "requires": ["Secret Key Village of Khalim"],
               "door": "sandbox_game_______logic_door______1_1083084812"
             },
-            {"id": 51100009, "name": "Village of Khalim - Doom Slayer Codex", "category": "Codex", "entity": "sandbox_game_pickup_collectible_codex_1", "event": "EntityOnPickUp"},
-            {"id": 51100010, "name": "Village of Khalim - Soldier Toy", "category": "Toy", "entity": "s2_sandbox_progression_pickup_collectible_toys_soldier_toy_pickup_1", "event": "EntityOnPickUp"},
-            {"id": 51100011, "name": "Village of Khalim - Combat Shotgun Skin", "category": "Skin", "entity": "s2_sandbox_progression_pickup_collectible_weapon_skins_combat_shotgun_skin_b_1", "event": "EntityOnPickUp"},
-            {"id": 51100012, "name": "Village of Khalim - Village of Khalim Codex", "category": "Codex", "entity": "s3_beach_progression_pickup_collectible_codex_1", "event": "EntityOnPickUp"}
+            {"id": 51100009, "name": "Village of Khalim - Codex - Outer Ruins", "category": "Codex", "entity": "sandbox_game_pickup_collectible_codex_1", "event": "EntityOnPickUp"},
+            {"id": 51100010, "name": "Village of Khalim - Toy - Beach Approach", "category": "Toy", "entity": "s2_sandbox_progression_pickup_collectible_toys_soldier_toy_pickup_1", "event": "EntityOnPickUp"},
+            {"id": 51100011, "name": "Village of Khalim - Skin - Outer Ruins", "category": "Skin", "entity": "s2_sandbox_progression_pickup_collectible_weapon_skins_combat_shotgun_skin_b_1", "event": "EntityOnPickUp"},
+            {"id": 51100012, "name": "Village of Khalim - Codex - Beach", "category": "Codex", "entity": "s3_beach_progression_pickup_collectible_codex_1", "event": "EntityOnPickUp"}
           ]
         },
         {
@@ -130,81 +148,81 @@
           "access": {"id": 51000082, "name": "Hebeth Access", "action": "chapter_access"},
           "completion": {"entity": "s3c_atlan_church_exterior_game_target_relay_end_level", "event": "TriggerEndOfLevel", "quest": "m2_map_completion"},
           "locations": [
-            {"id": 51101001, "name": "Hebeth - First Shrine - Gold Chest", "category": "Gold", "entity": "s1_facility_v2_gold_target_melee_gold_large_melee_475136550", "event": "EntityOnPickUp", "physical": {"Gold": 50, "chests": 1}},
-            {"id": 51101002, "name": "Hebeth - Shrine Approach - Gold Stack", "category": "Gold", "entity": "objective_pickup_gold_gold_medium_1", "event": "EntityOnPickUp", "physical": {"Gold": 8}},
-            {"id": 51101003, "name": "Hebeth - First Shrine - Gold Stack", "category": "Gold", "entity": "objective_pickup_gold_gold_medium_2", "event": "EntityOnPickUp", "physical": {"Gold": 8}},
-            {"id": 51101004, "name": "Hebeth - First Shrine - Gold Row 1/3", "category": "Gold", "entity": "objective_pickup_gold_gold_small_1", "event": "EntityOnPickUp", "physical": {"Gold": 1}},
-            {"id": 51101005, "name": "Hebeth - First Shrine - Gold Row 2/3", "category": "Gold", "entity": "objective_pickup_gold_gold_small_2", "event": "EntityOnPickUp", "physical": {"Gold": 1}},
-            {"id": 51101006, "name": "Hebeth - First Shrine - Gold Row 3/3", "category": "Gold", "entity": "objective_pickup_gold_gold_small_3", "event": "EntityOnPickUp", "physical": {"Gold": 1}},
-            {"id": 51101007, "name": "Hebeth - Shrine Upper Path - Gold 3/3", "category": "Gold", "entity": "objective_pickup_gold_gold_small_5", "event": "EntityOnPickUp", "physical": {"Gold": 1}},
-            {"id": 51101008, "name": "Hebeth - Shrine Upper Path - Gold 1/3", "category": "Gold", "entity": "objective_pickup_gold_gold_small_6", "event": "EntityOnPickUp", "physical": {"Gold": 1}},
-            {"id": 51101009, "name": "Hebeth - Shrine Approach - Gold Trio 1/3", "category": "Gold", "entity": "objective_pickup_gold_gold_small_7", "event": "EntityOnPickUp", "physical": {"Gold": 1}},
-            {"id": 51101010, "name": "Hebeth - Shrine Approach - Gold Trio 2/3", "category": "Gold", "entity": "objective_pickup_gold_gold_small_8", "event": "EntityOnPickUp", "physical": {"Gold": 1}},
-            {"id": 51101011, "name": "Hebeth - Shrine Approach - Gold Trio 3/3", "category": "Gold", "entity": "objective_pickup_gold_gold_small_9", "event": "EntityOnPickUp", "physical": {"Gold": 1}},
-            {"id": 51101012, "name": "Hebeth - Shrine Upper Path - Gold 2/3", "category": "Gold", "entity": "objective_pickup_gold_gold_small_10", "event": "EntityOnPickUp", "physical": {"Gold": 1}},
-            {"id": 51101013, "name": "Hebeth - Lower Facility - Gold Chest", "category": "Gold", "entity": "s1_facility_v2_gold_target_melee_gold_large_melee_986148819", "event": "EntityOnPickUp", "physical": {"Gold": 50, "chests": 1}},
-            {"id": 51101014, "name": "Hebeth - West Facility - Gold Stack", "category": "Gold", "entity": "s1_facility_v2_gold_pickup_gold_gold_medium_19", "event": "EntityOnPickUp", "physical": {"Gold": 8}},
-            {"id": 51101015, "name": "Hebeth - East Ledge - Gold Stack 1/2", "category": "Gold", "entity": "s1_facility_v2_gold_pickup_gold_gold_medium_26", "event": "EntityOnPickUp", "physical": {"Gold": 8}},
-            {"id": 51101016, "name": "Hebeth - East Ledge - Gold Stack 2/2", "category": "Gold", "entity": "s1_facility_v2_gold_pickup_gold_gold_medium_27", "event": "EntityOnPickUp", "physical": {"Gold": 8}},
-            {"id": 51101017, "name": "Hebeth - Central Facility - Gold Stack 1", "category": "Gold", "entity": "s1_facility_v2_gold_pickup_gold_gold_medium_30", "event": "EntityOnPickUp", "physical": {"Gold": 8}},
-            {"id": 51101018, "name": "Hebeth - South Facility - Gold Stack", "category": "Gold", "entity": "s1_facility_v2_gold_pickup_gold_gold_medium_32", "event": "EntityOnPickUp", "physical": {"Gold": 8}},
-            {"id": 51101019, "name": "Hebeth - Central Facility - Gold Stack 2", "category": "Gold", "entity": "s1_facility_v2_gold_pickup_gold_gold_medium_33", "event": "EntityOnPickUp", "physical": {"Gold": 8}},
-            {"id": 51101020, "name": "Hebeth - Lower Walkway - Gold Row 2/5", "category": "Gold", "entity": "s1_facility_v2_gold_pickup_gold_gold_small_132", "event": "EntityOnPickUp", "physical": {"Gold": 1}},
-            {"id": 51101021, "name": "Hebeth - Lower Walkway - Gold Row 3/5", "category": "Gold", "entity": "s1_facility_v2_gold_pickup_gold_gold_small_133", "event": "EntityOnPickUp", "physical": {"Gold": 1}},
-            {"id": 51101022, "name": "Hebeth - Lower Walkway - Gold Row 4/5", "category": "Gold", "entity": "s1_facility_v2_gold_pickup_gold_gold_small_134", "event": "EntityOnPickUp", "physical": {"Gold": 1}},
-            {"id": 51101023, "name": "Hebeth - East Platform - Gold 3/5", "category": "Gold", "entity": "s1_facility_v2_gold_pickup_gold_gold_small_145", "event": "EntityOnPickUp", "physical": {"Gold": 1}},
-            {"id": 51101024, "name": "Hebeth - East Platform - Gold 4/5", "category": "Gold", "entity": "s1_facility_v2_gold_pickup_gold_gold_small_146", "event": "EntityOnPickUp", "physical": {"Gold": 1}},
-            {"id": 51101025, "name": "Hebeth - East Platform - Gold 5/5", "category": "Gold", "entity": "s1_facility_v2_gold_pickup_gold_gold_small_147", "event": "EntityOnPickUp", "physical": {"Gold": 1}},
-            {"id": 51101026, "name": "Hebeth - East Platform - Gold 1/5", "category": "Gold", "entity": "s1_facility_v2_gold_pickup_gold_gold_small_148", "event": "EntityOnPickUp", "physical": {"Gold": 1}},
-            {"id": 51101027, "name": "Hebeth - East Platform - Gold 2/5", "category": "Gold", "entity": "s1_facility_v2_gold_pickup_gold_gold_small_149", "event": "EntityOnPickUp", "physical": {"Gold": 1}},
-            {"id": 51101028, "name": "Hebeth - Lower Walkway - Gold Row 1/5", "category": "Gold", "entity": "s1_facility_v2_gold_pickup_gold_gold_small_168", "event": "EntityOnPickUp", "physical": {"Gold": 1}},
-            {"id": 51101029, "name": "Hebeth - Lower Walkway - Gold Row 5/5", "category": "Gold", "entity": "s1_facility_v2_gold_pickup_gold_gold_small_169", "event": "EntityOnPickUp", "physical": {"Gold": 1}},
-            {"id": 51101030, "name": "Hebeth - Upper Walkway - Gold Row 1/5", "category": "Gold", "entity": "s1_facility_v2_gold_pickup_gold_gold_small_180", "event": "EntityOnPickUp", "physical": {"Gold": 1}},
-            {"id": 51101031, "name": "Hebeth - Lower Facility - Gold Row 3/3", "category": "Gold", "entity": "s1_facility_v2_gold_pickup_gold_gold_small_191", "event": "EntityOnPickUp", "physical": {"Gold": 1}},
-            {"id": 51101032, "name": "Hebeth - Lower Facility - Gold Row 2/3", "category": "Gold", "entity": "s1_facility_v2_gold_pickup_gold_gold_small_196", "event": "EntityOnPickUp", "physical": {"Gold": 1}},
-            {"id": 51101033, "name": "Hebeth - Lower Facility - Gold Row 1/3", "category": "Gold", "entity": "s1_facility_v2_gold_pickup_gold_gold_small_197", "event": "EntityOnPickUp", "physical": {"Gold": 1}},
-            {"id": 51101034, "name": "Hebeth - Lower Facility - Gold Corner 3/5", "category": "Gold", "entity": "s1_facility_v2_gold_pickup_gold_gold_small_198", "event": "EntityOnPickUp", "physical": {"Gold": 1}},
-            {"id": 51101035, "name": "Hebeth - Lower Facility - Gold Corner 2/5", "category": "Gold", "entity": "s1_facility_v2_gold_pickup_gold_gold_small_199", "event": "EntityOnPickUp", "physical": {"Gold": 1}},
-            {"id": 51101036, "name": "Hebeth - Lower Facility - Gold Corner 4/5", "category": "Gold", "entity": "s1_facility_v2_gold_pickup_gold_gold_small_200", "event": "EntityOnPickUp", "physical": {"Gold": 1}},
-            {"id": 51101037, "name": "Hebeth - Upper Walkway - Gold Row 2/5", "category": "Gold", "entity": "s1_facility_v2_gold_pickup_gold_gold_small_201", "event": "EntityOnPickUp", "physical": {"Gold": 1}},
-            {"id": 51101038, "name": "Hebeth - Upper Walkway - Gold Row 3/5", "category": "Gold", "entity": "s1_facility_v2_gold_pickup_gold_gold_small_202", "event": "EntityOnPickUp", "physical": {"Gold": 1}},
-            {"id": 51101039, "name": "Hebeth - Upper Walkway - Gold Row 4/5", "category": "Gold", "entity": "s1_facility_v2_gold_pickup_gold_gold_small_203", "event": "EntityOnPickUp", "physical": {"Gold": 1}},
-            {"id": 51101040, "name": "Hebeth - Upper Walkway - Gold Row 5/5", "category": "Gold", "entity": "s1_facility_v2_gold_pickup_gold_gold_small_204", "event": "EntityOnPickUp", "physical": {"Gold": 1}},
-            {"id": 51101041, "name": "Hebeth - Lower Facility - Gold Corner 5/5", "category": "Gold", "entity": "s1_facility_v2_gold_pickup_gold_gold_small_205", "event": "EntityOnPickUp", "physical": {"Gold": 1}},
-            {"id": 51101042, "name": "Hebeth - Lower Facility - Gold Corner 1/5", "category": "Gold", "entity": "s1_facility_v2_gold_pickup_gold_gold_small_206", "event": "EntityOnPickUp", "physical": {"Gold": 1}},
-            {"id": 51101043, "name": "Hebeth - South Corridor - Sigil Trail 6/9", "category": "Gold", "entity": "s1_facility_v2_gold_pickup_gold_gold_small_207", "event": "EntityOnPickUp", "physical": {"Gold": 1}},
-            {"id": 51101044, "name": "Hebeth - South Corridor - Sigil Trail 5/9", "category": "Gold", "entity": "s1_facility_v2_gold_pickup_gold_gold_small_208", "event": "EntityOnPickUp", "physical": {"Gold": 1}},
-            {"id": 51101045, "name": "Hebeth - South Corridor - Sigil Trail 3/9", "category": "Gold", "entity": "s1_facility_v2_gold_pickup_gold_gold_small_209", "event": "EntityOnPickUp", "physical": {"Gold": 1}},
-            {"id": 51101046, "name": "Hebeth - South Corridor - Sigil Trail 4/9", "category": "Gold", "entity": "s1_facility_v2_gold_pickup_gold_gold_small_210", "event": "EntityOnPickUp", "physical": {"Gold": 1}},
-            {"id": 51101047, "name": "Hebeth - South Corridor - Sigil Trail 1/9", "category": "Gold", "entity": "s1_facility_v2_gold_pickup_gold_gold_small_213", "event": "EntityOnPickUp", "physical": {"Gold": 1}},
-            {"id": 51101048, "name": "Hebeth - South Corridor - Sigil Trail 2/9", "category": "Gold", "entity": "s1_facility_v2_gold_pickup_gold_gold_small_214", "event": "EntityOnPickUp", "physical": {"Gold": 1}},
-            {"id": 51101049, "name": "Hebeth - South Corridor - Sigil Trail 7/9", "category": "Gold", "entity": "s1_facility_v2_gold_pickup_gold_gold_small_215", "event": "EntityOnPickUp", "physical": {"Gold": 1}},
-            {"id": 51101050, "name": "Hebeth - South Corridor - Sigil Trail 8/9", "category": "Gold", "entity": "s1_facility_v2_gold_pickup_gold_gold_small_216", "event": "EntityOnPickUp", "physical": {"Gold": 1}},
-            {"id": 51101051, "name": "Hebeth - South Corridor - Sigil Trail 9/9", "category": "Gold", "entity": "s1_facility_v2_gold_pickup_gold_gold_small_218", "event": "EntityOnPickUp", "physical": {"Gold": 1}},
-            {"id": 51101052, "name": "Hebeth - South Ledge - Gold Arc 5/5", "category": "Gold", "entity": "s1_facility_v2_gold_pickup_gold_gold_small_219", "event": "EntityOnPickUp", "physical": {"Gold": 1}},
-            {"id": 51101053, "name": "Hebeth - South Ledge - Gold Arc 4/5", "category": "Gold", "entity": "s1_facility_v2_gold_pickup_gold_gold_small_220", "event": "EntityOnPickUp", "physical": {"Gold": 1}},
-            {"id": 51101054, "name": "Hebeth - South Ledge - Gold Arc 3/5", "category": "Gold", "entity": "s1_facility_v2_gold_pickup_gold_gold_small_221", "event": "EntityOnPickUp", "physical": {"Gold": 1}},
-            {"id": 51101055, "name": "Hebeth - South Ledge - Gold Arc 2/5", "category": "Gold", "entity": "s1_facility_v2_gold_pickup_gold_gold_small_222", "event": "EntityOnPickUp", "physical": {"Gold": 1}},
-            {"id": 51101056, "name": "Hebeth - South Ledge - Gold Arc 1/5", "category": "Gold", "entity": "s1_facility_v2_gold_pickup_gold_gold_small_223", "event": "EntityOnPickUp", "physical": {"Gold": 1}},
+            {"id": 51101001, "name": "Hebeth - Gold Chest - First Shrine", "category": "Gold", "entity": "s1_facility_v2_gold_target_melee_gold_large_melee_475136550", "event": "EntityOnPickUp", "physical": {"Gold": 50, "chests": 1}},
+            {"id": 51101002, "name": "Hebeth - Gold - Shrine Approach", "category": "Gold", "entity": "objective_pickup_gold_gold_medium_1", "event": "EntityOnPickUp", "physical": {"Gold": 8}},
+            {"id": 51101003, "name": "Hebeth - Gold - First Shrine", "category": "Gold", "entity": "objective_pickup_gold_gold_medium_2", "event": "EntityOnPickUp", "physical": {"Gold": 8}},
+            {"id": 51101004, "name": "Hebeth - Gold - First Shrine Path 1", "category": "Gold", "entity": "objective_pickup_gold_gold_small_1", "event": "EntityOnPickUp", "physical": {"Gold": 1}},
+            {"id": 51101005, "name": "Hebeth - Gold - First Shrine Path 2", "category": "Gold", "entity": "objective_pickup_gold_gold_small_2", "event": "EntityOnPickUp", "physical": {"Gold": 1}},
+            {"id": 51101006, "name": "Hebeth - Gold - First Shrine Path 3", "category": "Gold", "entity": "objective_pickup_gold_gold_small_3", "event": "EntityOnPickUp", "physical": {"Gold": 1}},
+            {"id": 51101007, "name": "Hebeth - Gold - Shrine Upper Path 3", "category": "Gold", "entity": "objective_pickup_gold_gold_small_5", "event": "EntityOnPickUp", "physical": {"Gold": 1}},
+            {"id": 51101008, "name": "Hebeth - Gold - Shrine Upper Path 1", "category": "Gold", "entity": "objective_pickup_gold_gold_small_6", "event": "EntityOnPickUp", "physical": {"Gold": 1}},
+            {"id": 51101009, "name": "Hebeth - Gold - Shrine Approach Path 1", "category": "Gold", "entity": "objective_pickup_gold_gold_small_7", "event": "EntityOnPickUp", "physical": {"Gold": 1}},
+            {"id": 51101010, "name": "Hebeth - Gold - Shrine Approach Path 2", "category": "Gold", "entity": "objective_pickup_gold_gold_small_8", "event": "EntityOnPickUp", "physical": {"Gold": 1}},
+            {"id": 51101011, "name": "Hebeth - Gold - Shrine Approach Path 3", "category": "Gold", "entity": "objective_pickup_gold_gold_small_9", "event": "EntityOnPickUp", "physical": {"Gold": 1}},
+            {"id": 51101012, "name": "Hebeth - Gold - Shrine Upper Path 2", "category": "Gold", "entity": "objective_pickup_gold_gold_small_10", "event": "EntityOnPickUp", "physical": {"Gold": 1}},
+            {"id": 51101013, "name": "Hebeth - Gold Chest - Lower Facility", "category": "Gold", "entity": "s1_facility_v2_gold_target_melee_gold_large_melee_986148819", "event": "EntityOnPickUp", "physical": {"Gold": 50, "chests": 1}},
+            {"id": 51101014, "name": "Hebeth - Gold - West Facility", "category": "Gold", "entity": "s1_facility_v2_gold_pickup_gold_gold_medium_19", "event": "EntityOnPickUp", "physical": {"Gold": 8}},
+            {"id": 51101015, "name": "Hebeth - Gold - East Ledge 1", "category": "Gold", "entity": "s1_facility_v2_gold_pickup_gold_gold_medium_26", "event": "EntityOnPickUp", "physical": {"Gold": 8}},
+            {"id": 51101016, "name": "Hebeth - Gold - East Ledge 2", "category": "Gold", "entity": "s1_facility_v2_gold_pickup_gold_gold_medium_27", "event": "EntityOnPickUp", "physical": {"Gold": 8}},
+            {"id": 51101017, "name": "Hebeth - Gold - Central Facility 1", "category": "Gold", "entity": "s1_facility_v2_gold_pickup_gold_gold_medium_30", "event": "EntityOnPickUp", "physical": {"Gold": 8}},
+            {"id": 51101018, "name": "Hebeth - Gold - South Facility", "category": "Gold", "entity": "s1_facility_v2_gold_pickup_gold_gold_medium_32", "event": "EntityOnPickUp", "physical": {"Gold": 8}},
+            {"id": 51101019, "name": "Hebeth - Gold - Central Facility 2", "category": "Gold", "entity": "s1_facility_v2_gold_pickup_gold_gold_medium_33", "event": "EntityOnPickUp", "physical": {"Gold": 8}},
+            {"id": 51101020, "name": "Hebeth - Gold - Lower Walkway 2", "category": "Gold", "entity": "s1_facility_v2_gold_pickup_gold_gold_small_132", "event": "EntityOnPickUp", "physical": {"Gold": 1}},
+            {"id": 51101021, "name": "Hebeth - Gold - Lower Walkway 3", "category": "Gold", "entity": "s1_facility_v2_gold_pickup_gold_gold_small_133", "event": "EntityOnPickUp", "physical": {"Gold": 1}},
+            {"id": 51101022, "name": "Hebeth - Gold - Lower Walkway 4", "category": "Gold", "entity": "s1_facility_v2_gold_pickup_gold_gold_small_134", "event": "EntityOnPickUp", "physical": {"Gold": 1}},
+            {"id": 51101023, "name": "Hebeth - Gold - East Platform 3", "category": "Gold", "entity": "s1_facility_v2_gold_pickup_gold_gold_small_145", "event": "EntityOnPickUp", "physical": {"Gold": 1}},
+            {"id": 51101024, "name": "Hebeth - Gold - East Platform 4", "category": "Gold", "entity": "s1_facility_v2_gold_pickup_gold_gold_small_146", "event": "EntityOnPickUp", "physical": {"Gold": 1}},
+            {"id": 51101025, "name": "Hebeth - Gold - East Platform 5", "category": "Gold", "entity": "s1_facility_v2_gold_pickup_gold_gold_small_147", "event": "EntityOnPickUp", "physical": {"Gold": 1}},
+            {"id": 51101026, "name": "Hebeth - Gold - East Platform 1", "category": "Gold", "entity": "s1_facility_v2_gold_pickup_gold_gold_small_148", "event": "EntityOnPickUp", "physical": {"Gold": 1}},
+            {"id": 51101027, "name": "Hebeth - Gold - East Platform 2", "category": "Gold", "entity": "s1_facility_v2_gold_pickup_gold_gold_small_149", "event": "EntityOnPickUp", "physical": {"Gold": 1}},
+            {"id": 51101028, "name": "Hebeth - Gold - Lower Walkway 1", "category": "Gold", "entity": "s1_facility_v2_gold_pickup_gold_gold_small_168", "event": "EntityOnPickUp", "physical": {"Gold": 1}},
+            {"id": 51101029, "name": "Hebeth - Gold - Lower Walkway 5", "category": "Gold", "entity": "s1_facility_v2_gold_pickup_gold_gold_small_169", "event": "EntityOnPickUp", "physical": {"Gold": 1}},
+            {"id": 51101030, "name": "Hebeth - Gold - Upper Walkway 1", "category": "Gold", "entity": "s1_facility_v2_gold_pickup_gold_gold_small_180", "event": "EntityOnPickUp", "physical": {"Gold": 1}},
+            {"id": 51101031, "name": "Hebeth - Gold - Lower Facility 3", "category": "Gold", "entity": "s1_facility_v2_gold_pickup_gold_gold_small_191", "event": "EntityOnPickUp", "physical": {"Gold": 1}},
+            {"id": 51101032, "name": "Hebeth - Gold - Lower Facility 2", "category": "Gold", "entity": "s1_facility_v2_gold_pickup_gold_gold_small_196", "event": "EntityOnPickUp", "physical": {"Gold": 1}},
+            {"id": 51101033, "name": "Hebeth - Gold - Lower Facility 1", "category": "Gold", "entity": "s1_facility_v2_gold_pickup_gold_gold_small_197", "event": "EntityOnPickUp", "physical": {"Gold": 1}},
+            {"id": 51101034, "name": "Hebeth - Gold - Lower Facility Corner 3", "category": "Gold", "entity": "s1_facility_v2_gold_pickup_gold_gold_small_198", "event": "EntityOnPickUp", "physical": {"Gold": 1}},
+            {"id": 51101035, "name": "Hebeth - Gold - Lower Facility Corner 2", "category": "Gold", "entity": "s1_facility_v2_gold_pickup_gold_gold_small_199", "event": "EntityOnPickUp", "physical": {"Gold": 1}},
+            {"id": 51101036, "name": "Hebeth - Gold - Lower Facility Corner 4", "category": "Gold", "entity": "s1_facility_v2_gold_pickup_gold_gold_small_200", "event": "EntityOnPickUp", "physical": {"Gold": 1}},
+            {"id": 51101037, "name": "Hebeth - Gold - Upper Walkway 2", "category": "Gold", "entity": "s1_facility_v2_gold_pickup_gold_gold_small_201", "event": "EntityOnPickUp", "physical": {"Gold": 1}},
+            {"id": 51101038, "name": "Hebeth - Gold - Upper Walkway 3", "category": "Gold", "entity": "s1_facility_v2_gold_pickup_gold_gold_small_202", "event": "EntityOnPickUp", "physical": {"Gold": 1}},
+            {"id": 51101039, "name": "Hebeth - Gold - Upper Walkway 4", "category": "Gold", "entity": "s1_facility_v2_gold_pickup_gold_gold_small_203", "event": "EntityOnPickUp", "physical": {"Gold": 1}},
+            {"id": 51101040, "name": "Hebeth - Gold - Upper Walkway 5", "category": "Gold", "entity": "s1_facility_v2_gold_pickup_gold_gold_small_204", "event": "EntityOnPickUp", "physical": {"Gold": 1}},
+            {"id": 51101041, "name": "Hebeth - Gold - Lower Facility Corner 5", "category": "Gold", "entity": "s1_facility_v2_gold_pickup_gold_gold_small_205", "event": "EntityOnPickUp", "physical": {"Gold": 1}},
+            {"id": 51101042, "name": "Hebeth - Gold - Lower Facility Corner 1", "category": "Gold", "entity": "s1_facility_v2_gold_pickup_gold_gold_small_206", "event": "EntityOnPickUp", "physical": {"Gold": 1}},
+            {"id": 51101043, "name": "Hebeth - Gold - South Corridor Sigil Trail 6", "category": "Gold", "entity": "s1_facility_v2_gold_pickup_gold_gold_small_207", "event": "EntityOnPickUp", "physical": {"Gold": 1}},
+            {"id": 51101044, "name": "Hebeth - Gold - South Corridor Sigil Trail 5", "category": "Gold", "entity": "s1_facility_v2_gold_pickup_gold_gold_small_208", "event": "EntityOnPickUp", "physical": {"Gold": 1}},
+            {"id": 51101045, "name": "Hebeth - Gold - South Corridor Sigil Trail 3", "category": "Gold", "entity": "s1_facility_v2_gold_pickup_gold_gold_small_209", "event": "EntityOnPickUp", "physical": {"Gold": 1}},
+            {"id": 51101046, "name": "Hebeth - Gold - South Corridor Sigil Trail 4", "category": "Gold", "entity": "s1_facility_v2_gold_pickup_gold_gold_small_210", "event": "EntityOnPickUp", "physical": {"Gold": 1}},
+            {"id": 51101047, "name": "Hebeth - Gold - South Corridor Sigil Trail 1", "category": "Gold", "entity": "s1_facility_v2_gold_pickup_gold_gold_small_213", "event": "EntityOnPickUp", "physical": {"Gold": 1}},
+            {"id": 51101048, "name": "Hebeth - Gold - South Corridor Sigil Trail 2", "category": "Gold", "entity": "s1_facility_v2_gold_pickup_gold_gold_small_214", "event": "EntityOnPickUp", "physical": {"Gold": 1}},
+            {"id": 51101049, "name": "Hebeth - Gold - South Corridor Sigil Trail 7", "category": "Gold", "entity": "s1_facility_v2_gold_pickup_gold_gold_small_215", "event": "EntityOnPickUp", "physical": {"Gold": 1}},
+            {"id": 51101050, "name": "Hebeth - Gold - South Corridor Sigil Trail 8", "category": "Gold", "entity": "s1_facility_v2_gold_pickup_gold_gold_small_216", "event": "EntityOnPickUp", "physical": {"Gold": 1}},
+            {"id": 51101051, "name": "Hebeth - Gold - South Corridor Sigil Trail 9", "category": "Gold", "entity": "s1_facility_v2_gold_pickup_gold_gold_small_218", "event": "EntityOnPickUp", "physical": {"Gold": 1}},
+            {"id": 51101052, "name": "Hebeth - Gold - South Ledge 5", "category": "Gold", "entity": "s1_facility_v2_gold_pickup_gold_gold_small_219", "event": "EntityOnPickUp", "physical": {"Gold": 1}},
+            {"id": 51101053, "name": "Hebeth - Gold - South Ledge 4", "category": "Gold", "entity": "s1_facility_v2_gold_pickup_gold_gold_small_220", "event": "EntityOnPickUp", "physical": {"Gold": 1}},
+            {"id": 51101054, "name": "Hebeth - Gold - South Ledge 3", "category": "Gold", "entity": "s1_facility_v2_gold_pickup_gold_gold_small_221", "event": "EntityOnPickUp", "physical": {"Gold": 1}},
+            {"id": 51101055, "name": "Hebeth - Gold - South Ledge 2", "category": "Gold", "entity": "s1_facility_v2_gold_pickup_gold_gold_small_222", "event": "EntityOnPickUp", "physical": {"Gold": 1}},
+            {"id": 51101056, "name": "Hebeth - Gold - South Ledge 1", "category": "Gold", "entity": "s1_facility_v2_gold_pickup_gold_gold_small_223", "event": "EntityOnPickUp", "physical": {"Gold": 1}},
             {
               "id": 51101061,
-              "name": "Hebeth - Weapons Facility - Blue UAC Key",
+              "name": "Hebeth - Blue UAC Key - Weapons Facility",
               "category": "Story Key",
               "entity": "s1_facility_v2_game_target_relay_keycard_pickedup",
               "event": "activate on start",
               "local": "map_objects/keycard/uac_blue",
               "source": "s1_facility_v2_game_________info_logic_keycard______109482278"
             },
-            {"id": 51101062, "name": "Hebeth - Weapons Facility - Accelerator Pickup", "category": "Equipment", "entity": "s1_facility_v2_game_target_relay_got_plasma_accelerator", "event": "EntityActivate", "reward": "Accelerator", "source": "s1_facility_v2_game_info_logic_plasma_sync"},
-            {"id": 51101063, "name": "Hebeth - Weapons Facility - Imp Stalker Toy", "category": "Toy", "entity": "s1_facility_v2_gold_pickup_collectible_toys_impstalker_toy_pickup_1", "event": "EntityOnPickUp"},
-            {"id": 51101064, "name": "Hebeth - Lower Facility - Shredder Skin", "category": "Skin", "entity": "s1_facility_v2_gold_pickup_collectible_weapon_skins_railspike_blackjack_skin_b_1", "event": "EntityOnPickUp"},
-            {"id": 51101065, "name": "Hebeth - Weapons Facility - Hebeth Codex", "category": "Codex", "entity": "s1_facility_v2_gold_pickup_collectible_codex_1", "event": "EntityOnPickUp"},
-            {"id": 51101066, "name": "Hebeth - North Facility - Life Sigil", "category": "Life Sigil", "entity": "s1_facility_v2_pickups_pickup_extra_life_extra_life_1_5", "event": "EntityOnPickUp", "reward": "Life Sigil"},
-            {"id": 51101067, "name": "Hebeth - Lower Walkway - Life Sigil", "category": "Life Sigil", "entity": "s1_facility_v2_pickups_pickup_extra_life_extra_life_1_6", "event": "EntityOnPickUp", "reward": "Life Sigil"},
-            {"id": 51101068, "name": "Hebeth - South Corridor - Life Sigil", "category": "Life Sigil", "entity": "s1_facility_v2_pickups_pickup_extra_life_extra_life_1_7", "event": "EntityOnPickUp", "reward": "Life Sigil"},
+            {"id": 51101062, "name": "Hebeth - Accelerator - Weapons Facility", "category": "Equipment", "entity": "s1_facility_v2_game_target_relay_got_plasma_accelerator", "event": "EntityActivate", "reward": "Accelerator", "source": "s1_facility_v2_game_info_logic_plasma_sync"},
+            {"id": 51101063, "name": "Hebeth - Toy - Weapons Facility", "category": "Toy", "entity": "s1_facility_v2_gold_pickup_collectible_toys_impstalker_toy_pickup_1", "event": "EntityOnPickUp"},
+            {"id": 51101064, "name": "Hebeth - Skin - Lower Facility", "category": "Skin", "entity": "s1_facility_v2_gold_pickup_collectible_weapon_skins_railspike_blackjack_skin_b_1", "event": "EntityOnPickUp"},
+            {"id": 51101065, "name": "Hebeth - Codex - Weapons Facility", "category": "Codex", "entity": "s1_facility_v2_gold_pickup_collectible_codex_1", "event": "EntityOnPickUp"},
+            {"id": 51101066, "name": "Hebeth - Life Sigil - North Facility", "category": "Life Sigil", "entity": "s1_facility_v2_pickups_pickup_extra_life_extra_life_1_5", "event": "EntityOnPickUp", "reward": "Life Sigil"},
+            {"id": 51101067, "name": "Hebeth - Life Sigil - Lower Walkway", "category": "Life Sigil", "entity": "s1_facility_v2_pickups_pickup_extra_life_extra_life_1_6", "event": "EntityOnPickUp", "reward": "Life Sigil"},
+            {"id": 51101068, "name": "Hebeth - Life Sigil - South Corridor", "category": "Life Sigil", "entity": "s1_facility_v2_pickups_pickup_extra_life_extra_life_1_7", "event": "EntityOnPickUp", "reward": "Life Sigil"},
             {
               "id": 51101069,
-              "name": "Hebeth - Shield Saw - Armament Pod",
+              "name": "Hebeth - Shield Saw Pod - Landing Site",
               "category": "Equipment",
               "entity": "tutorial4_target_relay_got_shield_throw",
               "event": "Activate On complete",
@@ -213,7 +231,7 @@
             },
             {
               "id": 51101070,
-              "name": "Hebeth - Commander - Demonic Essence",
+              "name": "Hebeth - Demonic Essence - Commander",
               "category": "Essence",
               "entity": "s3c_atlan_church_exterior_combat_combat_encounter_manager_goredeck_leader",
               "event": "giveEssence",
@@ -452,7 +470,7 @@
               "step": "perks_t1",
               "currency": "Gold",
               "cost": 50,
-              "upgrade": {"id": 51000101, "name": "Combat Shotgun - Incendiary Shells", "action": "upgrade", "perks": ["perk/slayer/weapons/shotgun_combat/ui/ui_incendiary_shells"]}
+              "upgrade": {"id": 51000101, "name": "Combat Shotgun Incendiary Shells", "action": "upgrade", "perks": ["perk/slayer/weapons/shotgun_combat/ui/ui_incendiary_shells"]}
             },
             {
               "id": 51102002,
@@ -462,7 +480,7 @@
               "step": "perks_t2",
               "currency": "Gold",
               "cost": 125,
-              "upgrade": {"id": 51000102, "name": "Combat Shotgun - Armor / Burn Explosion", "action": "upgrade", "perks": ["perk/slayer/weapons/shotgun_combat/ui/ui_generated_armor", "perk/slayer/weapons/shotgun_combat/ui/ui_explode_on_max_burn"]}
+              "upgrade": {"id": 51000102, "name": "Combat Shotgun Armor / Burn Explosion", "action": "upgrade", "perks": ["perk/slayer/weapons/shotgun_combat/ui/ui_generated_armor", "perk/slayer/weapons/shotgun_combat/ui/ui_explode_on_max_burn"]}
             },
             {
               "id": 51102003,
@@ -472,7 +490,7 @@
               "step": "perks_t3",
               "currency": "Ruby",
               "cost": 1,
-              "upgrade": {"id": 51000103, "name": "Combat Shotgun - Fire Rate / Improved Burn", "action": "upgrade", "perks": ["perk/slayer/weapons/shotgun_combat/ui/ui_rate_of_fire", "perk/slayer/weapons/shotgun_combat/ui/ui_enhanced_incendiary_shells"]}
+              "upgrade": {"id": 51000103, "name": "Combat Shotgun Fire Rate / Improved Burn", "action": "upgrade", "perks": ["perk/slayer/weapons/shotgun_combat/ui/ui_rate_of_fire", "perk/slayer/weapons/shotgun_combat/ui/ui_enhanced_incendiary_shells"]}
             },
             {
               "id": 51102004,
@@ -482,7 +500,7 @@
               "step": "perks_t4",
               "currency": "Wraithstone",
               "cost": 1,
-              "upgrade": {"id": 51000104, "name": "Combat Shotgun - Mastery", "action": "upgrade", "perks": ["perk/slayer/weapons/shotgun_combat/ui/ui_spawn_count"]}
+              "upgrade": {"id": 51000104, "name": "Combat Shotgun Mastery", "action": "upgrade", "perks": ["perk/slayer/weapons/shotgun_combat/ui/ui_spawn_count"]}
             }
           ],
           "quest": "quest_unlockable_weapon_combat_shotgun",
@@ -500,7 +518,7 @@
               "step": "perks_t1",
               "currency": "Gold",
               "cost": 250,
-              "upgrade": {"id": 51000105, "name": "Super Shotgun - Fire Rate", "action": "upgrade", "perks": ["perk/slayer/weapons/shotgun_super/ui/ui_rate_of_fire"]}
+              "upgrade": {"id": 51000105, "name": "Super Shotgun Fire Rate", "action": "upgrade", "perks": ["perk/slayer/weapons/shotgun_super/ui/ui_rate_of_fire"]}
             },
             {
               "id": 51102006,
@@ -510,7 +528,7 @@
               "step": "perks_t2",
               "currency": "Ruby",
               "cost": 3,
-              "upgrade": {"id": 51000106, "name": "Super Shotgun - Armor Damage", "action": "upgrade", "perks": ["perk/slayer/weapons/shotgun_super/ui/ui_armor_damage"]}
+              "upgrade": {"id": 51000106, "name": "Super Shotgun Armor Damage", "action": "upgrade", "perks": ["perk/slayer/weapons/shotgun_super/ui/ui_armor_damage"]}
             },
             {
               "id": 51102007,
@@ -520,7 +538,7 @@
               "step": "perks_t3",
               "currency": "Wraithstone",
               "cost": 1,
-              "upgrade": {"id": 51000107, "name": "Super Shotgun - Mastery", "action": "upgrade", "perks": ["perk/slayer/weapons/shotgun_super/ui/ui_spawn_count"]}
+              "upgrade": {"id": 51000107, "name": "Super Shotgun Mastery", "action": "upgrade", "perks": ["perk/slayer/weapons/shotgun_super/ui/ui_spawn_count"]}
             }
           ],
           "quest": "quest_unlockable_weapon_super_shotgun",
@@ -538,7 +556,7 @@
               "step": "perks_t1",
               "currency": "Gold",
               "cost": 75,
-              "upgrade": {"id": 51000108, "name": "Shredder - Pincushion / Ricochet", "action": "upgrade", "perks": ["perk/slayer/weapons/railspike_blackjack/ui/ui_pincushion", "perk/slayer/weapons/railspike_blackjack/ui/ui_ricochet"]}
+              "upgrade": {"id": 51000108, "name": "Shredder Pincushion / Ricochet", "action": "upgrade", "perks": ["perk/slayer/weapons/railspike_blackjack/ui/ui_pincushion", "perk/slayer/weapons/railspike_blackjack/ui/ui_ricochet"]}
             },
             {
               "id": 51102009,
@@ -548,7 +566,7 @@
               "step": "perks_t2",
               "currency": "Ruby",
               "cost": 1,
-              "upgrade": {"id": 51000109, "name": "Shredder - Fire Rate", "action": "upgrade", "perks": ["perk/slayer/weapons/railspike_blackjack/ui/ui_rate_of_fire"]}
+              "upgrade": {"id": 51000109, "name": "Shredder Fire Rate", "action": "upgrade", "perks": ["perk/slayer/weapons/railspike_blackjack/ui/ui_rate_of_fire"]}
             },
             {
               "id": 51102010,
@@ -558,7 +576,7 @@
               "step": "perks_t3",
               "currency": "Wraithstone",
               "cost": 1,
-              "upgrade": {"id": 51000110, "name": "Shredder - Mastery", "action": "upgrade", "perks": ["perk/slayer/weapons/railspike_blackjack/ui/ui_barbed"]}
+              "upgrade": {"id": 51000110, "name": "Shredder Mastery", "action": "upgrade", "perks": ["perk/slayer/weapons/railspike_blackjack/ui/ui_barbed"]}
             }
           ],
           "quest": "quest_unlockable_weapon_rail_spike_gun_blackjack",
@@ -570,7 +588,7 @@
             "quest": "quest_unlockable_weapon_rail_spike_gun_blackjack_mastery",
             "stat": "STAT_WEAPON_RAILSPIKE_SHREDDER_MASTERY_HIT",
             "threshold": 100,
-            "requires": ["Shredder - Pincushion / Ricochet", "Shield Throw Damage"]
+            "requires": ["Shredder Pincushion / Ricochet", "Shield Throw Damage"]
           }
         },
         {
@@ -584,7 +602,7 @@
               "step": "perks_t1",
               "currency": "Gold",
               "cost": 150,
-              "upgrade": {"id": 51000111, "name": "Impaler - Shield Ammo", "action": "upgrade", "perks": ["perk/slayer/weapons/railspike_harpoon/ui/ui_ammo_on_shield_action"]}
+              "upgrade": {"id": 51000111, "name": "Impaler Shield Ammo", "action": "upgrade", "perks": ["perk/slayer/weapons/railspike_harpoon/ui/ui_ammo_on_shield_action"]}
             },
             {
               "id": 51102012,
@@ -594,7 +612,7 @@
               "step": "perks_t2",
               "currency": "Ruby",
               "cost": 2,
-              "upgrade": {"id": 51000112, "name": "Impaler - Salvage / Chronospike", "action": "upgrade", "perks": ["perk/slayer/weapons/railspike_harpoon/ui/ui_salvage", "perk/slayer/weapons/railspike_harpoon/ui/ui_chronospike"]}
+              "upgrade": {"id": 51000112, "name": "Impaler Salvage / Chronospike", "action": "upgrade", "perks": ["perk/slayer/weapons/railspike_harpoon/ui/ui_salvage", "perk/slayer/weapons/railspike_harpoon/ui/ui_chronospike"]}
             },
             {
               "id": 51102013,
@@ -604,7 +622,7 @@
               "step": "perks_t3",
               "currency": "Wraithstone",
               "cost": 1,
-              "upgrade": {"id": 51000113, "name": "Impaler - Mastery", "action": "upgrade", "perks": ["perk/slayer/weapons/railspike_harpoon/ui/ui_melee_pip_on_headshot"]}
+              "upgrade": {"id": 51000113, "name": "Impaler Mastery", "action": "upgrade", "perks": ["perk/slayer/weapons/railspike_harpoon/ui/ui_melee_pip_on_headshot"]}
             }
           ],
           "quest": "quest_unlockable_weapon_rail_spike_gun_harpoon",
@@ -622,7 +640,7 @@
               "step": "perks_t1",
               "currency": "Gold",
               "cost": 75,
-              "upgrade": {"id": 51000114, "name": "Accelerator - Charge Damage", "action": "upgrade", "perks": ["perk/slayer/weapons/plasma_accelerator/ui/ui_charge_damage"]}
+              "upgrade": {"id": 51000114, "name": "Accelerator Charge Damage", "action": "upgrade", "perks": ["perk/slayer/weapons/plasma_accelerator/ui/ui_charge_damage"]}
             },
             {
               "id": 51102015,
@@ -632,7 +650,7 @@
               "step": "perks_t2",
               "currency": "Gold",
               "cost": 150,
-              "upgrade": {"id": 51000115, "name": "Accelerator - Recoil / Fire Rate", "action": "upgrade", "perks": ["perk/slayer/weapons/plasma_accelerator/ui/ui_reduced_recoil", "perk/slayer/weapons/plasma_accelerator/ui/ui_rate_of_fire"]}
+              "upgrade": {"id": 51000115, "name": "Accelerator Recoil / Fire Rate", "action": "upgrade", "perks": ["perk/slayer/weapons/plasma_accelerator/ui/ui_reduced_recoil", "perk/slayer/weapons/plasma_accelerator/ui/ui_rate_of_fire"]}
             },
             {
               "id": 51102016,
@@ -642,7 +660,7 @@
               "step": "perks_t3",
               "currency": "Ruby",
               "cost": 1,
-              "upgrade": {"id": 51000116, "name": "Accelerator - Heatblast / Headshot Charge", "action": "upgrade", "perks": ["perk/slayer/weapons/plasma_accelerator/ui/ui_heatblast", "perk/slayer/weapons/plasma_accelerator/ui/ui_headshot_charge"]}
+              "upgrade": {"id": 51000116, "name": "Accelerator Heatblast / Headshot Charge", "action": "upgrade", "perks": ["perk/slayer/weapons/plasma_accelerator/ui/ui_heatblast", "perk/slayer/weapons/plasma_accelerator/ui/ui_headshot_charge"]}
             },
             {
               "id": 51102017,
@@ -652,7 +670,7 @@
               "step": "perks_t4",
               "currency": "Wraithstone",
               "cost": 1,
-              "upgrade": {"id": 51000117, "name": "Accelerator - Mastery", "action": "upgrade", "perks": ["perk/slayer/weapons/plasma_accelerator/ui/ui_supercharge_on_shield_explosion"]}
+              "upgrade": {"id": 51000117, "name": "Accelerator Mastery", "action": "upgrade", "perks": ["perk/slayer/weapons/plasma_accelerator/ui/ui_supercharge_on_shield_explosion"]}
             }
           ],
           "quest": "quest_unlockable_weapon_plasma_rifle_accelerator",
@@ -664,7 +682,7 @@
             "quest": "quest_unlockable_weapon_plasma_rifle_accelerator_mastery",
             "stat": "STAT_WEAPON_PLASMA_ACCELERATOR_MASTERY_HIT",
             "threshold": 1000,
-            "requires": ["Accelerator - Charge Damage", "Accelerator - Heatblast / Headshot Charge"]
+            "requires": ["Accelerator Charge Damage", "Accelerator Heatblast / Headshot Charge"]
           }
         },
         {
@@ -678,7 +696,7 @@
               "step": "perks_t1",
               "currency": "Gold",
               "cost": 100,
-              "upgrade": {"id": 51000118, "name": "Cycler - Chain Lightning", "action": "upgrade", "perks": ["perk/slayer/weapons/plasma_twinbarrel/ui/ui_chain_lightning"]}
+              "upgrade": {"id": 51000118, "name": "Cycler Chain Lightning", "action": "upgrade", "perks": ["perk/slayer/weapons/plasma_twinbarrel/ui/ui_chain_lightning"]}
             },
             {
               "id": 51102019,
@@ -688,7 +706,7 @@
               "step": "perks_t2",
               "currency": "Gold",
               "cost": 200,
-              "upgrade": {"id": 51000119, "name": "Cycler - Shock Damage", "action": "upgrade", "perks": ["perk/slayer/weapons/plasma_twinbarrel/ui/ui_enhanced_shock_damage"]}
+              "upgrade": {"id": 51000119, "name": "Cycler Shock Damage", "action": "upgrade", "perks": ["perk/slayer/weapons/plasma_twinbarrel/ui/ui_enhanced_shock_damage"]}
             },
             {
               "id": 51102020,
@@ -698,7 +716,7 @@
               "step": "perks_t3",
               "currency": "Ruby",
               "cost": 2,
-              "upgrade": {"id": 51000120, "name": "Cycler - Stronger Chain Lightning", "action": "upgrade", "perks": ["perk/slayer/weapons/plasma_twinbarrel/ui/ui_enhanced_chain_lightning"]}
+              "upgrade": {"id": 51000120, "name": "Cycler Stronger Chain Lightning", "action": "upgrade", "perks": ["perk/slayer/weapons/plasma_twinbarrel/ui/ui_enhanced_chain_lightning"]}
             },
             {
               "id": 51102021,
@@ -708,7 +726,7 @@
               "step": "perks_t4",
               "currency": "Wraithstone",
               "cost": 1,
-              "upgrade": {"id": 51000121, "name": "Cycler - Mastery", "action": "upgrade", "perks": ["perk/slayer/weapons/plasma_twinbarrel/ui/ui_supercharge_on_shield_explosion"]}
+              "upgrade": {"id": 51000121, "name": "Cycler Mastery", "action": "upgrade", "perks": ["perk/slayer/weapons/plasma_twinbarrel/ui/ui_supercharge_on_shield_explosion"]}
             }
           ],
           "quest": "quest_unlockable_weapon_plasma_rifle_twin_barrel",
@@ -720,7 +738,7 @@
             "quest": "quest_unlockable_weapon_plasma_rifle_twin_barrel_mastery",
             "stat": "STAT_WEAPON_PLASMA_TWINBARREL_MASTERY_HIT",
             "threshold": 500,
-            "requires": ["Cycler - Chain Lightning"]
+            "requires": ["Cycler Chain Lightning"]
           }
         },
         {
@@ -734,7 +752,7 @@
               "step": "perks_t1",
               "currency": "Gold",
               "cost": 250,
-              "upgrade": {"id": 51000122, "name": "Ravager - Armor Drops", "action": "upgrade", "perks": ["perk/slayer/weapons/skullcrusher_choke/ui/ui_armor_drop"]}
+              "upgrade": {"id": 51000122, "name": "Ravager Armor Drops", "action": "upgrade", "perks": ["perk/slayer/weapons/skullcrusher_choke/ui/ui_armor_drop"]}
             },
             {
               "id": 51102023,
@@ -744,7 +762,7 @@
               "step": "perks_t2",
               "currency": "Ruby",
               "cost": 3,
-              "upgrade": {"id": 51000123, "name": "Ravager - Mobility / Spin Control", "action": "upgrade", "perks": ["perk/slayer/weapons/skullcrusher_choke/ui/ui_spinup_movespeed", "perk/slayer/weapons/skullcrusher_choke/ui/ui_slow_firerate"]}
+              "upgrade": {"id": 51000123, "name": "Ravager Mobility / Spin Control", "action": "upgrade", "perks": ["perk/slayer/weapons/skullcrusher_choke/ui/ui_spinup_movespeed", "perk/slayer/weapons/skullcrusher_choke/ui/ui_slow_firerate"]}
             },
             {
               "id": 51102024,
@@ -754,7 +772,7 @@
               "step": "perks_t3",
               "currency": "Wraithstone",
               "cost": 1,
-              "upgrade": {"id": 51000124, "name": "Ravager - Mastery", "action": "upgrade", "perks": ["perk/slayer/weapons/skullcrusher_choke/ui/ui_ammo_drop"]}
+              "upgrade": {"id": 51000124, "name": "Ravager Mastery", "action": "upgrade", "perks": ["perk/slayer/weapons/skullcrusher_choke/ui/ui_ammo_drop"]}
             }
           ],
           "quest": "quest_unlockable_weapon_skullcrusher_choke",
@@ -772,7 +790,7 @@
               "step": "perks_t1",
               "currency": "Gold",
               "cost": 100,
-              "upgrade": {"id": 51000125, "name": "Pulverizer - Runic Skull", "action": "upgrade", "perks": ["perk/slayer/weapons/skullcrusher_pulverizer/ui/ui_enable_runic_skull"]}
+              "upgrade": {"id": 51000125, "name": "Pulverizer Runic Skull", "action": "upgrade", "perks": ["perk/slayer/weapons/skullcrusher_pulverizer/ui/ui_enable_runic_skull"]}
             },
             {
               "id": 51102026,
@@ -782,7 +800,7 @@
               "step": "perks_t2",
               "currency": "Ruby",
               "cost": 2,
-              "upgrade": {"id": 51000126, "name": "Pulverizer - Melee Charge", "action": "upgrade", "perks": ["perk/slayer/weapons/skullcrusher_pulverizer/ui/ui_melee_runic_charge"]}
+              "upgrade": {"id": 51000126, "name": "Pulverizer Melee Charge", "action": "upgrade", "perks": ["perk/slayer/weapons/skullcrusher_pulverizer/ui/ui_melee_runic_charge"]}
             },
             {
               "id": 51102027,
@@ -792,7 +810,7 @@
               "step": "perks_t3",
               "currency": "Wraithstone",
               "cost": 1,
-              "upgrade": {"id": 51000127, "name": "Pulverizer - Mastery", "action": "upgrade", "perks": ["perk/slayer/weapons/skullcrusher_pulverizer/ui/ui_increased_firerate"]}
+              "upgrade": {"id": 51000127, "name": "Pulverizer Mastery", "action": "upgrade", "perks": ["perk/slayer/weapons/skullcrusher_pulverizer/ui/ui_increased_firerate"]}
             }
           ],
           "quest": "quest_unlockable_weapon_skullcrusher_pulverizer",
@@ -804,7 +822,7 @@
             "quest": "quest_unlockable_weapon_skullcrusher_pulverizer_mastery",
             "stat": "STAT_WEAPON_SKULLCRUSHER_PULVERIZER_MASTERY_HIT_REDUCED",
             "threshold": 250,
-            "requires": ["Pulverizer - Runic Skull"]
+            "requires": ["Pulverizer Runic Skull"]
           }
         },
         {
@@ -818,7 +836,7 @@
               "step": "perks_t1",
               "currency": "Gold",
               "cost": 250,
-              "upgrade": {"id": 51000128, "name": "Rocket Launcher - Fire Rate", "action": "upgrade", "perks": ["perk/slayer/weapons/launcher_rocket/ui/ui_fire_rate"]}
+              "upgrade": {"id": 51000128, "name": "Rocket Launcher Fire Rate", "action": "upgrade", "perks": ["perk/slayer/weapons/launcher_rocket/ui/ui_fire_rate"]}
             },
             {
               "id": 51102029,
@@ -828,7 +846,7 @@
               "step": "perks_t2",
               "currency": "Ruby",
               "cost": 3,
-              "upgrade": {"id": 51000129, "name": "Rocket Launcher - Blast Damage / Self Damage", "action": "upgrade", "perks": ["perk/slayer/weapons/launcher_rocket/ui/ui_explosion_damage", "perk/slayer/weapons/launcher_rocket/ui/ui_impulse_self_damage"]}
+              "upgrade": {"id": 51000129, "name": "Rocket Launcher Blast Damage / Self Damage", "action": "upgrade", "perks": ["perk/slayer/weapons/launcher_rocket/ui/ui_explosion_damage", "perk/slayer/weapons/launcher_rocket/ui/ui_impulse_self_damage"]}
             },
             {
               "id": 51102030,
@@ -838,7 +856,7 @@
               "step": "perks_t3",
               "currency": "Wraithstone",
               "cost": 1,
-              "upgrade": {"id": 51000130, "name": "Rocket Launcher - Mastery", "action": "upgrade", "perks": ["perk/slayer/weapons/launcher_rocket/ui/ui_ignite"]}
+              "upgrade": {"id": 51000130, "name": "Rocket Launcher Mastery", "action": "upgrade", "perks": ["perk/slayer/weapons/launcher_rocket/ui/ui_ignite"]}
             }
           ],
           "quest": "quest_unlockable_weapon_launcher_rocket",
@@ -850,7 +868,7 @@
             "quest": "quest_unlockable_weapon_launcher_rocket_mastery",
             "stat": "STAT_WEAPON_LAUNCHER_ROCKET_CANNIBALISM_HEALTH_EVENTS",
             "threshold": 50,
-            "requires": ["Rocket Launcher - Fire Rate"]
+            "requires": ["Rocket Launcher Fire Rate"]
           }
         },
         {
@@ -864,7 +882,7 @@
               "step": "perks_t1",
               "currency": "Gold",
               "cost": 250,
-              "upgrade": {"id": 51000131, "name": "Grenade Launcher - Death Clusters", "action": "upgrade", "perks": ["perk/slayer/weapons/launcher_grenade/ui/ui_death_clusters"]}
+              "upgrade": {"id": 51000131, "name": "Grenade Launcher Death Clusters", "action": "upgrade", "perks": ["perk/slayer/weapons/launcher_grenade/ui/ui_death_clusters"]}
             },
             {
               "id": 51102032,
@@ -874,7 +892,7 @@
               "step": "perks_t2",
               "currency": "Ruby",
               "cost": 3,
-              "upgrade": {"id": 51000132, "name": "Grenade Launcher - Impact Clusters", "action": "upgrade", "perks": ["perk/slayer/weapons/launcher_grenade/ui/ui_impact_clusters"]}
+              "upgrade": {"id": 51000132, "name": "Grenade Launcher Impact Clusters", "action": "upgrade", "perks": ["perk/slayer/weapons/launcher_grenade/ui/ui_impact_clusters"]}
             },
             {
               "id": 51102033,
@@ -884,7 +902,7 @@
               "step": "perks_t3",
               "currency": "Wraithstone",
               "cost": 1,
-              "upgrade": {"id": 51000133, "name": "Grenade Launcher - Mastery", "action": "upgrade", "perks": ["perk/slayer/weapons/launcher_grenade/ui/ui_extra_clusters"]}
+              "upgrade": {"id": 51000133, "name": "Grenade Launcher Mastery", "action": "upgrade", "perks": ["perk/slayer/weapons/launcher_grenade/ui/ui_extra_clusters"]}
             }
           ],
           "quest": "quest_unlockable_weapon_launcher_grenade",
@@ -896,7 +914,7 @@
             "quest": "quest_unlockable_weapon_launcher_grenade_mastery",
             "stat": "STAT_WEAPON_LAUNCHER_GRENADE_CLUSTER_SPLASH_HIT",
             "threshold": 100,
-            "requires": ["Grenade Launcher - Death Clusters"]
+            "requires": ["Grenade Launcher Death Clusters"]
           }
         },
         {
@@ -910,7 +928,7 @@
               "step": "perks_t1",
               "currency": "Gold",
               "cost": 150,
-              "upgrade": {"id": 51000134, "name": "Chainshot - Perfect Catch Refund", "action": "upgrade", "perks": ["perk/slayer/weapons/reanimator_striker/ui/ui_refund_on_perfect_catch"]}
+              "upgrade": {"id": 51000134, "name": "Chainshot Perfect Catch Refund", "action": "upgrade", "perks": ["perk/slayer/weapons/reanimator_striker/ui/ui_refund_on_perfect_catch"]}
             },
             {
               "id": 51102035,
@@ -920,7 +938,7 @@
               "step": "perks_t2",
               "currency": "Ruby",
               "cost": 3,
-              "upgrade": {"id": 51000135, "name": "Chainshot - Explosion", "action": "upgrade", "perks": ["perk/slayer/weapons/reanimator_striker/ui/ui_explosion"]}
+              "upgrade": {"id": 51000135, "name": "Chainshot Explosion", "action": "upgrade", "perks": ["perk/slayer/weapons/reanimator_striker/ui/ui_explosion"]}
             },
             {
               "id": 51102036,
@@ -930,7 +948,7 @@
               "step": "perks_t3",
               "currency": "Wraithstone",
               "cost": 1,
-              "upgrade": {"id": 51000136, "name": "Chainshot - Mastery", "action": "upgrade", "perks": ["perk/slayer/weapons/reanimator_striker/ui/ui_perfect_catch"]}
+              "upgrade": {"id": 51000136, "name": "Chainshot Mastery", "action": "upgrade", "perks": ["perk/slayer/weapons/reanimator_striker/ui/ui_perfect_catch"]}
             }
           ],
           "quest": "quest_unlockable_weapon_reanimator_striker",
@@ -948,7 +966,7 @@
               "step": "quest_unlockable_shield_parry_shockwave_large",
               "currency": "Gold",
               "cost": 50,
-              "upgrade": {"id": 51000137, "name": "Shield - Parry Shockwave", "action": "upgrade", "perks": ["perk/slayer/shield/parry_shockwave_large"]},
+              "upgrade": {"id": 51000137, "name": "Shield Parry Shockwave", "action": "upgrade", "perks": ["perk/slayer/shield/parry_shockwave_large"]},
               "quest": "quest_unlockable_shield_parry_shockwave_large"
             },
             {
@@ -959,7 +977,7 @@
               "step": "quest_unlockable_shield_throw_break_energy_shield",
               "currency": "Gold",
               "cost": 75,
-              "upgrade": {"id": 51000138, "name": "Shield - Energy Shield Break", "action": "upgrade", "perks": ["perk/slayer/shield/throw_break_energy_shield"]},
+              "upgrade": {"id": 51000138, "name": "Shield Energy Shield Break", "action": "upgrade", "perks": ["perk/slayer/shield/throw_break_energy_shield"]},
               "quest": "quest_unlockable_shield_throw_break_energy_shield"
             },
             {
@@ -970,7 +988,7 @@
               "step": "quest_unlockable_shield_throw_fodder_width",
               "currency": "Gold",
               "cost": 100,
-              "upgrade": {"id": 51000139, "name": "Shield - Wider Throw", "action": "upgrade", "perks": ["perk/slayer/shield/throw_fodder_width"]},
+              "upgrade": {"id": 51000139, "name": "Shield Wider Throw", "action": "upgrade", "perks": ["perk/slayer/shield/throw_fodder_width"]},
               "quest": "quest_unlockable_shield_throw_fodder_width"
             },
             {
@@ -981,7 +999,7 @@
               "step": "quest_unlockable_shield_block_recharge_speed",
               "currency": "Gold",
               "cost": 125,
-              "upgrade": {"id": 51000140, "name": "Shield - Block Recharge", "action": "upgrade", "perks": ["perk/slayer/shield/block_recharge_speed"]},
+              "upgrade": {"id": 51000140, "name": "Shield Block Recharge", "action": "upgrade", "perks": ["perk/slayer/shield/block_recharge_speed"]},
               "quest": "quest_unlockable_shield_block_recharge_speed"
             },
             {
@@ -992,7 +1010,7 @@
               "step": "quest_unlockable_shield_throw_flesh_shield_boost",
               "currency": "Ruby",
               "cost": 1,
-              "upgrade": {"id": 51000141, "name": "Shield - Charged Throw", "action": "upgrade", "perks": ["perk/slayer/shield/throw_damage_charge_boost"]},
+              "upgrade": {"id": 51000141, "name": "Shield Charged Throw", "action": "upgrade", "perks": ["perk/slayer/shield/throw_damage_charge_boost"]},
               "quest": "quest_unlockable_shield_throw_flesh_shield_boost"
             },
             {
@@ -1003,7 +1021,7 @@
               "step": "quest_unlockable_shield_saw_increase_duration",
               "currency": "Ruby",
               "cost": 2,
-              "upgrade": {"id": 51000142, "name": "Shield - Longer Saw Duration", "action": "upgrade", "perks": ["perk/slayer/shield/saw_increase_duration"]},
+              "upgrade": {"id": 51000142, "name": "Shield Longer Saw Duration", "action": "upgrade", "perks": ["perk/slayer/shield/saw_increase_duration"]},
               "quest": "quest_unlockable_shield_saw_increase_duration"
             }
           ]
@@ -1019,7 +1037,7 @@
               "step": "quest_unlockable_shield_rune_ground_fissure_distance",
               "currency": "Gold",
               "cost": 100,
-              "upgrade": {"id": 51000143, "name": "Ground Fissure - Range", "action": "upgrade", "perks": ["perk/slayer/shield/ground_fissure_distance"]},
+              "upgrade": {"id": 51000143, "name": "Ground Fissure Range", "action": "upgrade", "perks": ["perk/slayer/shield/ground_fissure_distance"]},
               "quest": "quest_unlockable_shield_rune_ground_fissure_distance"
             },
             {
@@ -1030,7 +1048,7 @@
               "step": "quest_unlockable_shield_rune_ground_fissure_loot",
               "currency": "Gold",
               "cost": 175,
-              "upgrade": {"id": 51000144, "name": "Ground Fissure - Loot", "action": "upgrade", "perks": ["perk/slayer/shield/ground_fissure_loot"]},
+              "upgrade": {"id": 51000144, "name": "Ground Fissure Loot", "action": "upgrade", "perks": ["perk/slayer/shield/ground_fissure_loot"]},
               "quest": "quest_unlockable_shield_rune_ground_fissure_loot"
             },
             {
@@ -1041,7 +1059,7 @@
               "step": "quest_unlockable_shield_rune_ground_fissure_number",
               "currency": "Gold",
               "cost": 300,
-              "upgrade": {"id": 51000145, "name": "Ground Fissure - Extra Fissures", "action": "upgrade", "perks": ["perk/slayer/shield/ground_fissure_number"]},
+              "upgrade": {"id": 51000145, "name": "Ground Fissure Extra Fissures", "action": "upgrade", "perks": ["perk/slayer/shield/ground_fissure_number"]},
               "quest": "quest_unlockable_shield_rune_ground_fissure_number"
             }
           ]
@@ -1058,7 +1076,7 @@
               "step": "quest_unlockable_shield_rune_holy_swarm_damage_1",
               "currency": "Gold",
               "cost": 100,
-              "upgrade": {"id": 51000146, "name": "Holy Swarm - Extra Projectiles I", "action": "upgrade", "perks": ["perk/slayer/shield/holy_swarm_more_projectiles_1"]},
+              "upgrade": {"id": 51000146, "name": "Holy Swarm Extra Projectiles I", "action": "upgrade", "perks": ["perk/slayer/shield/holy_swarm_more_projectiles_1"]},
               "quest": "quest_unlockable_shield_rune_holy_swarm_damage_1"
             },
             {
@@ -1069,7 +1087,7 @@
               "step": "quest_unlockable_shield_rune_holy_swarm_damage_2",
               "currency": "Gold",
               "cost": 175,
-              "upgrade": {"id": 51000147, "name": "Holy Swarm - Extra Projectiles II", "action": "upgrade", "perks": ["perk/slayer/shield/holy_swarm_more_projectiles_2"]},
+              "upgrade": {"id": 51000147, "name": "Holy Swarm Extra Projectiles II", "action": "upgrade", "perks": ["perk/slayer/shield/holy_swarm_more_projectiles_2"]},
               "quest": "quest_unlockable_shield_rune_holy_swarm_damage_2"
             },
             {
@@ -1080,7 +1098,7 @@
               "step": "quest_unlockable_shield_rune_holy_swarm_damage_3",
               "currency": "Gold",
               "cost": 300,
-              "upgrade": {"id": 51000148, "name": "Holy Swarm - Extra Projectiles III", "action": "upgrade", "perks": ["perk/slayer/shield/holy_swarm_more_projectiles_3"]},
+              "upgrade": {"id": 51000148, "name": "Holy Swarm Extra Projectiles III", "action": "upgrade", "perks": ["perk/slayer/shield/holy_swarm_more_projectiles_3"]},
               "quest": "quest_unlockable_shield_rune_holy_swarm_damage_3"
             }
           ]
@@ -1097,7 +1115,7 @@
               "step": "quest_unlockable_shield_rune_auto_cannon_duration",
               "currency": "Gold",
               "cost": 100,
-              "upgrade": {"id": 51000149, "name": "Auto Cannon - Duration", "action": "upgrade", "perks": ["perk/slayer/shield/auto_cannon_duration"]},
+              "upgrade": {"id": 51000149, "name": "Auto Cannon Duration", "action": "upgrade", "perks": ["perk/slayer/shield/auto_cannon_duration"]},
               "quest": "quest_unlockable_shield_rune_auto_cannon_duration"
             },
             {
@@ -1108,7 +1126,7 @@
               "step": "quest_unlockable_shield_rune_auto_cannon_mitigation",
               "currency": "Gold",
               "cost": 175,
-              "upgrade": {"id": 51000150, "name": "Auto Cannon - Damage Reduction", "action": "upgrade", "perks": ["perk/slayer/shield/auto_cannon_mitigation"]},
+              "upgrade": {"id": 51000150, "name": "Auto Cannon Damage Reduction", "action": "upgrade", "perks": ["perk/slayer/shield/auto_cannon_mitigation"]},
               "quest": "quest_unlockable_shield_rune_auto_cannon_mitigation"
             },
             {
@@ -1119,7 +1137,7 @@
               "step": "quest_unlockable_shield_rune_auto_cannon_firerate",
               "currency": "Gold",
               "cost": 300,
-              "upgrade": {"id": 51000151, "name": "Auto Cannon - Fire Rate", "action": "upgrade", "perks": ["perk/slayer/shield/auto_cannon_firerate"]},
+              "upgrade": {"id": 51000151, "name": "Auto Cannon Fire Rate", "action": "upgrade", "perks": ["perk/slayer/shield/auto_cannon_firerate"]},
               "quest": "quest_unlockable_shield_rune_auto_cannon_firerate"
             }
           ]
@@ -1136,7 +1154,7 @@
               "step": "quest_unlockable_shield_rune_heaven_splitter_duration",
               "currency": "Gold",
               "cost": 100,
-              "upgrade": {"id": 51000152, "name": "Heaven Splitter - Duration", "action": "upgrade", "perks": ["perk/slayer/shield/heaven_splitter_duration"]},
+              "upgrade": {"id": 51000152, "name": "Heaven Splitter Duration", "action": "upgrade", "perks": ["perk/slayer/shield/heaven_splitter_duration"]},
               "quest": "quest_unlockable_shield_rune_heaven_splitter_duration"
             },
             {
@@ -1147,7 +1165,7 @@
               "step": "quest_unlockable_shield_rune_heaven_splitter_radius",
               "currency": "Gold",
               "cost": 175,
-              "upgrade": {"id": 51000153, "name": "Heaven Splitter - Radius", "action": "upgrade", "perks": ["perk/slayer/shield/heaven_splitter_radius"]},
+              "upgrade": {"id": 51000153, "name": "Heaven Splitter Radius", "action": "upgrade", "perks": ["perk/slayer/shield/heaven_splitter_radius"]},
               "quest": "quest_unlockable_shield_rune_heaven_splitter_radius"
             },
             {
@@ -1158,7 +1176,7 @@
               "step": "quest_unlockable_shield_rune_heaven_splitter_shock",
               "currency": "Gold",
               "cost": 300,
-              "upgrade": {"id": 51000154, "name": "Heaven Splitter - Shock", "action": "upgrade", "perks": ["perk/slayer/shield/heaven_splitter_shock"]},
+              "upgrade": {"id": 51000154, "name": "Heaven Splitter Shock", "action": "upgrade", "perks": ["perk/slayer/shield/heaven_splitter_shock"]},
               "quest": "quest_unlockable_shield_rune_heaven_splitter_shock"
             }
           ]
@@ -1174,7 +1192,7 @@
               "step": "quest_unlockable_slayer_gauntlet_combo_damage",
               "currency": "Gold",
               "cost": 50,
-              "upgrade": {"id": 51000155, "name": "Power Gauntlet - Combo Damage", "action": "upgrade", "perks": ["perk/slayer/melee/gauntlet/combo_damage"]},
+              "upgrade": {"id": 51000155, "name": "Power Gauntlet Combo Damage", "action": "upgrade", "perks": ["perk/slayer/melee/gauntlet/combo_damage"]},
               "quest": "quest_unlockable_slayer_gauntlet_combo_damage"
             },
             {
@@ -1185,7 +1203,7 @@
               "step": "quest_unlockable_slayer_gauntlet_parry_two_pips",
               "currency": "Gold",
               "cost": 100,
-              "upgrade": {"id": 51000156, "name": "Power Gauntlet - Parry Recharge", "action": "upgrade", "perks": ["perk/slayer/melee/gauntlet/parry_two_pips"]},
+              "upgrade": {"id": 51000156, "name": "Power Gauntlet Parry Recharge", "action": "upgrade", "perks": ["perk/slayer/melee/gauntlet/parry_two_pips"]},
               "quest": "quest_unlockable_slayer_gauntlet_parry_two_pips"
             },
             {
@@ -1196,7 +1214,7 @@
               "step": "quest_unlockable_slayer_gauntlet_shock",
               "currency": "Gold",
               "cost": 150,
-              "upgrade": {"id": 51000157, "name": "Power Gauntlet - Shock", "action": "upgrade", "perks": ["perk/slayer/melee/gauntlet/shock"]},
+              "upgrade": {"id": 51000157, "name": "Power Gauntlet Shock", "action": "upgrade", "perks": ["perk/slayer/melee/gauntlet/shock"]},
               "quest": "quest_unlockable_slayer_gauntlet_shock"
             },
             {
@@ -1207,7 +1225,7 @@
               "step": "quest_unlockable_slayer_gauntlet_additional_hit",
               "currency": "Ruby",
               "cost": 1,
-              "upgrade": {"id": 51000158, "name": "Power Gauntlet - Extra Hit", "action": "upgrade", "perks": ["perk/slayer/melee/gauntlet/additional_hit"]},
+              "upgrade": {"id": 51000158, "name": "Power Gauntlet Extra Hit", "action": "upgrade", "perks": ["perk/slayer/melee/gauntlet/additional_hit"]},
               "quest": "quest_unlockable_slayer_gauntlet_additional_hit"
             }
           ]
@@ -1223,7 +1241,7 @@
               "step": "quest_unlockable_slayer_flail_cooldown_reduction",
               "currency": "Gold",
               "cost": 75,
-              "upgrade": {"id": 51000159, "name": "Flail - Cooldown", "action": "upgrade", "perks": ["perk/slayer/melee/flail/cooldown_reduction"]},
+              "upgrade": {"id": 51000159, "name": "Flail Cooldown", "action": "upgrade", "perks": ["perk/slayer/melee/flail/cooldown_reduction"]},
               "quest": "quest_unlockable_slayer_flail_cooldown_reduction"
             },
             {
@@ -1234,7 +1252,7 @@
               "step": "quest_unlockable_slayer_flail_burn",
               "currency": "Gold",
               "cost": 125,
-              "upgrade": {"id": 51000160, "name": "Flail - Burn", "action": "upgrade", "perks": ["perk/slayer/melee/flail/burn"]},
+              "upgrade": {"id": 51000160, "name": "Flail Burn", "action": "upgrade", "perks": ["perk/slayer/melee/flail/burn"]},
               "quest": "quest_unlockable_slayer_flail_burn"
             },
             {
@@ -1245,7 +1263,7 @@
               "step": "quest_unlockable_slayer_flail_break_armor",
               "currency": "Gold",
               "cost": 200,
-              "upgrade": {"id": 51000161, "name": "Flail - Armor Break", "action": "upgrade", "perks": ["perk/slayer/melee/flail/break_armor"]},
+              "upgrade": {"id": 51000161, "name": "Flail Armor Break", "action": "upgrade", "perks": ["perk/slayer/melee/flail/break_armor"]},
               "quest": "quest_unlockable_slayer_flail_break_armor"
             },
             {
@@ -1256,7 +1274,7 @@
               "step": "quest_unlockable_slayer_flail_aoe_burn",
               "currency": "Ruby",
               "cost": 2,
-              "upgrade": {"id": 51000162, "name": "Flail - Area Burn", "action": "upgrade", "perks": ["perk/slayer/melee/flail/aoe_burn"]},
+              "upgrade": {"id": 51000162, "name": "Flail Area Burn", "action": "upgrade", "perks": ["perk/slayer/melee/flail/aoe_burn"]},
               "quest": "quest_unlockable_slayer_flail_aoe_burn"
             }
           ]
@@ -1272,7 +1290,7 @@
               "step": "quest_unlockable_slayer_mace_execution_health",
               "currency": "Gold",
               "cost": 150,
-              "upgrade": {"id": 51000163, "name": "Dreadmace - Execution Health", "action": "upgrade", "perks": ["perk/slayer/melee/mace/execution_health"]},
+              "upgrade": {"id": 51000163, "name": "Dreadmace Execution Health", "action": "upgrade", "perks": ["perk/slayer/melee/mace/execution_health"]},
               "quest": "quest_unlockable_slayer_mace_execution_health"
             },
             {
@@ -1283,7 +1301,7 @@
               "step": "quest_unlockable_slayer_mace_aoe_damage",
               "currency": "Gold",
               "cost": 250,
-              "upgrade": {"id": 51000164, "name": "Dreadmace - Area Damage", "action": "upgrade", "perks": ["perk/slayer/melee/mace/aoe_damage"]},
+              "upgrade": {"id": 51000164, "name": "Dreadmace Area Damage", "action": "upgrade", "perks": ["perk/slayer/melee/mace/aoe_damage"]},
               "quest": "quest_unlockable_slayer_mace_aoe_damage"
             },
             {
@@ -1294,7 +1312,7 @@
               "step": "quest_unlockable_slayer_mace_riposte",
               "currency": "Ruby",
               "cost": 3,
-              "upgrade": {"id": 51000165, "name": "Dreadmace - Riposte", "action": "upgrade", "perks": ["perk/slayer/melee/mace/riposte"]},
+              "upgrade": {"id": 51000165, "name": "Dreadmace Riposte", "action": "upgrade", "perks": ["perk/slayer/melee/mace/riposte"]},
               "quest": "quest_unlockable_slayer_mace_riposte"
             }
           ]

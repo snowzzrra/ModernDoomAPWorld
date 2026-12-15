@@ -1,6 +1,6 @@
 from dataclasses import dataclass
 
-from Options import Choice, DeathLink, OptionGroup, PerGameCommonOptions, Range, Toggle
+from Options import Choice, DeathLink, OptionDict, OptionError, OptionGroup, OptionSet, PerGameCommonOptions, Range, Toggle
 
 from . import catalog
 
@@ -56,6 +56,42 @@ class LogicDifficulty(Choice):
     default = option_standard
 
 
+class TrapPercentage(Range):
+    """Percentage of extra rewards replaced by traps, rounded down. Zero gives only consumables."""
+    display_name = "Trap Percentage"
+    range_start = 0
+    range_end = 100
+    default = 10
+
+
+class EnabledTraps(OptionSet):
+    """Choose enemies and ammo drains. An empty list gives only consumables."""
+    display_name = "Enabled Traps"
+    valid_keys = catalog.traps
+    default = catalog.traps
+
+
+class _Weights(OptionDict):
+    def __init__(self, value: dict[str, int]):
+        for name, weight in value.items():
+            if name not in self.valid_keys or type(weight) is not int or not 0 <= weight <= 10000:
+                raise OptionError(f"Invalid {self.display_name} entry {name!r} = {weight!r}. "
+                                  "Use a listed item and an integer from 0 to 10000.")
+        super().__init__(value)
+
+
+class FillerWeights(_Weights):
+    """Override individual consumable weights. Higher values are more common. Zero excludes an item."""
+    display_name = "Filler Weights"
+    valid_keys = frozenset(catalog.fillers)
+
+
+class TrapWeights(_Weights):
+    """Set relative weights for enabled traps. Unspecified traps weigh 1. Zero excludes a trap."""
+    display_name = "Trap Weights"
+    valid_keys = catalog.traps
+
+
 class DarkAgesDeathLink(DeathLink):
     """Share deaths with other DeathLink players while controlling the Slayer on a standard difficulty."""
     display_name = "DeathLink"
@@ -76,12 +112,17 @@ class DarkAgesOptions(PerGameCommonOptions):
     chapter_count: ChapterCount
     starting_chapters: StartingChapters
     goal_chapter_as_item: GoalChapterAsItem
+    filler_weights: FillerWeights
+    trap_percentage: TrapPercentage
+    enabled_traps: EnabledTraps
+    trap_weights: TrapWeights
     death_link: DarkAgesDeathLink
     death_link_mode: DeathLinkMode
 
 
 option_groups = [
     OptionGroup("Campaign", [LogicDifficulty, ChapterOrder, ChapterCount, StartingChapters, GoalChapterAsItem]),
+    OptionGroup("Items and Traps", [FillerWeights, TrapPercentage, EnabledTraps, TrapWeights]),
     OptionGroup("Multiworld", [DarkAgesDeathLink, DeathLinkMode]),
 ]
 option_presets = {

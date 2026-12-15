@@ -108,7 +108,7 @@ class DoomTheDarkAgesWorld(World):
                     raise OptionError(
                         f"{self.player_name} can only start with {catalog.capacities[name]} copies of {name}."
                     )
-            elif count > 1 and action not in {"ammo", "currency", "life_sigil"}:
+            elif count > 1 and action not in {"currency", "life_sigil"} and name not in catalog.fillers:
                 raise OptionError(f"{self.player_name} can only start with one copy of {name}.")
 
         self.loadout = [self.random.choice(catalog.starters), self.random.choice(catalog.melees), catalog.shield]
@@ -141,14 +141,19 @@ class DoomTheDarkAgesWorld(World):
     def create_item(self, name: str) -> DarkAgesItem:
         if name in catalog.progression:
             classification = ItemClassification.progression
-        elif name == catalog.filler:
+        elif name in catalog.traps:
+            classification = ItemClassification.trap
+        elif name in catalog.fillers:
             classification = ItemClassification.filler
         else:
             classification = ItemClassification.useful
         return DarkAgesItem(name, classification, self.item_name_to_id[name], self.player)
 
     def get_filler_item_name(self) -> str:
-        return catalog.filler
+        weights = catalog.fillers | self.options.filler_weights.value
+        if not any(weights.values()):
+            raise OptionError(f"{self.player_name} needs at least one positive Filler Weight.")
+        return self.random.choices(list(weights), weights=list(weights.values()))[0]
 
     def create_items(self) -> None:
         initial = Counter(item.name for item in self.multiworld.precollected_items[self.player])
@@ -183,7 +188,14 @@ class DoomTheDarkAgesWorld(World):
                 "Increase Chapter Count or add equipment to start_inventory."
             )
         self.multiworld.itempool.extend(self.create_item(name) for name in pool.elements())
-        self.multiworld.itempool.extend(self.create_filler() for _ in range(slots - needed))
+        extras = slots - needed
+        weights = {name: self.options.trap_weights.value.get(name, 1)
+                   for name in sorted(self.options.enabled_traps.value)}
+        count = extras * self.options.trap_percentage.value // 100 if any(weights.values()) else 0
+        self.multiworld.itempool.extend(self.create_filler() for _ in range(extras - count))
+        if count:
+            traps = self.random.choices(list(weights), weights=list(weights.values()), k=count)
+            self.multiworld.itempool.extend(self.create_item(name) for name in traps)
 
     def set_rules(self) -> None:
         rules.set_rules(self)
