@@ -1,3 +1,5 @@
+import asyncio
+import hmac
 import json
 import tempfile
 import unittest
@@ -14,7 +16,7 @@ class TestConnectionFile(unittest.IsolatedAsyncioTestCase):
     async def asyncSetUp(self) -> None:
         folder = tempfile.TemporaryDirectory()
         self.addCleanup(folder.cleanup)
-        self.path = Path(folder.name) / "connection.json"
+        self.path = Path(folder.name) / "client.json"
         self.enterContext(patch.object(client, "connection_path", return_value=self.path))
         self.enterContext(patch.object(client.Utils, "persistent_store"))
         self.ctx = client.DarkAgesContext("ws://localhost:38281", "room password")
@@ -40,7 +42,18 @@ class TestConnectionFile(unittest.IsolatedAsyncioTestCase):
             self.assertFalse(self.path.exists())
             steam.assert_not_called()
             await self.connect()
-            request = json.loads(self.path.read_bytes())
+            address = json.loads(self.path.read_bytes())
+            self.assertEqual(set(address), {"port", "key"})
+            key = address["key"].encode("ascii")
+            reader, writer = await asyncio.open_connection("127.0.0.1", address["port"])
+            nonce = await reader.readexactly(32)
+            proof = hmac.digest(key, nonce + address["port"].to_bytes(2, "big"), "sha256")
+            writer.write(proof)
+            signature, payload = await reader.readexactly(32), await reader.read()
+            writer.close()
+            await writer.wait_closed()
+            self.assertEqual(signature, hmac.digest(key, proof + payload, "sha256"))
+            request = json.loads(payload)
             self.assertEqual(request["password"], "room password")
             self.assertEqual(request["slot"], "Atlan")
             self.assertEqual(request["server"], self.ctx.server_address)
@@ -48,9 +61,8 @@ class TestConnectionFile(unittest.IsolatedAsyncioTestCase):
             commands("/launch")
             steam.assert_called_once()
             self.assertFalse(self.ctx.exit_event.is_set())
-            self.path.unlink()
             await self.connect()
-            self.assertFalse(self.path.exists())
+            self.assertEqual(json.loads(self.path.read_bytes()), address)
             steam.assert_called_once()
 
     async def test_disconnect_preserves_another_clients_request(self) -> None:

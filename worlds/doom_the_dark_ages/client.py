@@ -1,15 +1,17 @@
 import asyncio
+import hmac
 import json
 import os
 import re
+import secrets
+import socket
 import subprocess
 import tempfile
-import time
 from argparse import Namespace
 from collections.abc import Iterator
 from contextlib import suppress
 from pathlib import Path
-from urllib.parse import urlsplit
+from urllib.parse import unquote, urlsplit
 
 import colorama
 
@@ -21,24 +23,10 @@ from .catalog import GAME
 
 APP_ID = "3017860"
 STEAM_URI = f"steam://rungameid/{APP_ID}"
-REQUEST_LIFETIME = 300
 
 
 def steam_roots() -> Iterator[Path]:
-    if Utils.is_windows:
-        import winreg
-
-        for hive, key, value in (
-            (winreg.HKEY_CURRENT_USER, r"Software\Valve\Steam", "SteamPath"),
-            (winreg.HKEY_LOCAL_MACHINE, r"SOFTWARE\WOW6432Node\Valve\Steam", "InstallPath"),
-            (winreg.HKEY_LOCAL_MACHINE, r"SOFTWARE\Valve\Steam", "InstallPath"),
-        ):
-            with suppress(OSError), winreg.OpenKey(hive, key) as handle:
-                yield Path(winreg.QueryValueEx(handle, value)[0])
-        for key in ("ProgramFiles(x86)", "ProgramFiles"):
-            if key in os.environ:
-                yield Path(os.environ[key]) / "Steam"
-    elif Utils.is_linux:
+    if Utils.is_linux:
         home = Path.home()
         yield home / ".steam/steam"
         yield home / ".steam/root"
@@ -62,6 +50,10 @@ def steam_libraries() -> Iterator[Path]:
 
 
 def connection_path() -> Path:
+    if Utils.is_windows:
+        if not os.environ.get("LOCALAPPDATA"):
+            raise ValueError("Couldn't find your Windows Local AppData folder.")
+        return Path(os.environ["LOCALAPPDATA"]) / "TheDarkArchipelago" / "client.json"
     for library in steam_libraries():
         manifest = library / f"appmanifest_{APP_ID}.acf"
         try:
@@ -71,16 +63,10 @@ def connection_path() -> Path:
         folder = re.search(r'"installdir"\s+"([^"/\\]+)"', data, re.IGNORECASE)
         if not folder or not (library / "common" / folder[1] / "DOOMTheDarkAges.exe").is_file():
             continue
-        if Utils.is_windows:
-            if not os.environ.get("LOCALAPPDATA"):
-                raise ValueError("Couldn't find your Windows Local AppData folder.")
-            local = Path(os.environ["LOCALAPPDATA"])
-        else:
-            prefix = library / "compatdata" / APP_ID
-            local = prefix / "pfx/drive_c/users/steamuser/AppData/Local"
-            if not local.is_dir():
-                raise ValueError("Start the game once in Steam to create its Proton profile, then try again.")
-        return local / "TheDarkArchipelago" / "connection.json"
+        local = library / "compatdata" / APP_ID / "pfx/drive_c/users/steamuser/AppData/Local"
+        if not local.is_dir():
+            raise ValueError("Start the game once in Steam to create its Proton profile, then try again.")
+        return local / "TheDarkArchipelago" / "client.json"
     raise ValueError("Couldn't find DOOM: The Dark Ages. Check the installation in Steam.")
 
 
@@ -101,12 +87,30 @@ def server_url(address: str) -> str:
     return f"{url.scheme}://{host}:{port or 38281}"
 
 
+def restrict_to_owner(path: Path) -> None:
+    if not Utils.is_windows:
+        return
+    import ctypes
+
+    security = ctypes.windll.advapi32
+    descriptor = ctypes.c_void_p()
+    if not security.ConvertStringSecurityDescriptorToSecurityDescriptorW(
+            "D:P(A;;FA;;;OW)", 1, ctypes.byref(descriptor), None):
+        raise ctypes.WinError()
+    try:
+        if not security.SetFileSecurityW(str(path), 0x80000004, descriptor):
+            raise ctypes.WinError()
+    finally:
+        ctypes.windll.kernel32.LocalFree(descriptor)
+
+
 def write_json(path: Path, data: object) -> os.stat_result:
     path.parent.mkdir(mode=0o700, parents=True, exist_ok=True)
     temp = tempfile.NamedTemporaryFile(dir=path.parent, delete=False)
     pending = Path(temp.name)
     try:
         with temp:
+            restrict_to_owner(pending)
             temp.write(json.dumps(data, ensure_ascii=False).encode("utf-8"))
         identity = pending.stat()
         pending.replace(path)
@@ -118,9 +122,30 @@ def write_json(path: Path, data: object) -> os.stat_result:
 class DarkAgesCommandProcessor(ClientCommandProcessor):
     ctx: "DarkAgesContext"
 
+    def _cmd_deaths_before_sending(self, deaths: str = "") -> bool:
+        """Show or set local deaths per outgoing DeathLink (1 to 99). Changing it resets the count."""
+        try:
+            path = connection_path().with_name("deathlink.json")
+            if deaths:
+                if not re.fullmatch(r"[1-9][0-9]?", deaths):
+                    self.output("Use /deaths_before_sending 1 to 99.")
+                    return False
+                interval = int(deaths)
+                write_json(path, interval)
+            else:
+                interval = json.loads(path.read_text("utf-8")) if path.exists() else 1
+                if type(interval) is not int or not 1 <= interval <= 99:
+                    raise ValueError
+        except (OSError, ValueError):
+            self.output("Check the game profile or set /deaths_before_sending 1 to restore the default.")
+            return False
+        self.output(f"Deaths Before Sending: {interval}. This applies in rooms with DeathLink enabled.")
+        return True
+
     def _cmd_launch(self) -> bool:
         """Launch DOOM: The Dark Ages through Steam for the connected slot."""
-        if not self.ctx.prepare_request():
+        if not self.ctx.listening():
+            self.output("Connect to your Archipelago slot first.")
             return False
         try:
             if Utils.is_windows:
@@ -128,7 +153,6 @@ class DarkAgesCommandProcessor(ClientCommandProcessor):
             else:
                 subprocess.run(["xdg-open", STEAM_URI], env=Utils.env_cleared_lib_path(), check=True)
         except (OSError, subprocess.CalledProcessError):
-            self.ctx.discard_request()
             self.output("Couldn't open Steam. Check that Steam handles steam:// links.")
             return False
         self.output("Launch requested. Leave this client open for chat and hints.")
@@ -141,8 +165,24 @@ class DarkAgesContext(CommonContext):
     items_handling = 0b111
     want_slot_data = False
     command_processor = DarkAgesCommandProcessor
-    pending_request: tuple[Path, os.stat_result, asyncio.TimerHandle] | None = None
-    prepared_for: tuple[str, int, int] | None = None
+    listener: asyncio.Task[None] | None = None
+    discovery: tuple[Path, os.stat_result] | None = None
+
+    async def connect(self, address: str | None = None) -> None:
+        if address and "@" in address:
+            try:
+                url = urlsplit(address if "://" in address else f"wss://{address}")
+                address = url.netloc.rsplit("@", 1)[-1]
+                if url.scheme in ("ws", "wss"):
+                    address = f"{url.scheme}://{address}"
+                if url.username:
+                    self.username = unquote(url.username)
+                if url.password:
+                    self.password = unquote(url.password)
+            except ValueError:
+                logger.error("Invalid server address.")
+                return
+        await super().connect(address)
 
     async def server_auth(self, password_requested: bool = False) -> None:
         await super().server_auth(password_requested)
@@ -150,59 +190,93 @@ class DarkAgesContext(CommonContext):
         await self.send_connect()
 
     def on_package(self, cmd: str, args: dict) -> None:
-        # Maykr reconnects without a second launch request
-        if cmd != "Connected" or self.prepared_for == self.connected_identity:
+        if cmd != "Connected" or self.listening():
             return
-        if self.prepare_request():
-            logger.info("Type /launch to start DOOM: The Dark Ages through Steam.")
-
-    def prepare_request(self) -> bool:
-        if (not self.server or self.server.socket.closed or self.slot is None
-                or not self.server_address or not self.auth):
-            logger.info("Connect to your Archipelago slot before using /launch.")
-            return False
-        self.discard_request()
+        self.stop_listener()
         try:
             path = connection_path()
-            identity = write_json(path, {
-                "server": server_url(self.server_address),
-                "slot": self.auth,
-                "password": self.password or "",
-                "expires_at": int(time.time()) + REQUEST_LIFETIME,
-            })
+            key = secrets.token_hex(32)
+            sock = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
+            try:
+                sock.bind(("127.0.0.1", 0))
+                sock.setblocking(False)
+                sock.listen()
+                port = sock.getsockname()[1]
+                identity = write_json(path, {"port": port, "key": key})
+                self.discovery = path, identity
+                self.listener = asyncio.create_task(self.listen(sock, key.encode("ascii"), port))
+            except Exception:
+                sock.close()
+                raise
         except ValueError as error:
             logger.error("%s", error)
-            return False
         except OSError:
-            logger.error("Couldn't save connection.json. Check your profile's folder permissions.")
-            return False
-        timer = asyncio.get_running_loop().call_later(REQUEST_LIFETIME, self.discard_request)
-        self.pending_request = path, identity, timer
-        self.prepared_for = self.connected_identity
-        return True
+            logger.error("Couldn't start the local Maykr connection. Check your profile permissions and reconnect.")
 
-    def discard_request(self) -> None:
-        if self.pending_request is None:
-            return
-        path, identity, timer = self.pending_request
-        self.pending_request = None
-        timer.cancel()
+    def listening(self) -> bool:
+        return bool(self.listener and not self.listener.done() and self.server
+                    and not self.server.socket.closed and self.slot is not None)
+
+    async def listen(self, sock: socket.socket, key: bytes, port: int) -> None:
+        owner = asyncio.current_task()
+
+        async def respond(reader: asyncio.StreamReader, writer: asyncio.StreamWriter) -> None:
+            try:
+                nonce = secrets.token_bytes(32)
+                writer.write(nonce)
+                proof = await asyncio.wait_for(reader.readexactly(32), 2)
+                expected = hmac.digest(key, nonce + port.to_bytes(2, "big"), "sha256")
+                if not hmac.compare_digest(proof, expected) or self.listener is not owner or not self.listening():
+                    return
+                payload = json.dumps({
+                    "server": server_url(self.server_address or ""),
+                    "slot": self.auth,
+                    "password": self.password or "",
+                    "seed": self.server_seed_name,
+                    "team": self.team,
+                    "player": self.slot,
+                }).encode()
+                writer.write(hmac.digest(key, proof + payload, "sha256") + payload)
+                await writer.drain()
+            except (OSError, ValueError, asyncio.IncompleteReadError, asyncio.TimeoutError):
+                pass
+            finally:
+                writer.close()
+
         try:
-            if os.path.samestat(identity, path.stat()):
-                path.unlink()
-        except FileNotFoundError:
-            pass
+            async with await asyncio.start_server(respond, sock=sock) as server:
+                logger.info("Start DOOM: The Dark Ages in Steam or type /launch. Leave this client open for chat and hints.")
+                await server.serve_forever()
         except OSError:
-            logger.warning("Couldn't remove the pending connection.json.")
+            logger.error("Couldn't start the local Maykr connection. Reconnect to try again.")
+        finally:
+            sock.close()
+
+    def stop_listener(self) -> None:
+        if self.listener:
+            self.listener.cancel()
+            self.listener = None
+        if self.discovery:
+            path, identity = self.discovery
+            self.discovery = None
+            try:
+                if os.path.samestat(identity, path.stat()):
+                    path.unlink()
+            except FileNotFoundError:
+                pass
+            except OSError:
+                logger.warning("Couldn't remove the local Maykr address.")
+
+    async def connection_closed(self) -> None:
+        self.stop_listener()
+        await super().connection_closed()
 
     async def disconnect(self, allow_autoreconnect: bool = False) -> None:
+        self.stop_listener()
         await super().disconnect(allow_autoreconnect)
-        if not allow_autoreconnect:
-            self.prepared_for = None
-            self.discard_request()
 
     async def shutdown(self) -> None:
-        self.discard_request()
+        self.stop_listener()
         await super().shutdown()
 
 
