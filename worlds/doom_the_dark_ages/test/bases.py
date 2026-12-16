@@ -19,13 +19,15 @@ class DarkAgesTestBase(WorldTestBase):
         self.assertEqual(set(slot), {
             "world_version", "campaign", "chapter_order", "chapters", "starting_chapters",
             "goal_chapter_as_item", "loadout", "death_link", "death_link_mode",
-            "split_shield_saw_capabilities", "add_secret_keys_to_pool",
+            "split_shield_saw_capabilities", "add_secret_keys_to_pool", "trap_safety", "mastery_requirements",
         })
         self.assertEqual(slot["world_version"], self.world.world_version.as_simple_string())
         self.assertEqual(slot["campaign"], catalog.campaign["key"])
         self.assertEqual(slot["chapter_order"], self.options["chapter_order"])
         self.assertIs(slot["goal_chapter_as_item"], self.options.get("goal_chapter_as_item", False))
         self.assertIs(slot["death_link"], self.options.get("death_link", False))
+        self.assertIs(slot["trap_safety"], self.options.get("trap_safety", True))
+        self.assertEqual(slot["mastery_requirements"], self.options.get("mastery_requirements", "original"))
         self.assertEqual(slot["death_link_mode"], self.options.get("death_link_mode", "soft"))
 
         split = self.options.get("split_shield_saw_capabilities", False)

@@ -1,0 +1,123 @@
+from __future__ import annotations
+
+from collections import Counter, defaultdict
+from typing import TYPE_CHECKING
+
+from Options import OptionError
+
+from . import catalog
+
+if TYPE_CHECKING:
+    from . import DoomTheDarkAgesWorld
+    from .options import DarkAgesOptions
+
+
+def chapter_route(world: DoomTheDarkAgesWorld) -> list[catalog.Chapter]:
+    options = world.options
+    goal = catalog.chapters[-1]
+    allowed = options.chapter_pool.value
+    required = options.required_chapters.value - {goal["name"]}
+    if missing := required - allowed:
+        raise OptionError(f"{world.player_name} must include {', '.join(sorted(missing))} in Chapter Pool.")
+    available = [ch for ch in catalog.chapters[:-1] if ch["name"] in allowed]
+    shrines = [ch for ch in available if ch.get("shrines")]
+    if not shrines and not goal.get("shrines"):
+        raise OptionError(f"{world.player_name} needs a Sentinel Shrine in Chapter Pool. Include Hebeth.")
+
+    selected = [ch for ch in available if ch["name"] in required]
+    others = [ch for ch in available if ch["name"] not in required]
+    count = min(len(available), options.chapter_count.value - 1)
+    sampled = world.random.sample(others, max(0, count - len(selected)))
+    if not any(ch.get("shrines") for ch in [*selected, *sampled, goal]):
+        sampled[:1] = [world.random.choice(shrines)]
+    selected.extend(sampled)
+
+    if options.chapter_order != "random_order":
+        selected.sort(key=lambda ch: ch["number"])
+    else:
+        if required:
+            world.random.shuffle(selected)
+        if options.route_balance:
+            return balance_route(selected, goal)
+    return [*selected, goal]
+
+
+def balance_route(selected: list[catalog.Chapter], goal: catalog.Chapter) -> list[catalog.Chapter]:
+    def group(chapter: catalog.Chapter) -> str:
+        if chapter["number"] in {3, 5, 11, 13, 14, 21}:
+            return "vehicle"
+        # use the largest Gold collection objectives as a proxy for chapter length
+        if chapter["number"] in {6, 19, 20, 22}:
+            return "long"
+        return "regular"
+
+    groups: dict[str, list[catalog.Chapter]] = defaultdict(list)
+    for chapter in selected:
+        groups[group(chapter)].append(chapter)
+    route = [goal]
+    while groups:
+        previous = group(route[-1])
+        if previous != "regular" and "regular" in groups:
+            next_group = "regular"
+        else:
+            alternatives = [key for key in groups if key != previous]
+            next_group = max(alternatives or groups, key=lambda key: len(groups[key]))
+        route.append(groups[next_group].pop())
+        if not groups[next_group]:
+            del groups[next_group]
+    return route[::-1]
+
+
+def early_equipment(world: DoomTheDarkAgesWorld, pool: Counter[str]) -> None:
+    early = world.multiworld.early_items[world.player]
+    if world.options.early_shield_block and pool["Shield Block"]:
+        early["Shield Block"] = 1
+    if world.options.first_build:
+        upgrades = [tree["levels"][0]["upgrade"]["name"] for tree in catalog.campaign["shop"]
+                    if tree["base"] in world.loadout[:2]]
+        if available := [name for name in upgrades if pool[name]]:
+            early[world.random.choice(available)] = 1
+
+
+def shrine_funds(world: DoomTheDarkAgesWorld, initial: Counter[str], slots: int) -> Counter[str]:
+    funds: Counter[str] = Counter()
+    splits = []
+    for unit, packs in catalog.currencies.items():
+        credit = sum(initial[pack["name"]] * pack["amount"] for pack in packs)
+        remaining = max(0, catalog.budget[unit] - credit)
+        sizes = sorted(packs, key=lambda pack: -pack["amount"])
+        for pack in sizes:
+            count, remaining = divmod(remaining, pack["amount"])
+            funds[pack["name"]] = count
+        if remaining:
+            raise OptionError(f"Cannot supply the remaining {remaining} {unit} for {world.player_name}'s Shrine.")
+        for large, small in zip(sizes, sizes[1:]):
+            ratio, remainder = divmod(large["amount"], small["amount"])
+            if not remainder and ratio > 1:
+                splits.append((large["name"], small["name"], ratio))
+
+    # keep room outside the shop for the money that opens it
+    pickups = sum(len(world.chapter_checks(ch)) for ch in world.route)
+    extra = (slots - funds.total()) * world.options.currency_distribution.value // 3
+    extra = min(extra, pickups - funds.total() - len(world.locked))
+    while extra > 0:
+        choices = [split for split in splits if funds[split[0]] and split[2] - 1 <= extra]
+        if not choices:
+            break
+        large_name, small_name, ratio = world.random.choice(choices)
+        funds[large_name] -= 1
+        funds[small_name] += ratio
+        extra -= ratio - 1
+    return funds
+
+
+def filler_weights(options: DarkAgesOptions) -> dict[str, int]:
+    weights = catalog.fillers.copy()
+    profile = options.resource_profile
+    if profile != "balanced":
+        for name in weights:
+            item = catalog.items[name]
+            small = "weapon_class" in item or name in {"Small Health", "Small Armor", "10 Gold"}
+            if small == (profile == "lean"):
+                weights[name] *= 3
+    return weights | options.filler_weights.value

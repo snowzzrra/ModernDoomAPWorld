@@ -4,8 +4,9 @@ from collections import Counter
 from dataclasses import dataclass
 from typing import TYPE_CHECKING
 
-from BaseClasses import CollectionState
+from BaseClasses import CollectionState, LocationProgressType
 from rule_builder.rules import Has, HasAll, Rule
+from worlds.generic.Rules import add_item_rule
 
 from . import catalog
 
@@ -148,3 +149,24 @@ def set_rules(world: DoomTheDarkAgesWorld) -> None:
         world.set_rule(world.get_location(name), HasAll(*catalog.requirements[name]))
 
     world.set_completion_rule(Has(cleared(world.route[-1])))
+
+
+def reward_rules(world: DoomTheDarkAgesWorld) -> None:
+    options = world.options
+    for category, progression, percentage in (
+        ("Shrine", True, options.useful_shrine_rewards.value),
+        ("Mastery Challenge", bool(options.mastery_progression), options.useful_mastery_rewards.value),
+        ("Mission Challenge", bool(options.mission_challenge_progression), 0),
+    ):
+        if progression and not percentage:
+            continue
+        names = catalog.location_groups.get(category, set())
+        locations = [loc for loc in world.multiworld.get_locations(world.player) if loc.name in names]
+        eligible = [loc for loc in locations if loc.progress_type != LocationProgressType.EXCLUDED]
+        if not progression:
+            for location in eligible:
+                location.progress_type = LocationProgressType.DEFAULT
+                add_item_rule(location, lambda item: not item.advancement)
+        count = min(len(eligible), (len(locations) * percentage + 99) // 100)
+        for location in world.random.sample(eligible, count):
+            add_item_rule(location, lambda item: item.advancement or item.useful)

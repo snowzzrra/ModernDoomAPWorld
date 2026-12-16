@@ -21,7 +21,7 @@
         {"id": 51000023, "name": "Dreadmace", "action": "melee", "key": "weapon/slayer/charged_melee/cm_mace", "base_perk": "perk/player/charged_melee/base_mace"},
         {"id": 51000031, "name": "Shield", "action": "shield", "key": "weapon/slayer/shield", "ability": "ability_ShieldThrow/ability_shieldthrow", "perks": ["perk/player/abilities/shield_amp_meter"], "environment": ["throw", "bash", "recall_jump"], "base_capabilities": ["Shield Block", "Shield Parry", "Shield Throw Damage"]},
         {"id": 51000032, "name": "Shield Block", "action": "shield_ability", "key": "entityDef/player/slayer/shield_block", "field": "blockValidAngle"},
-        {"id": 51000033, "name": "Shield Parry", "action": "shield_ability", "key": "perk/player/abilities/shield_enable_parry", "requires": ["Shield Block"]},
+        {"id": 51000033, "name": "Shield Parry", "action": "shield_ability", "key": "perk/player/abilities/shield_enable_parry"},
         {"id": 51000034, "name": "Shield Charge", "action": "shield_ability", "key": "weapondata/base/shield_base", "field": "shieldLockonChargeParameters"},
         {"id": 51000035, "name": "Shield Throw Damage", "action": "shield_ability", "key": "ability_ShieldThrow/ability_shieldthrow", "field": "shieldCollisionParms"},
         {"id": 51000036, "name": "Shield Saw", "action": "shield_ability", "key": "ability_ShieldThrow/ability_shieldthrow", "field": "sawParms", "requires": ["Shield Throw Damage"]},
@@ -40,20 +40,39 @@
         {"id": 51000202, "name": "Large Health", "action": "supply", "key": "health", "amount": 100, "weight": 10},
         {"id": 51000203, "name": "Small Armor", "action": "supply", "key": "armor", "amount": 25, "weight": 10},
         {"id": 51000204, "name": "Large Armor", "action": "supply", "key": "armor", "amount": 100, "weight": 10},
-        {"id": 51000205, "name": "Shotgun Ammo", "action": "supply", "key": "ammo/slayer/pool/shells", "amount": 10, "weight": 6},
-        {"id": 51000206, "name": "Spike Ammo", "action": "supply", "key": "ammo/slayer/pool/spikes", "amount": 20, "weight": 6},
-        {"id": 51000207, "name": "Cell Ammo", "action": "supply", "key": "ammo/slayer/pool/cells", "amount": 50, "weight": 6},
-        {"id": 51000208, "name": "Skull Ammo", "action": "supply", "key": "ammo/slayer/pool/skulls", "amount": 50, "weight": 6},
-        {"id": 51000209, "name": "Rocket Ammo", "action": "supply", "key": "ammo/slayer/pool/launcher", "amount": 3, "weight": 6},
-        {"id": 51000210, "name": "Soul Ammo", "action": "supply", "key": "ammo/slayer/pool/souls", "amount": 10, "weight": 6},
-        {"id": 51000211, "name": "BFC Ammo", "action": "supply", "key": "ammo/slayer/base/bfg", "amount": 1, "weight": 3},
-        {"id": 51000212, "name": "10 Gold", "action": "bonus_gold", "key": "Gold", "amount": 10, "weight": 10},
+        {"id": 51000205, "name": "Shotgun Ammo", "action": "supply", "key": "ammo/slayer/pool/shells", "weapon_class": "shotgun", "amount": 10, "weight": 6},
+        {"id": 51000206, "name": "Spike Ammo", "action": "supply", "key": "ammo/slayer/pool/spikes", "weapon_class": "railspike", "amount": 20, "weight": 6},
+        {"id": 51000207, "name": "Cell Ammo", "action": "supply", "key": "ammo/slayer/pool/cells", "weapon_class": "plasma_rifle", "amount": 50, "weight": 6},
+        {"id": 51000208, "name": "Skull Ammo", "action": "supply", "key": "ammo/slayer/pool/skulls", "weapon_class": "skullcrusher", "amount": 50, "weight": 6},
+        {"id": 51000209, "name": "Rocket Ammo", "action": "supply", "key": "ammo/slayer/pool/launcher", "weapon_class": "launcher", "amount": 3, "weight": 6},
+        {"id": 51000210, "name": "Soul Ammo", "action": "supply", "key": "ammo/slayer/pool/souls", "weapon_class": "reanimator", "amount": 10, "weight": 6},
+        {"id": 51000211, "name": "BFC Ammo", "action": "supply", "key": "ammo/slayer/base/bfg", "weapon_class": "bfg", "amount": 1, "weight": 3},
+        {"id": 51000212, "name": "10 Gold", "action": "bonus_gold", "key": "Gold", "amount": 10, "weight": 2},
         {"id": 51000213, "name": "Berserk", "action": "powerup", "effects": ["statuseffect/berserk_haste", "statuseffect/berserk_toughness", "statuseffect/berserk_damageboost"], "weight": 3},
         {"id": 51000214, "name": "Speed Boost", "action": "powerup", "effects": ["statuseffect/speed_boost"], "weight": 3},
         {"id": 51000215, "name": "Imp Trap", "action": "enemy", "key": "ai/fodder/imp"},
         {"id": 51000216, "name": "Soldier Trap", "action": "enemy", "key": "ai/fodder/soldier_blaster"},
-        {"id": 51000217, "name": "Ammo Drain Trap", "action": "drain", "pools": {"ammo/slayer/pool/shells": 5, "ammo/slayer/pool/spikes": 10, "ammo/slayer/pool/cells": 25, "ammo/slayer/pool/skulls": 25, "ammo/slayer/pool/launcher": 2, "ammo/slayer/pool/souls": 5}},
-        {"id": 51000218, "name": "BFC Drain Trap", "action": "drain", "pools": {"ammo/slayer/base/bfg": 1}}
+        {"id": 51000217, "name": "Ammo Drain Trap", "action": "drain", "pools": {"ammo/slayer/pool/shells": 5, "ammo/slayer/pool/spikes": 10, "ammo/slayer/pool/cells": 25, "ammo/slayer/pool/skulls": 25, "ammo/slayer/pool/launcher": 2, "ammo/slayer/pool/souls": 5},
+          "reserve": {"ammo/slayer/pool/shells": 2, "ammo/slayer/pool/spikes": 12, "ammo/slayer/pool/cells": 25, "ammo/slayer/pool/skulls": 10, "ammo/slayer/pool/launcher": 3, "ammo/slayer/pool/souls": 3}},
+        {"id": 51000218, "name": "BFC Drain Trap", "action": "drain", "pools": {"ammo/slayer/base/bfg": 1}},
+        {"id": 51000219, "name": "Hell Surge Trap", "action": "surge", "key": "projectile/ai/imp/fireball_fastball_parryable"},
+        {"id": 51000220, "name": "Shield Jam Trap", "action": "debuff", "key": "statuseffect/archipelago/shield_jam"},
+        {"id": 51000221, "name": "Rusty Armor Trap", "action": "debuff", "key": "statuseffect/archipelago/rusty_armor"},
+        {"id": 51000222, "name": "Lost Soul Delivery Trap", "action": "enemy", "key": "ai/fodder/lostsoul"},
+        {"id": 51000223, "name": "Shielded Reinforcements Trap", "action": "enemy", "key": "ai/fodder/soldier_shield_tier3", "count": 5},
+        {"id": 51000224, "name": "Hell's Tempo Trap", "action": "tempo", "key": "enemy_projectile_speed"},
+        {"id": 51000225, "name": "Revenant Trap", "action": "enemy", "key": "ai/heavy/revenant_blood"},
+        {"id": 51000226, "name": "Hell Knight Trap", "action": "enemy", "key": "ai/heavy/hellknight"},
+        {"id": 51000227, "name": "Gold Pouch (25 Gold)", "action": "bonus_gold", "key": "Gold", "amount": 25, "weight": 5},
+        {"id": 51000228, "name": "Gold Pouch (50 Gold)", "action": "bonus_gold", "key": "Gold", "amount": 50, "weight": 3},
+        {"id": 51000229, "name": "Royal Treasury (100 Gold)", "action": "bonus_gold", "key": "Gold", "amount": 100, "weight": 1, "useful": true},
+        {"id": 51000230, "name": "Onslaught", "action": "powerup", "effects": ["statuseffect/onslaught"], "weight": 3},
+        {"id": 51000231, "name": "Sentinel's Blessing", "action": "powerup", "effects": ["statuseffect/slayer/buff/blessing_haste"], "weight": 3},
+        {"id": 51000232, "name": "Overdrive", "action": "powerup", "effects": ["statuseffect/overdrive"], "weight": 3},
+        {"id": 51000233, "name": "Shield Charge Boost", "action": "boost", "key": "prop/lootdrops/slayer/shield/charge_boost_1", "requires": ["Shield Charge"], "weight": 4},
+        {"id": 51000234, "name": "Melee Charge", "action": "boost", "key": "prop/lootdrops/slayer/melee/flail_1", "weight": 6},
+        {"id": 51000235, "name": "Adaptive Ammo Cache", "action": "adaptive_ammo", "weight": 10},
+        {"id": 51000236, "name": "Life Sigil Reserve", "action": "life_sigil", "key": "extraLife/extra_life", "weight": 2}
       ],
       "currencies": [
         {
@@ -257,9 +276,9 @@
           "map": "maps/game/sp/m3_holy_city/m3_holy_city.map",
           "checkpoint": "cp_01_start",
           "locations": [
-            {"id": 51103001, "name": "Sentinel Barracks - Rip and Tear", "category": "Mission Challenge", "quest": "m3a_mission_challenge_1"},
-            {"id": 51103002, "scout": ["ui/challenges/mission_m3a_challenge_2_title"], "name": "Sentinel Barracks - Plunderer", "category": "Mission Challenge", "quest": "m3a_mission_challenge_2", "collect": {"Gold": 150}, "stat": "STAT_ACQUIRED_GOLD_PICKUP"},
-            {"id": 51103003, "name": "Sentinel Barracks - Prize Fighter", "category": "Mission Challenge", "quest": "m3a_mission_challenge_3", "requires": ["Power Gauntlet"]}
+            {"id": 51103001, "scout": ["ui/challenges/mission_m3a_challenge_1_title", "ui/challenges/mission_m3a_challenge_1_desc", "ui/challenges/mission_m3a_challenge_1_step"], "name": "Sentinel Barracks - Rip and Tear", "category": "Mission Challenge", "quest": "m3a_mission_challenge_1"},
+            {"id": 51103002, "scout": ["ui/challenges/mission_m3a_challenge_2_title", "ui/challenges/mission_m3a_challenge_2_desc", "ui/challenges/mission_m3a_challenge_2_step"], "name": "Sentinel Barracks - Plunderer", "category": "Mission Challenge", "quest": "m3a_mission_challenge_2", "collect": {"Gold": 150}, "stat": "STAT_ACQUIRED_GOLD_PICKUP"},
+            {"id": 51103003, "scout": ["ui/challenges/mission_m3a_challenge_3_title", "ui/challenges/mission_m3a_challenge_3_desc", "ui/challenges/mission_m3a_challenge_3_step"], "name": "Sentinel Barracks - Prize Fighter", "category": "Mission Challenge", "quest": "m3a_mission_challenge_3", "requires": ["Power Gauntlet"]}
           ]
         },
         {
@@ -268,9 +287,9 @@
           "map": "maps/game/sp/m3b_holy_city_dragon/m3b_holy_city_dragon.map",
           "checkpoint": "cp_01_start",
           "locations": [
-            {"id": 51103004, "name": "The Holy City of Aratum - Cat and Mouse", "category": "Mission Challenge", "quest": "m3b_mission_challenge_1"},
-            {"id": 51103005, "name": "The Holy City of Aratum - Countercult", "category": "Mission Challenge", "quest": "m3b_mission_challenge_2"},
-            {"id": 51103006, "name": "The Holy City of Aratum - Layover", "category": "Mission Challenge", "quest": "m3b_mission_challenge_3"}
+            {"id": 51103004, "scout": ["ui/challenges/mission_m3b_challenge_1_title", "ui/challenges/mission_m3b_challenge_1_desc", "ui/challenges/mission_m3b_challenge_1_step"], "name": "The Holy City of Aratum - Cat and Mouse", "category": "Mission Challenge", "quest": "m3b_mission_challenge_1"},
+            {"id": 51103005, "scout": ["ui/challenges/mission_m3b_challenge_2_title", "ui/challenges/mission_m3b_challenge_2_desc", "ui/challenges/mission_m3b_challenge_2_step"], "name": "The Holy City of Aratum - Countercult", "category": "Mission Challenge", "quest": "m3b_mission_challenge_2"},
+            {"id": 51103006, "scout": ["ui/challenges/mission_m3b_challenge_3_title", "ui/challenges/mission_m3b_challenge_3_desc", "ui/challenges/mission_m3b_challenge_3_step"], "name": "The Holy City of Aratum - Layover", "category": "Mission Challenge", "quest": "m3b_mission_challenge_3"}
           ]
         },
         {
@@ -279,9 +298,9 @@
           "map": "maps/game/sp/m4_siege/m4_siege.map",
           "checkpoint": "cp_01",
           "locations": [
-            {"id": 51103007, "name": "Siege - Part 1 - Siege Breaker", "category": "Mission Challenge", "quest": "m4a_mission_challenge_1"},
-            {"id": 51103008, "name": "Siege - Part 1 - Immovable Object", "category": "Mission Challenge", "quest": "m4a_mission_challenge_2", "requires": ["Shield Parry"]},
-            {"id": 51103009, "name": "Siege - Part 1 - Unstoppable Force", "category": "Mission Challenge", "quest": "m4a_mission_challenge_3", "requires": ["Flail"]}
+            {"id": 51103007, "scout": ["ui/challenges/mission_m4a_challenge_1_title", "ui/challenges/mission_m4a_challenge_1_desc", "ui/challenges/mission_m4a_challenge_1_step"], "name": "Siege - Part 1 - Siege Breaker", "category": "Mission Challenge", "quest": "m4a_mission_challenge_1"},
+            {"id": 51103008, "scout": ["ui/challenges/mission_m4a_challenge_2_title", "ui/challenges/mission_m4a_challenge_2_desc", "ui/challenges/mission_m4a_challenge_2_step"], "name": "Siege - Part 1 - Immovable Object", "category": "Mission Challenge", "quest": "m4a_mission_challenge_2", "requires": ["Shield Parry"]},
+            {"id": 51103009, "scout": ["ui/challenges/mission_m4a_challenge_3_title", "ui/challenges/mission_m4a_challenge_3_desc", "ui/challenges/mission_m4a_challenge_3_step"], "name": "Siege - Part 1 - Unstoppable Force", "category": "Mission Challenge", "quest": "m4a_mission_challenge_3", "requires": ["Flail"]}
           ]
         },
         {
@@ -290,8 +309,8 @@
           "map": "maps/game/sp/m4_siege/m4_siege.map",
           "checkpoint": "cp_08a_entrance_destroyed",
           "locations": [
-            {"id": 51103010, "name": "Siege - Part 2 - Roundhouse", "category": "Mission Challenge", "quest": "m4b_mission_challenge_1", "requires": ["Chainshot"]},
-            {"id": 51103011, "name": "Siege - Part 2 - Exterminator", "category": "Mission Challenge", "quest": "m4b_mission_challenge_2", "requires": ["Shield Throw Damage"]}
+            {"id": 51103010, "scout": ["ui/challenges/mission_m4b_challenge_1_title", "ui/challenges/mission_m4b_challenge_1_desc", "ui/challenges/mission_m4b_challenge_1_step"], "name": "Siege - Part 2 - Roundhouse", "category": "Mission Challenge", "quest": "m4b_mission_challenge_1", "requires": ["Chainshot"]},
+            {"id": 51103011, "scout": ["ui/challenges/mission_m4b_challenge_2_title", "ui/challenges/mission_m4b_challenge_2_desc", "ui/challenges/mission_m4b_challenge_2_step"], "name": "Siege - Part 2 - Exterminator", "category": "Mission Challenge", "quest": "m4b_mission_challenge_2", "requires": ["Shield Throw Damage"]}
           ]
         },
         {
@@ -300,9 +319,9 @@
           "map": "maps/game/sp/m5_forge/m5_forge.map",
           "checkpoint": "cp_01_transport",
           "locations": [
-            {"id": 51103012, "name": "Abyssal Forest - Bone Collector", "category": "Mission Challenge", "quest": "m5a_mission_challenge_1"},
-            {"id": 51103013, "name": "Abyssal Forest - Knockout", "category": "Mission Challenge", "quest": "m5a_mission_challenge_2", "requires": ["Shield Charge"]},
-            {"id": 51103014, "name": "Abyssal Forest - Ghost Buster", "category": "Mission Challenge", "quest": "m5a_mission_challenge_3", "requires": ["Shield Parry"]}
+            {"id": 51103012, "scout": ["ui/challenges/mission_m5a_challenge_1_title", "ui/challenges/mission_m5a_challenge_1_desc", "ui/challenges/mission_m5a_challenge_1_step"], "name": "Abyssal Forest - Bone Collector", "category": "Mission Challenge", "quest": "m5a_mission_challenge_1"},
+            {"id": 51103013, "scout": ["ui/challenges/mission_m5a_challenge_2_title", "ui/challenges/mission_m5a_challenge_2_desc", "ui/challenges/mission_m5a_challenge_2_step"], "name": "Abyssal Forest - Knockout", "category": "Mission Challenge", "quest": "m5a_mission_challenge_2", "requires": ["Shield Charge"]},
+            {"id": 51103014, "scout": ["ui/challenges/mission_m5a_challenge_3_title", "ui/challenges/mission_m5a_challenge_3_desc_alt"], "name": "Abyssal Forest - Ghost Buster", "category": "Mission Challenge", "quest": "m5a_mission_challenge_3", "requires": ["Shield Parry"]}
           ]
         },
         {
@@ -311,9 +330,9 @@
           "map": "maps/game/sp/m5_forge/m5_forge.map",
           "checkpoint": "cp_05_ancestral",
           "locations": [
-            {"id": 51103015, "name": "Ancestral Forge - Nothing but Nade", "category": "Mission Challenge", "quest": "m5b_mission_challenge_1", "requires": ["Grenade Launcher"]},
-            {"id": 51103016, "name": "Ancestral Forge - Seven Secrets", "category": "Mission Challenge", "quest": "m5b_mission_challenge_2"},
-            {"id": 51103017, "name": "Ancestral Forge - Sawed Off", "category": "Mission Challenge", "quest": "m5b_mission_challenge_3", "requires": ["Shield Saw"]}
+            {"id": 51103015, "scout": ["ui/challenges/mission_m5b_challenge_1_title", "ui/challenges/mission_m5b_challenge_1_desc", "ui/challenges/mission_m5b_challenge_1_step"], "name": "Ancestral Forge - Nothing but Nade", "category": "Mission Challenge", "quest": "m5b_mission_challenge_1", "requires": ["Grenade Launcher"]},
+            {"id": 51103016, "scout": ["ui/challenges/mission_m5b_challenge_2_title", "ui/challenges/mission_m5b_challenge_2_desc", "ui/challenges/mission_m5b_challenge_2_step"], "name": "Ancestral Forge - Seven Secrets", "category": "Mission Challenge", "quest": "m5b_mission_challenge_2"},
+            {"id": 51103017, "scout": ["ui/challenges/mission_m5b_challenge_3_title", "ui/challenges/mission_m5b_challenge_3_desc", "ui/challenges/mission_m5b_challenge_3_step"], "name": "Ancestral Forge - Sawed Off", "category": "Mission Challenge", "quest": "m5b_mission_challenge_3", "requires": ["Shield Saw"]}
           ]
         },
         {
@@ -322,9 +341,9 @@
           "map": "maps/game/sp/m6_hell/m6_hell.map",
           "checkpoint": "cp_01_start",
           "locations": [
-            {"id": 51103018, "name": "The Forsaken Plains - Fault Line", "category": "Mission Challenge", "quest": "m6a_mission_challenge_1", "requires": ["Ground Fissure"]},
-            {"id": 51103019, "name": "The Forsaken Plains - Exterminator", "category": "Mission Challenge", "quest": "m6a_mission_challenge_2"},
-            {"id": 51103020, "name": "The Forsaken Plains - Rocket Man", "category": "Mission Challenge", "quest": "m6a_mission_challenge_3", "requires": ["Rocket Launcher"]}
+            {"id": 51103018, "scout": ["ui/challenges/mission_m6a_challenge_1_title", "ui/challenges/mission_m6a_challenge_1_desc", "ui/challenges/mission_m6a_challenge_1_step"], "name": "The Forsaken Plains - Fault Line", "category": "Mission Challenge", "quest": "m6a_mission_challenge_1", "requires": ["Ground Fissure"]},
+            {"id": 51103019, "scout": ["ui/challenges/mission_m6a_challenge_2_title", "ui/challenges/mission_m6a_challenge_2_desc", "ui/challenges/mission_m6a_challenge_2_step"], "name": "The Forsaken Plains - Exterminator", "category": "Mission Challenge", "quest": "m6a_mission_challenge_2"},
+            {"id": 51103020, "scout": ["ui/challenges/mission_m6a_challenge_3_title", "ui/challenges/mission_m6a_challenge_3_desc", "ui/challenges/mission_m6a_challenge_3_step"], "name": "The Forsaken Plains - Rocket Man", "category": "Mission Challenge", "quest": "m6a_mission_challenge_3", "requires": ["Rocket Launcher"]}
           ]
         },
         {
@@ -333,9 +352,9 @@
           "map": "maps/game/sp/m6_hell/m6_hell.map",
           "checkpoint": "cp_04_atlan",
           "locations": [
-            {"id": 51103021, "name": "Hellbreaker - Elusive", "category": "Mission Challenge", "quest": "m6b_mission_challenge_1"},
-            {"id": 51103022, "name": "Hellbreaker - Crushinator", "category": "Mission Challenge", "quest": "m6b_mission_challenge_2"},
-            {"id": 51103023, "name": "Hellbreaker - Dispersion", "category": "Mission Challenge", "quest": "m6b_mission_challenge_3", "requires": ["Holy Swarm"]}
+            {"id": 51103021, "scout": ["ui/challenges/mission_m6b_challenge_1_title", "ui/challenges/mission_m6b_challenge_1_desc", "ui/challenges/mission_m6b_challenge_1_step"], "name": "Hellbreaker - Elusive", "category": "Mission Challenge", "quest": "m6b_mission_challenge_1"},
+            {"id": 51103022, "scout": ["ui/challenges/mission_m6b_challenge_2_title", "ui/challenges/mission_m6b_challenge_2_desc"], "name": "Hellbreaker - Crushinator", "category": "Mission Challenge", "quest": "m6b_mission_challenge_2"},
+            {"id": 51103023, "scout": ["ui/challenges/mission_m6b_challenge_3_title", "ui/challenges/mission_m6b_challenge_3_desc", "ui/challenges/mission_m6b_challenge_3_step"], "name": "Hellbreaker - Dispersion", "category": "Mission Challenge", "quest": "m6b_mission_challenge_3", "requires": ["Holy Swarm"]}
           ]
         },
         {
@@ -344,9 +363,9 @@
           "map": "maps/game/sp/m7_armada/m7_armada.map",
           "checkpoint": "cp_01_slayer_start",
           "locations": [
-            {"id": 51103024, "name": "Sentinel Command Station - Wait for It", "category": "Mission Challenge", "quest": "m7a_mission_challenge_1"},
-            {"id": 51103025, "name": "Sentinel Command Station - Skeleton Key", "category": "Mission Challenge", "quest": "m7a_mission_challenge_2", "needs_secret_key": true},
-            {"id": 51103026, "name": "Sentinel Command Station - Punching Bag", "category": "Mission Challenge", "quest": "m7a_mission_challenge_3"}
+            {"id": 51103024, "scout": ["ui/challenges/mission_m7a_challenge_1_title", "ui/challenges/mission_m7a_challenge_1_desc", "ui/challenges/mission_m7a_challenge_1_step"], "name": "Sentinel Command Station - Wait for It", "category": "Mission Challenge", "quest": "m7a_mission_challenge_1"},
+            {"id": 51103025, "scout": ["ui/challenges/mission_m7a_challenge_2_title", "ui/challenges/mission_m7a_challenge_2_desc", "ui/challenges/mission_m7a_challenge_2_step"], "name": "Sentinel Command Station - Skeleton Key", "category": "Mission Challenge", "quest": "m7a_mission_challenge_2", "needs_secret_key": true},
+            {"id": 51103026, "scout": ["ui/challenges/mission_m7a_challenge_3_title", "ui/challenges/mission_m7a_challenge_3_desc", "ui/challenges/mission_m7a_challenge_3_step"], "name": "Sentinel Command Station - Punching Bag", "category": "Mission Challenge", "quest": "m7a_mission_challenge_3"}
           ]
         },
         {
@@ -355,8 +374,8 @@
           "map": "maps/game/sp/m7b_armada_dragon/m7b_armada_dragon.map",
           "checkpoint": "cp_01_hangar_start",
           "locations": [
-            {"id": 51103027, "name": "From Beyond - Veteran Pursuer", "category": "Mission Challenge", "quest": "m7b_mission_challenge_1"},
-            {"id": 51103028, "name": "From Beyond - Deft Dragon", "category": "Mission Challenge", "quest": "m7b_mission_challenge_3"}
+            {"id": 51103027, "scout": ["ui/challenges/mission_m7b_challenge_1_title", "ui/challenges/mission_m7b_challenge_1_desc", "ui/challenges/mission_m7b_challenge_1_step"], "name": "From Beyond - Veteran Pursuer", "category": "Mission Challenge", "quest": "m7b_mission_challenge_1"},
+            {"id": 51103028, "scout": ["ui/challenges/mission_m7b_challenge_3_title", "ui/challenges/mission_m7b_challenge_3_desc", "ui/challenges/mission_m7b_challenge_3_step"], "name": "From Beyond - Deft Dragon", "category": "Mission Challenge", "quest": "m7b_mission_challenge_3"}
           ]
         },
         {
@@ -365,9 +384,9 @@
           "map": "maps/game/sp/m8_terror/m8_terror.map",
           "checkpoint": "cp_01a_start",
           "locations": [
-            {"id": 51103029, "name": "Spire of Nerathul - Master Blaster", "category": "Mission Challenge", "quest": "m8_mission_challenge_1", "requires": ["Auto Cannon"]},
-            {"id": 51103030, "name": "Spire of Nerathul - Expert Stalker", "category": "Mission Challenge", "quest": "m8_mission_challenge_2"},
-            {"id": 51103031, "name": "Spire of Nerathul - Heart Harvester", "category": "Mission Challenge", "quest": "m8_mission_challenge_3"}
+            {"id": 51103029, "scout": ["ui/challenges/mission_m8_challenge_1_title", "ui/challenges/mission_m8_challenge_1_desc", "ui/challenges/mission_m8_challenge_1_step"], "name": "Spire of Nerathul - Master Blaster", "category": "Mission Challenge", "quest": "m8_mission_challenge_1", "requires": ["Auto Cannon"]},
+            {"id": 51103030, "scout": ["ui/challenges/mission_m8_challenge_2_title", "ui/challenges/mission_m8_challenge_2_desc", "ui/challenges/mission_m8_challenge_2_step"], "name": "Spire of Nerathul - Expert Stalker", "category": "Mission Challenge", "quest": "m8_mission_challenge_2"},
+            {"id": 51103031, "scout": ["ui/challenges/mission_m8_challenge_3_title_alt2", "ui/challenges/mission_m8_challenge_3_desc_alt2", "ui/challenges/mission_m8_challenge_3_step_alt2"], "name": "Spire of Nerathul - Heart Harvester", "category": "Mission Challenge", "quest": "m8_mission_challenge_3"}
           ]
         },
         {
@@ -376,9 +395,9 @@
           "map": "maps/game/sp/m9_cosmic_a/cosmic_a.map",
           "checkpoint": "cp_01_arrival",
           "locations": [
-            {"id": 51103032, "name": "City of Ry'uul - Torrent", "category": "Mission Challenge", "quest": "m9a_mission_challenge_1", "requires": ["Heaven Splitter"]},
-            {"id": 51103033, "name": "City of Ry'uul - Heads Up", "category": "Mission Challenge", "quest": "m9a_mission_challenge_2", "requires": ["Shield Parry"]},
-            {"id": 51103034, "name": "City of Ry'uul - Face Cracker", "category": "Mission Challenge", "quest": "m9a_mission_challenge_3", "requires": ["Dreadmace"]}
+            {"id": 51103032, "scout": ["ui/challenges/mission_m9a_challenge_1_title", "ui/challenges/mission_m9a_challenge_1_desc", "ui/challenges/mission_m9a_challenge_1_step"], "name": "City of Ry'uul - Torrent", "category": "Mission Challenge", "quest": "m9a_mission_challenge_1", "requires": ["Heaven Splitter"]},
+            {"id": 51103033, "scout": ["ui/challenges/mission_m9a_challenge_2_title", "ui/challenges/mission_m9a_challenge_2_desc_alt"], "name": "City of Ry'uul - Heads Up", "category": "Mission Challenge", "quest": "m9a_mission_challenge_2", "requires": ["Shield Parry"]},
+            {"id": 51103034, "scout": ["ui/challenges/mission_m9a_challenge_3_title", "ui/challenges/mission_m9a_challenge_3_desc", "ui/challenges/mission_m9a_challenge_3_step"], "name": "City of Ry'uul - Face Cracker", "category": "Mission Challenge", "quest": "m9a_mission_challenge_3", "requires": ["Dreadmace"]}
           ]
         },
         {
@@ -387,8 +406,8 @@
           "map": "maps/game/sp/m9_cosmic_a/cosmic_a.map",
           "checkpoint": "cp_05_swamp",
           "locations": [
-            {"id": 51103035, "name": "The Kar'Thul Marshes - Roundup", "category": "Mission Challenge", "quest": "m9b_mission_challenge_1", "requires": ["BFC"]},
-            {"id": 51103036, "name": "The Kar'Thul Marshes - Hunter", "category": "Mission Challenge", "quest": "m9b_mission_challenge_2"}
+            {"id": 51103035, "scout": ["ui/challenges/mission_m9b_challenge_1_title", "ui/challenges/mission_m9b_challenge_1_desc", "ui/challenges/mission_m9b_challenge_1_step"], "name": "The Kar'Thul Marshes - Roundup", "category": "Mission Challenge", "quest": "m9b_mission_challenge_1", "requires": ["BFC"]},
+            {"id": 51103036, "scout": ["ui/challenges/mission_m9b_challenge_2_title", "ui/challenges/mission_m9b_challenge_2_desc", "ui/challenges/mission_m9b_challenge_2_step"], "name": "The Kar'Thul Marshes - Hunter", "category": "Mission Challenge", "quest": "m9b_mission_challenge_2"}
           ]
         },
         {
@@ -406,7 +425,7 @@
               "entity": "objective_target_relay_ruby_shrine_counter",
               "event": "EntityOnActivated"
             },
-            {"id": 51103038, "name": "Temple of Lomarith - Water Logged", "category": "Mission Challenge", "quest": "m10_mission_challenge_2"}
+            {"id": 51103038, "scout": ["ui/challenges/mission_m10_challenge_2_title", "ui/challenges/mission_m10_challenge_2_desc", "ui/challenges/mission_m10_challenge_2_step"], "name": "Temple of Lomarith - Water Logged", "category": "Mission Challenge", "quest": "m10_mission_challenge_2"}
           ]
         },
         {
@@ -415,8 +434,8 @@
           "map": "maps/game/sp/m10_cosmic_b/m10_cosmic_b.map",
           "checkpoint": "cp12_belly_start",
           "locations": [
-            {"id": 51103039, "name": "Belly of the Beast - Toe-to-Toe", "category": "Mission Challenge", "quest": "m10b_mission_challenge_1", "requires": ["Shield Parry"]},
-            {"id": 51103040, "name": "Belly of the Beast - Swallowed Whole", "category": "Mission Challenge", "quest": "m10b_mission_challenge_2"}
+            {"id": 51103039, "scout": ["ui/challenges/mission_m10b_challenge_1_title", "ui/challenges/mission_m10b_challenge_1_desc_alt", "ui/challenges/mission_m10b_challenge_1_step_alt"], "name": "Belly of the Beast - Toe-to-Toe", "category": "Mission Challenge", "quest": "m10b_mission_challenge_1", "requires": ["Shield Parry"]},
+            {"id": 51103040, "scout": ["ui/challenges/mission_m10b_challenge_2_title", "ui/challenges/mission_m10b_challenge_2_desc", "ui/challenges/mission_m10b_challenge_2_step"], "name": "Belly of the Beast - Swallowed Whole", "category": "Mission Challenge", "quest": "m10b_mission_challenge_2"}
           ]
         },
         {
@@ -425,9 +444,9 @@
           "map": "maps/game/sp/m11_styx/m11_styx.map",
           "checkpoint": "cp_01_wellofsouls",
           "locations": [
-            {"id": 51103041, "name": "Harbor of Souls - Berserker", "category": "Mission Challenge", "quest": "m11_mission_challenge_1"},
-            {"id": 51103042, "scout": ["ui/challenges/mission_m11_challenge_2_title"], "name": "Harbor of Souls - Dragon Hoard", "category": "Mission Challenge", "quest": "m11_mission_challenge_2", "collect": {"chests": 3}, "stat": "STAT_ACQUIRED_GOLD_PICKUP_LARGE"},
-            {"id": 51103043, "name": "Harbor of Souls - Executioner", "category": "Mission Challenge", "quest": "m11_mission_challenge_3"}
+            {"id": 51103041, "scout": ["ui/challenges/mission_m11_challenge_1_title", "ui/challenges/mission_m11_challenge_1_desc", "ui/challenges/mission_m11_challenge_1_step"], "name": "Harbor of Souls - Berserker", "category": "Mission Challenge", "quest": "m11_mission_challenge_1"},
+            {"id": 51103042, "scout": ["ui/challenges/mission_m11_challenge_2_title", "ui/challenges/mission_m11_challenge_2_desc_alt", "ui/challenges/mission_m11_challenge_2_step_alt"], "name": "Harbor of Souls - Dragon Hoard", "category": "Mission Challenge", "quest": "m11_mission_challenge_2", "collect": {"chests": 3}, "stat": "STAT_ACQUIRED_GOLD_PICKUP_LARGE"},
+            {"id": 51103043, "scout": ["ui/challenges/mission_m11_challenge_3_title", "ui/challenges/mission_m11_challenge_3_desc", "ui/challenges/mission_m11_challenge_3_step"], "name": "Harbor of Souls - Executioner", "category": "Mission Challenge", "quest": "m11_mission_challenge_3"}
           ]
         },
         {
@@ -436,9 +455,9 @@
           "map": "maps/game/sp/m12_argent_ret/m12_argent_ret.map",
           "checkpoint": "cp_01",
           "locations": [
-            {"id": 51103044, "name": "Resurrection - Master Hunter", "category": "Mission Challenge", "quest": "m12_mission_challenge_1"},
-            {"id": 51103045, "name": "Resurrection - Extreme Prejudice", "category": "Mission Challenge", "quest": "m12_mission_challenge_2"},
-            {"id": 51103046, "name": "Resurrection - Cannon Crusher", "category": "Mission Challenge", "quest": "m12_mission_challenge_3"}
+            {"id": 51103044, "scout": ["ui/challenges/mission_m12_challenge_1_title", "ui/challenges/mission_m12_challenge_1_desc_alt2", "ui/challenges/mission_m12_challenge_1_step_alt2"], "name": "Resurrection - Master Hunter", "category": "Mission Challenge", "quest": "m12_mission_challenge_1"},
+            {"id": 51103045, "scout": ["ui/challenges/mission_m12_challenge_2_title", "ui/challenges/mission_m12_challenge_2_desc", "ui/challenges/mission_m12_challenge_2_step"], "name": "Resurrection - Extreme Prejudice", "category": "Mission Challenge", "quest": "m12_mission_challenge_2"},
+            {"id": 51103046, "scout": ["ui/challenges/mission_m12_challenge_3_title", "ui/challenges/mission_m12_challenge_3_desc", "ui/challenges/mission_m12_challenge_3_step"], "name": "Resurrection - Cannon Crusher", "category": "Mission Challenge", "quest": "m12_mission_challenge_3"}
           ]
         },
         {
@@ -453,8 +472,8 @@
           "map": "maps/game/sp/m14_hell_boss/m14_hell_boss.map",
           "checkpoint": "cp_01",
           "locations": [
-            {"id": 51103047, "name": "Reckoning - Thy Flesh Consumed", "category": "Mission Challenge", "quest": "m14_mission_challenge_1"},
-            {"id": 51103048, "name": "Reckoning - Death Clock", "category": "Mission Challenge", "quest": "m14_mission_challenge_2"}
+            {"id": 51103047, "scout": ["ui/challenges/mission_m14_challenge_1_title", "ui/challenges/mission_m14_challenge_1_desc_alt2", "ui/challenges/mission_m14_challenge_1_step_alt2"], "name": "Reckoning - Thy Flesh Consumed", "category": "Mission Challenge", "quest": "m14_mission_challenge_1"},
+            {"id": 51103048, "scout": ["ui/challenges/mission_m14_challenge_2_title", "ui/challenges/mission_m14_challenge_2_desc", "ui/challenges/mission_m14_challenge_2_step"], "name": "Reckoning - Death Clock", "category": "Mission Challenge", "quest": "m14_mission_challenge_2"}
           ]
         }
       ],
@@ -505,7 +524,7 @@
           ],
           "quest": "quest_unlockable_weapon_combat_shotgun",
           "stat": "STAT_WEAPON_ACQUIRED_SUPER_SHOTGUN_COMBAT",
-          "mastery": {"id": 51102101, "scout": ["ui/challenges/weapon_mastery_combat_title"], "name": "Mastery Challenge - Combat Shotgun", "category": "Mastery Challenge", "quest": "quest_unlockable_weapon_combat_shotgun_mastery", "stat": "STAT_WEAPON_MASTERY_SHOTGUN_COMBAT_HIT", "threshold": 150}
+          "mastery": {"id": 51102101, "scout": ["ui/challenges/weapon_mastery_combat_title", "ui/challenges/weapon_mastery_combat_desc"], "name": "Mastery Challenge - Combat Shotgun", "category": "Mastery Challenge", "quest": "quest_unlockable_weapon_combat_shotgun_mastery", "stat": "STAT_WEAPON_MASTERY_SHOTGUN_COMBAT_HIT", "threshold": 150}
         },
         {
           "base": "Super Shotgun",
@@ -543,7 +562,7 @@
           ],
           "quest": "quest_unlockable_weapon_super_shotgun",
           "stat": "STAT_WEAPON_ACQUIRED_SUPER_SHOTGUN",
-          "mastery": {"id": 51102102, "scout": ["ui/challenges/weapon_mastery_super_title"], "name": "Mastery Challenge - Super Shotgun", "category": "Mastery Challenge", "quest": "quest_unlockable_weapon_super_shotgun_mastery", "stat": "STAT_WEAPON_MASTERY_SHOTGUN_SUPER_HIT", "threshold": 50}
+          "mastery": {"id": 51102102, "scout": ["ui/challenges/weapon_mastery_super_title", "ui/challenges/weapon_mastery_super_desc"], "name": "Mastery Challenge - Super Shotgun", "category": "Mastery Challenge", "quest": "quest_unlockable_weapon_super_shotgun_mastery", "stat": "STAT_WEAPON_MASTERY_SHOTGUN_SUPER_HIT", "threshold": 50}
         },
         {
           "base": "Shredder",
@@ -627,7 +646,7 @@
           ],
           "quest": "quest_unlockable_weapon_rail_spike_gun_harpoon",
           "stat": "STAT_WEAPON_ACQUIRED_RAIL_SPIKE_GUN_HARPOON",
-          "mastery": {"id": 51102104, "scout": ["ui/challenges/weapon_mastery_harpoon_title"], "name": "Mastery Challenge - Impaler", "category": "Mastery Challenge", "quest": "quest_unlockable_weapon_rail_spike_gun_harpoon_mastery", "stat": "STAT_AMMO_LOOT_MELEE_HARPOON_UPGRADE", "threshold": 100}
+          "mastery": {"id": 51102104, "scout": ["ui/challenges/weapon_mastery_harpoon_title", "ui/challenges/weapon_mastery_harpoon_desc"], "name": "Mastery Challenge - Impaler", "category": "Mastery Challenge", "quest": "quest_unlockable_weapon_rail_spike_gun_harpoon_mastery", "stat": "STAT_AMMO_LOOT_MELEE_HARPOON_UPGRADE", "threshold": 100}
         },
         {
           "base": "Accelerator",
@@ -777,7 +796,7 @@
           ],
           "quest": "quest_unlockable_weapon_skullcrusher_choke",
           "stat": "STAT_WEAPON_ACQUIRED_SKULLCRUSHER_CHOKE",
-          "mastery": {"id": 51102107, "scout": ["ui/challenges/weapon_mastery_choke_title"], "name": "Mastery Challenge - Ravager", "category": "Mastery Challenge", "quest": "quest_unlockable_weapon_skullcrusher_choke_mastery", "stat": "STAT_AMMO_LOOT_SKULLS_CHOKE_UPGRADE", "threshold": 100}
+          "mastery": {"id": 51102107, "scout": ["ui/challenges/weapon_mastery_choke_title", "ui/challenges/weapon_mastery_choke_desc"], "name": "Mastery Challenge - Ravager", "category": "Mastery Challenge", "quest": "quest_unlockable_weapon_skullcrusher_choke_mastery", "stat": "STAT_AMMO_LOOT_SKULLS_CHOKE_UPGRADE", "threshold": 100}
         },
         {
           "base": "Pulverizer",
@@ -953,7 +972,7 @@
           ],
           "quest": "quest_unlockable_weapon_reanimator_striker",
           "stat": "STAT_WEAPON_ACQUIRED_REANIMATOR",
-          "mastery": {"id": 51102111, "scout": ["ui/challenges/weapon_mastery_striker_title"], "name": "Mastery Challenge - Chainshot", "category": "Mastery Challenge", "quest": "quest_unlockable_weapon_reanimator_striker_mastery", "stat": "STAT_WEAPON_CHAINSHOT_REAVER_MASTERY_HIT", "threshold": 100}
+          "mastery": {"id": 51102111, "scout": ["ui/challenges/weapon_mastery_striker_title", "ui/challenges/weapon_mastery_striker_desc"], "name": "Mastery Challenge - Chainshot", "category": "Mastery Challenge", "quest": "quest_unlockable_weapon_reanimator_striker_mastery", "stat": "STAT_WEAPON_CHAINSHOT_REAVER_MASTERY_HIT", "threshold": 100}
         },
         {
           "base": "Shield",

@@ -7,7 +7,7 @@ from Options import OptionError
 from worlds.AutoWorld import WebWorld, World
 from worlds.LauncherComponents import Component, Type, components, launch
 
-from . import catalog, rules
+from . import catalog, generation, rules
 from .catalog import GAME
 from .options import DarkAgesOptions, option_groups, option_presets
 
@@ -27,7 +27,7 @@ components.append(
         game_name=GAME,
         supports_uri=True,
         component_type=Type.CLIENT,
-        description="Connect to Archipelago, chat and launch DOOM: The Dark Ages through Steam.",
+        description="Connect DOOM: The Dark Ages to Archipelago.",
     )
 )
 
@@ -81,15 +81,8 @@ class DoomTheDarkAgesWorld(World):
     def generate_early(self) -> None:
         order = self.options.chapter_order
         self.goal_as_item = order == "chapter_access" and bool(self.options.goal_chapter_as_item)
-        count = min(self.options.chapter_count.value, len(catalog.chapters))
-        available = catalog.chapters[:-1]
-        goal = catalog.chapters[-1]
-        selected = self.random.sample(available, count - 1)
-        if not any(ch.get("shrines") for ch in selected):
-            selected[0] = self.random.choice([ch for ch in available if ch.get("shrines")])
-        if order != "random_order":
-            selected.sort(key=lambda chapter: chapter["number"])
-        self.route = [*selected, goal]
+        self.route = generation.chapter_route(self)
+        selected, goal = self.route[:-1], self.route[-1]
         self.starts = selected[:1]
         self.locked = []
         if order == "chapter_access":
@@ -113,7 +106,13 @@ class DoomTheDarkAgesWorld(World):
             elif count > 1 and action not in {"currency", "life_sigil"} and name not in catalog.fillers:
                 raise OptionError(f"{self.player_name} can only start with one copy of {name}.")
 
-        self.loadout = [self.random.choice(catalog.starters), self.random.choice(catalog.melees), catalog.shield]
+        weapon = self.options.starting_weapon_class
+        melee = self.options.starting_melee
+        self.loadout = [
+            catalog.starter_classes[weapon.current_key] if weapon else self.random.choice(catalog.starters),
+            melee.current_option_name if melee else self.random.choice(catalog.melees),
+            catalog.shield,
+        ]
         capabilities = [] if self.options.split_shield_saw_capabilities else catalog.shield_capabilities
         for name in [*self.loadout, *capabilities]:
             if not initial.get(name):
@@ -151,14 +150,14 @@ class DoomTheDarkAgesWorld(World):
             classification = ItemClassification.progression
         elif name in catalog.traps:
             classification = ItemClassification.trap
-        elif name in catalog.fillers:
+        elif name in catalog.item_groups["Filler"]:
             classification = ItemClassification.filler
         else:
             classification = ItemClassification.useful
         return DarkAgesItem(name, classification, self.item_name_to_id[name], self.player)
 
     def get_filler_item_name(self) -> str:
-        weights = catalog.fillers | self.options.filler_weights.value
+        weights = generation.filler_weights(self.options)
         if not any(weights.values()):
             raise OptionError(f"{self.player_name} needs at least one positive Filler Weight.")
         return self.random.choices(list(weights), weights=list(weights.values()))[0]
@@ -179,16 +178,9 @@ class DoomTheDarkAgesWorld(World):
                     pool[reward] += 1
         pool -= initial
 
-        for unit, packs in catalog.currencies.items():
-            credit = sum(initial[pack["name"]] * pack["amount"] for pack in packs)
-            remaining = max(0, catalog.budget[unit] - credit)
-            for pack in sorted(packs, key=lambda p: -p["amount"]):
-                count, remaining = divmod(remaining, pack["amount"])
-                pool[pack["name"]] += count
-            if remaining:
-                raise OptionError(f"Cannot supply the remaining {remaining} {unit} for {self.player_name}'s Shrine.")
-
         slots = len(self.multiworld.get_unfilled_locations(self.player))
+        pool.update(generation.shrine_funds(self, initial, slots - pool.total()))
+        generation.early_equipment(self, pool)
         needed = pool.total()
         if needed > slots:
             raise OptionError(
@@ -208,6 +200,9 @@ class DoomTheDarkAgesWorld(World):
     def set_rules(self) -> None:
         rules.set_rules(self)
 
+    def generate_basic(self) -> None:
+        rules.reward_rules(self)
+
     def fill_slot_data(self) -> dict[str, Any]:
         return {
             "world_version": self.world_version.as_simple_string(),
@@ -218,6 +213,8 @@ class DoomTheDarkAgesWorld(World):
             "goal_chapter_as_item": self.goal_as_item,
             "split_shield_saw_capabilities": bool(self.options.split_shield_saw_capabilities),
             "add_secret_keys_to_pool": bool(self.options.add_secret_keys_to_pool),
+            "trap_safety": bool(self.options.trap_safety),
+            "mastery_requirements": self.options.mastery_requirements.current_key,
             "loadout": [self.item_name_to_id[name] for name in self.loadout],
             "death_link": bool(self.options.death_link),
             "death_link_mode": self.options.death_link_mode.current_key,
