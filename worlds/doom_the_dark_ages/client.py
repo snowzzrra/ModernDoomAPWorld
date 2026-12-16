@@ -11,6 +11,7 @@ from argparse import Namespace
 from collections.abc import Iterator
 from contextlib import suppress
 from pathlib import Path
+from typing import BinaryIO
 from urllib.parse import unquote, urlsplit
 
 import colorama
@@ -119,6 +120,29 @@ def write_json(path: Path, data: object) -> os.stat_result:
         pending.unlink(missing_ok=True)
 
 
+def lock_profile(path: Path) -> BinaryIO:
+    path.parent.mkdir(mode=0o700, parents=True, exist_ok=True)
+    lock = path.with_suffix(".lock").open("a+b")
+    try:
+        if os.name == "nt":
+            import msvcrt
+            lock.seek(0)
+            msvcrt.locking(lock.fileno(), msvcrt.LK_NBLCK, 1)
+        else:
+            import fcntl
+            fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+    except OSError as error:
+        lock.close()
+        raise ValueError("Can't lock the Maykr profile. Close the other client and reconnect.") from error
+    return lock
+
+
+def visible_command(text: str) -> str:
+    if re.match(r"(?i)^\s*/connect\s", text) and "@" in text:
+        return "/connect"
+    return text
+
+
 class DarkAgesCommandProcessor(ClientCommandProcessor):
     ctx: "DarkAgesContext"
 
@@ -145,7 +169,7 @@ class DarkAgesCommandProcessor(ClientCommandProcessor):
     def _cmd_launch(self) -> bool:
         """Launch DOOM: The Dark Ages through Steam for the connected slot."""
         if not self.ctx.listening():
-            self.output("Connect to your Archipelago slot first.")
+            self.output("Maykr isn't linked to this client. Close any other client and reconnect to your slot.")
             return False
         try:
             if Utils.is_windows:
@@ -166,7 +190,29 @@ class DarkAgesContext(CommonContext):
     want_slot_data = False
     command_processor = DarkAgesCommandProcessor
     listener: asyncio.Task[None] | None = None
-    discovery: tuple[Path, os.stat_result] | None = None
+    discovery: tuple[Path, os.stat_result, int, str] | None = None
+    profile_lock: BinaryIO | None = None
+
+    def on_ui_command(self, text: str) -> None:
+        super().on_ui_command(visible_command(text))
+
+    def make_gui(self):
+        class DarkAgesManager(super().make_gui()):
+            def on_message(self, textinput):
+                text = textinput.text.strip()
+                if self.ctx.input_requests > 0:
+                    textinput.text = ""
+                    self.ctx.input_requests -= 1
+                    self.ctx.input_queue.put_nowait(text)
+                elif visible_command(text) != text:
+                    textinput.text = ""
+                    textinput.update_history(visible_command(text))
+                    self.ctx.on_ui_command(text)
+                    self.commandprocessor(text)
+                else:
+                    super().on_message(textinput)
+
+        return DarkAgesManager
 
     async def connect(self, address: str | None = None) -> None:
         if address and "@" in address:
@@ -195,6 +241,7 @@ class DarkAgesContext(CommonContext):
         self.stop_listener()
         try:
             path = connection_path()
+            self.profile_lock = lock_profile(path)
             key = secrets.token_hex(32)
             sock = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
             try:
@@ -203,7 +250,7 @@ class DarkAgesContext(CommonContext):
                 sock.listen()
                 port = sock.getsockname()[1]
                 identity = write_json(path, {"port": port, "key": key})
-                self.discovery = path, identity
+                self.discovery = path, identity, port, key
                 self.listener = asyncio.create_task(self.listen(sock, key.encode("ascii"), port))
             except Exception:
                 sock.close()
@@ -212,10 +259,23 @@ class DarkAgesContext(CommonContext):
             logger.error("%s", error)
         except OSError:
             logger.error("Couldn't start the local Maykr connection. Check your profile permissions and reconnect.")
+        finally:
+            if not self.listener:
+                self.stop_listener()
+
+    def owns_address(self) -> bool:
+        if not self.discovery or not self.profile_lock:
+            return False
+        path, identity, port, key = self.discovery
+        try:
+            return (os.path.samestat(identity, path.stat())
+                    and json.loads(path.read_bytes()) == {"port": port, "key": key})
+        except (OSError, ValueError):
+            return False
 
     def listening(self) -> bool:
         return bool(self.listener and not self.listener.done() and self.server
-                    and not self.server.socket.closed and self.slot is not None)
+                    and not self.server.socket.closed and self.slot is not None and self.owns_address())
 
     async def listen(self, sock: socket.socket, key: bytes, port: int) -> None:
         owner = asyncio.current_task()
@@ -251,21 +311,23 @@ class DarkAgesContext(CommonContext):
             logger.error("Couldn't start the local Maykr connection. Reconnect to try again.")
         finally:
             sock.close()
+            if self.listener is owner:
+                self.listener = None
+                self.stop_listener()
 
     def stop_listener(self) -> None:
         if self.listener:
             self.listener.cancel()
             self.listener = None
-        if self.discovery:
-            path, identity = self.discovery
-            self.discovery = None
+        if self.discovery and self.owns_address():
             try:
-                if os.path.samestat(identity, path.stat()):
-                    path.unlink()
-            except FileNotFoundError:
-                pass
+                self.discovery[0].unlink(missing_ok=True)
             except OSError:
                 logger.warning("Couldn't remove the local Maykr address.")
+        self.discovery = None
+        if self.profile_lock:
+            self.profile_lock.close()
+            self.profile_lock = None
 
     async def connection_closed(self) -> None:
         self.stop_listener()
