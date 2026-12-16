@@ -13,8 +13,13 @@ many chapters you play and how they open.
 **Chapter Access** opens chapters when you find their Access items. Finish
 **Barrier Core** to win. With Chapter Access, it opens after you finish the
 other chapters or find its Access item if **Goal Chapter as Item** is enabled.
-**Chapter Count** includes Hebeth and Barrier Core. Set it to three or more to
-include Village of Khalim.
+
+**Chapter Pool** lists eligible chapters by name or number. Keep Hebeth (2)
+for the Shrine. Barrier Core (3) always closes the route. **Chapter Count**
+counts both. Use `chapter_pool: [2]` to skip Khalim or `required_chapters: [1]`
+to keep it even at count two. Required chapters must be in the pool.
+**Route Balance** spaces out long and vehicle chapters in Random Order.
+Only Barrier Core fits either group in this release.
 
 **Logic Difficulty** sets the Combat Rating for Slayer chapter clears and the Hebeth commander.
 Starting equipment scores 23, or 15 with **Split Shield Saw Capabilities** enabled.
@@ -24,13 +29,17 @@ Shield Block, each capacity level and each additional weapon class give 4 points
 Extra melee weapons and other usable shield abilities give 2 each.
 Pick your difficulty and modifiers in the game. Tutorials stay off during the AP session.
 
-You start with the shield, the first weapon of a random class and a random melee
-weapon. You can always use the shield for traversal.
+**Starting Weapon Class** and **Starting Melee** default to Random. Each class
+starts with its first weapon. The BFC stays in the pool. **First Build** favors
+an upgrade for one of your two starting weapons in the first reachable checks
+across the room. You always have the shield for traversal.
 
 **Split Shield Saw Capabilities** is off by default. You start with Shield Block,
 Shield Parry and Shield Throw Damage. Turn it on to shuffle all three into the pool.
+With the split enabled, **Early Shield Block** favors Block in the first reachable checks.
 Shield Charge, Shield Saw and Shield Recall Slam are separate items in both modes.
-Parry needs Block. Saw and Recall Slam need Throw Damage.
+Parry works without Block. Block absorbs damage from ordinary hits.
+Saw and Recall Slam need Throw Damage.
 
 ## Find rewards
 
@@ -49,18 +58,41 @@ Upgrade and Progressive Ammo Upgrade each have two levels.
 Spend Gold, Rubies and Wraithstones from the room at the Sentinel Shrine. Purchases and
 challenges show the item and its recipient. You receive upgrades separately.
 The last upgrade unlocks the weapon's Mastery Challenge. Complete it to send a
-check and keep the golden skin.
+check and keep the golden skin. **Mastery Requirements** sets repetitions to
+Original, Half or Quarter, rounded up. For example, 150 becomes 75 or 38.
 
-Extra rewards include health, armor, ammo, 10 Gold, Berserk and Speed Boost.
-**Trap Percentage** replaces 10% of the extra rewards by default. Choose Imp Trap,
-Soldier Trap, Ammo Drain Trap or BFC Drain Trap under **Enabled Traps**.
-An empty list disables traps. **Filler Weights** and **Trap Weights** control
-how often each reward appears. Zero excludes it. The generator reserves the
-full Shrine budget before rolling extra rewards.
+**Useful Shrine Rewards** and **Useful Mastery Rewards** reserve a percentage
+of checks for useful or progression items, rounded up. Excluded checks stay
+excluded. Turn off **Mastery Progression** or **Mission Challenge Progression**
+to keep progression items out of those checks. Mission Challenges start in chapter 4.
+
+The generator reserves the full Shrine budget before rolling extra rewards.
+**Currency Distribution** defaults to Concentrated. Balanced and Scattered
+use more checks for smaller packs. **Resource Profile** defaults to Balanced.
+Lean favors small refills and single ammo types. Generous favors larger
+refills, power-ups and extra lives. **Filler Weights** overrides the profile.
+**10 Gold**, **Gold Pouch (25 Gold)** and **Gold Pouch (50 Gold)** are filler.
+**Royal Treasury (100 Gold)** is useful. All four add spending money.
+
+Health, armor and ammo refills share the pool with **Life Sigil Reserve**,
+**Shield Charge Boost** and **Melee Charge** for your equipped melee.
+**Adaptive Ammo Cache** tops up the lowest ammo percentage among weapons you own.
+**Berserk**, **Speed Boost**, **Onslaught**, **Sentinel's Blessing** and **Overdrive**
+show **READY** outside combat. Up to three waiting power-ups activate per fight.
+
+**Trap Percentage** replaces 10% of extra rewards by default. **Enabled Traps**
+accepts Imp Trap, Soldier Trap, Lost Soul Delivery Trap, Shielded Reinforcements Trap,
+Revenant Trap, Hell Knight Trap, Hell Surge Trap, Shield Jam Trap, Rusty Armor Trap,
+Hell's Tempo Trap, Ammo Drain Trap and BFC Drain Trap. An empty list disables traps.
+**Trap Safety** defaults on and holds traps for combat on stable ground outside boss fights.
+Use **Filler Weights** and **Trap Weights** to adjust frequency. Zero excludes an item.
 
 **DeathLink** shares deaths while you control the Slayer on regular difficulties.
 Soft lets a life sigil protect you. Hardcore bypasses life sigils.
-DeathLink stays off in Pandemonium and Ultra-Nightmare.
+DeathLink stays off in Pandemonium, Ultra-Nightmare and the Atlan.
+In the client, use `/deaths_before_sending 3` to send one DeathLink every
+three local deaths. The default is one. The HUD shows checks found and
+deaths left before the next send.
 
 ## Install and play
 
