@@ -119,9 +119,13 @@ class DoomTheDarkAgesWorld(World):
                 self.push_precollected(self.create_item(name))
 
     def chapter_checks(self, chapter: catalog.Chapter) -> list[catalog.Check]:
-        if self.options.add_secret_keys_to_pool:
-            return chapter["locations"]
-        return [check for check in chapter["locations"] if check["category"] != "Secret Key"]
+        grouped = self.options.gold_pile_checks == "grouped"
+        checks = [check for check in chapter["locations"]
+                  if (self.options.add_secret_keys_to_pool or check["category"] != "Secret Key")
+                  and not (grouped and check["id"] in catalog.individual_piles)]
+        if grouped:
+            checks.extend(chapter.get("gold_groups", []))
+        return checks
 
     def create_regions(self) -> None:
         def region(name: str, checks: Sequence[catalog.Check] = ()) -> Region:
@@ -206,6 +210,8 @@ class DoomTheDarkAgesWorld(World):
     def fill_slot_data(self) -> dict[str, Any]:
         return {
             "world_version": self.world_version.as_simple_string(),
+            "mission_complete_checks": True,
+            "gold_pile_checks": self.options.gold_pile_checks.current_key,
             "campaign": catalog.campaign["key"],
             "chapter_order": self.options.chapter_order.current_key,
             "chapters": [chapter["number"] for chapter in self.route],
@@ -213,6 +219,7 @@ class DoomTheDarkAgesWorld(World):
             "goal_chapter_as_item": self.goal_as_item,
             "split_shield_saw_capabilities": bool(self.options.split_shield_saw_capabilities),
             "add_secret_keys_to_pool": bool(self.options.add_secret_keys_to_pool),
+            "max_life_sigils": self.options.max_life_sigils.value,
             "trap_safety": bool(self.options.trap_safety),
             "mastery_requirements": self.options.mastery_requirements.current_key,
             "loadout": [self.item_name_to_id[name] for name in self.loadout],

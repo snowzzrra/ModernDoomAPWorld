@@ -125,6 +125,15 @@ class AddSecretKeysToPool(Toggle):
     display_name = "Add Secret Keys to Pool"
 
 
+class GoldPileChecks(Choice):
+    """Grouped sends one check after you collect every small Gold pile in an area.
+    Individual sends one per pile. Medium piles and chests always count separately."""
+    display_name = "Gold Pile Checks"
+    option_grouped = 0
+    option_individual = 1
+    default = option_grouped
+
+
 class LogicDifficulty(Choice):
     """Combat Rating required for Slayer chapter clears and the Hebeth commander.
 
@@ -140,8 +149,16 @@ class LogicDifficulty(Choice):
     default = option_standard
 
 
+class MaxLifeSigils(Range):
+    """Maximum number of Life Sigils you can carry. Set to 3 for the vanilla limit."""
+    display_name = "Max Life Sigils"
+    range_start = 3
+    range_end = 99
+    default = 99
+
+
 class ResourceProfile(Choice):
-    """Lean favors small refills and single ammo types. Generous favors large refills,
+    """Lean favors small refills and Adaptive Ammo Cache. Generous favors large refills,
     power-ups and extra lives. Filler Weights override individual weights."""
     display_name = "Resource Profile"
     option_lean = 0
@@ -222,7 +239,8 @@ class _Weights(OptionDict):
 
 
 class FillerWeights(_Weights):
-    """Override individual consumable weights. Higher values are more common. Zero excludes an item."""
+    """Override consumable weights by item name, e.g. Adaptive Ammo Cache.
+    Use 0 to exclude an item or 1 to 10000 to adjust its frequency."""
     display_name = "Filler Weights"
     valid_keys = frozenset(catalog.fillers)
 
@@ -262,12 +280,14 @@ class DarkAgesOptions(PerGameCommonOptions):
     split_shield_saw_capabilities: SplitShieldSawCapabilities
     early_shield_block: EarlyShieldBlock
     add_secret_keys_to_pool: AddSecretKeysToPool
+    gold_pile_checks: GoldPileChecks
     currency_distribution: CurrencyDistribution
     useful_shrine_rewards: UsefulShrineRewards
     useful_mastery_rewards: UsefulMasteryRewards
     mastery_requirements: MasteryRequirements
     mastery_progression: MasteryProgression
     mission_challenge_progression: MissionChallengeProgression
+    max_life_sigils: MaxLifeSigils
     resource_profile: ResourceProfile
     filler_weights: FillerWeights
     trap_percentage: TrapPercentage
@@ -283,9 +303,9 @@ option_groups = [
                              RouteBalance, StartingChapters, GoalChapterAsItem]),
     OptionGroup("Equipment", [StartingWeaponClass, StartingMelee, FirstBuild, SplitShieldSawCapabilities,
                               EarlyShieldBlock, AddSecretKeysToPool]),
-    OptionGroup("Shrine and Challenges", [CurrencyDistribution, UsefulShrineRewards, UsefulMasteryRewards,
+    OptionGroup("Shrine and Challenges", [GoldPileChecks, CurrencyDistribution, UsefulShrineRewards, UsefulMasteryRewards,
                                           MasteryRequirements, MasteryProgression, MissionChallengeProgression]),
-    OptionGroup("Items and Traps", [ResourceProfile, FillerWeights, TrapPercentage, TrapSafety,
+    OptionGroup("Items and Traps", [MaxLifeSigils, ResourceProfile, FillerWeights, TrapPercentage, TrapSafety,
                                     EnabledTraps, TrapWeights]),
     OptionGroup("Multiworld", [DarkAgesDeathLink, DeathLinkMode]),
 ]
