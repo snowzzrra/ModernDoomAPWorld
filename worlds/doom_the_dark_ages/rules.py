@@ -121,16 +121,19 @@ def set_rules(world: DoomTheDarkAgesWorld) -> None:
         if target:
             world.set_rule(world.get_location(cleared(chapter)), readiness)
 
-        for check in world.chapter_checks(chapter):
+        checks = world.chapter_checks(chapter)
+        for check in checks:
             name = check["name"]
             required = catalog.requirements[name]
             if not world.options.add_secret_keys_to_pool:
                 required = required - catalog.secret_keys
-            rule: Rule = HasAll(*required)
-            if check["category"] == "Essence":
+            if not world.options.split_shield_saw_capabilities:
+                required = required.difference(catalog.shield_capabilities)
+            rule: Rule = HasAll(*sorted(required))
+            if check["category"] in {"Essence", "Mission Complete"}:
                 rule &= readiness
             if check.get("collect"):
-                sources = tuple(source["name"] for source in chapter["locations"] if "physical" in source)
+                sources = tuple(source["name"] for source in checks if "physical" in source)
                 rule &= PhysicalCollection(name, sources)
             world.set_rule(world.get_location(name), rule)
 
