@@ -47,7 +47,7 @@ class TestChapterAccess(bases.DarkAgesTestBase):
         for item_id, location_id, item, location in (
             (51000052, 51101002, "Life Sigil", "Hebeth - Gold - Shrine Approach"),
             (51000061, 51100001, "500 Gold", "Village of Khalim - Toy - Village"),
-            (51000101, 51102001, "Combat Shotgun Incendiary Shells", "Sentinel Shrine - Combat Shotgun - Incendiary Shells"),
+            (51000101, 51102001, "Combat Shotgun Upgrade: Incendiary", "Sentinel Shrine - Combat Shotgun - Incendiary Shells"),
             (51000035, 51101069, "Shield Throw Damage", "Hebeth - Shield Saw Pod - Landing Site"),
             (51000083, 51102101, "Barrier Core Access", "Mastery Challenge - Combat Shotgun"),
         ):

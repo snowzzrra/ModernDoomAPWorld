@@ -523,7 +523,7 @@
               "step": "perks_t1",
               "currency": "Gold",
               "cost": 50,
-              "upgrade": {"id": 51000101, "name": "Combat Shotgun Incendiary Shells", "action": "upgrade", "perks": ["perk/slayer/weapons/shotgun_combat/ui/ui_incendiary_shells"]}
+              "upgrade": {"id": 51000101, "name": "Combat Shotgun Upgrade: Incendiary", "action": "upgrade", "perks": ["perk/slayer/weapons/shotgun_combat/ui/ui_incendiary_shells"]}
             },
             {
               "id": 51102002,
@@ -533,7 +533,7 @@
               "step": "perks_t2",
               "currency": "Gold",
               "cost": 125,
-              "upgrade": {"id": 51000102, "name": "Combat Shotgun Armor / Burn Explosion", "action": "upgrade", "perks": ["perk/slayer/weapons/shotgun_combat/ui/ui_generated_armor", "perk/slayer/weapons/shotgun_combat/ui/ui_explode_on_max_burn"]}
+              "upgrade": {"id": 51000102, "name": "Combat Shotgun Upgrade: Smelt / Blast", "action": "upgrade", "perks": ["perk/slayer/weapons/shotgun_combat/ui/ui_generated_armor", "perk/slayer/weapons/shotgun_combat/ui/ui_explode_on_max_burn"]}
             },
             {
               "id": 51102003,
@@ -543,7 +543,7 @@
               "step": "perks_t3",
               "currency": "Ruby",
               "cost": 1,
-              "upgrade": {"id": 51000103, "name": "Combat Shotgun Fire Rate / Improved Burn", "action": "upgrade", "perks": ["perk/slayer/weapons/shotgun_combat/ui/ui_rate_of_fire", "perk/slayer/weapons/shotgun_combat/ui/ui_enhanced_incendiary_shells"]}
+              "upgrade": {"id": 51000103, "name": "Combat Shotgun Upgrade: Tune Up / Flare-Up", "action": "upgrade", "perks": ["perk/slayer/weapons/shotgun_combat/ui/ui_rate_of_fire", "perk/slayer/weapons/shotgun_combat/ui/ui_enhanced_incendiary_shells"]}
             },
             {
               "id": 51102004,
@@ -553,7 +553,7 @@
               "step": "perks_t4",
               "currency": "Wraithstone",
               "cost": 1,
-              "upgrade": {"id": 51000104, "name": "Combat Shotgun Mastery", "action": "upgrade", "perks": ["perk/slayer/weapons/shotgun_combat/ui/ui_spawn_count"]}
+              "upgrade": {"id": 51000104, "name": "Combat Shotgun Upgrade: Eat This!", "action": "upgrade", "perks": ["perk/slayer/weapons/shotgun_combat/ui/ui_spawn_count"]}
             }
           ],
           "quest": "quest_unlockable_weapon_combat_shotgun",
@@ -571,7 +571,7 @@
               "step": "perks_t1",
               "currency": "Gold",
               "cost": 250,
-              "upgrade": {"id": 51000105, "name": "Super Shotgun Fire Rate", "action": "upgrade", "perks": ["perk/slayer/weapons/shotgun_super/ui/ui_rate_of_fire"]}
+              "upgrade": {"id": 51000105, "name": "Super Shotgun Upgrade: Speed Loader", "action": "upgrade", "perks": ["perk/slayer/weapons/shotgun_super/ui/ui_rate_of_fire"]}
             },
             {
               "id": 51102006,
@@ -581,7 +581,7 @@
               "step": "perks_t2",
               "currency": "Ruby",
               "cost": 3,
-              "upgrade": {"id": 51000106, "name": "Super Shotgun Armor Damage", "action": "upgrade", "perks": ["perk/slayer/weapons/shotgun_super/ui/ui_armor_damage"]}
+              "upgrade": {"id": 51000106, "name": "Super Shotgun Upgrade: Shatter", "action": "upgrade", "perks": ["perk/slayer/weapons/shotgun_super/ui/ui_armor_damage"]}
             },
             {
               "id": 51102007,
@@ -591,7 +591,7 @@
               "step": "perks_t3",
               "currency": "Wraithstone",
               "cost": 1,
-              "upgrade": {"id": 51000107, "name": "Super Shotgun Mastery", "action": "upgrade", "perks": ["perk/slayer/weapons/shotgun_super/ui/ui_spawn_count"]}
+              "upgrade": {"id": 51000107, "name": "Super Shotgun Upgrade: Eat This!", "action": "upgrade", "perks": ["perk/slayer/weapons/shotgun_super/ui/ui_spawn_count"]}
             }
           ],
           "quest": "quest_unlockable_weapon_super_shotgun",
@@ -609,7 +609,7 @@
               "step": "perks_t1",
               "currency": "Gold",
               "cost": 75,
-              "upgrade": {"id": 51000108, "name": "Shredder Pincushion / Ricochet", "action": "upgrade", "perks": ["perk/slayer/weapons/railspike_blackjack/ui/ui_pincushion", "perk/slayer/weapons/railspike_blackjack/ui/ui_ricochet"]}
+              "upgrade": {"id": 51000108, "name": "Shredder Upgrade: Pincushion / Ricochet", "action": "upgrade", "perks": ["perk/slayer/weapons/railspike_blackjack/ui/ui_pincushion", "perk/slayer/weapons/railspike_blackjack/ui/ui_ricochet"]}
             },
             {
               "id": 51102009,
@@ -619,7 +619,7 @@
               "step": "perks_t2",
               "currency": "Ruby",
               "cost": 1,
-              "upgrade": {"id": 51000109, "name": "Shredder Fire Rate", "action": "upgrade", "perks": ["perk/slayer/weapons/railspike_blackjack/ui/ui_rate_of_fire"]}
+              "upgrade": {"id": 51000109, "name": "Shredder Upgrade: No Frills", "action": "upgrade", "perks": ["perk/slayer/weapons/railspike_blackjack/ui/ui_rate_of_fire"]}
             },
             {
               "id": 51102010,
@@ -629,7 +629,7 @@
               "step": "perks_t3",
               "currency": "Wraithstone",
               "cost": 1,
-              "upgrade": {"id": 51000110, "name": "Shredder Mastery", "action": "upgrade", "perks": ["perk/slayer/weapons/railspike_blackjack/ui/ui_barbed"]}
+              "upgrade": {"id": 51000110, "name": "Shredder Upgrade: Barbed", "action": "upgrade", "perks": ["perk/slayer/weapons/railspike_blackjack/ui/ui_barbed"]}
             }
           ],
           "quest": "quest_unlockable_weapon_rail_spike_gun_blackjack",
@@ -641,7 +641,7 @@
             "quest": "quest_unlockable_weapon_rail_spike_gun_blackjack_mastery",
             "stat": "STAT_WEAPON_RAILSPIKE_SHREDDER_MASTERY_HIT",
             "threshold": 100,
-            "requires": ["Shredder Pincushion / Ricochet", "Shield Throw Damage"]
+            "requires": ["Shredder Upgrade: Pincushion / Ricochet", "Shield Throw Damage"]
           }
         },
         {
@@ -655,7 +655,7 @@
               "step": "perks_t1",
               "currency": "Gold",
               "cost": 150,
-              "upgrade": {"id": 51000111, "name": "Impaler Shield Ammo", "action": "upgrade", "perks": ["perk/slayer/weapons/railspike_harpoon/ui/ui_ammo_on_shield_action"]}
+              "upgrade": {"id": 51000111, "name": "Impaler Upgrade: Stalwart", "action": "upgrade", "perks": ["perk/slayer/weapons/railspike_harpoon/ui/ui_ammo_on_shield_action"]}
             },
             {
               "id": 51102012,
@@ -665,7 +665,7 @@
               "step": "perks_t2",
               "currency": "Ruby",
               "cost": 2,
-              "upgrade": {"id": 51000112, "name": "Impaler Salvage / Chronospike", "action": "upgrade", "perks": ["perk/slayer/weapons/railspike_harpoon/ui/ui_salvage", "perk/slayer/weapons/railspike_harpoon/ui/ui_chronospike"]}
+              "upgrade": {"id": 51000112, "name": "Impaler Upgrade: Salvage / Chronospike", "action": "upgrade", "perks": ["perk/slayer/weapons/railspike_harpoon/ui/ui_salvage", "perk/slayer/weapons/railspike_harpoon/ui/ui_chronospike"]}
             },
             {
               "id": 51102013,
@@ -675,7 +675,7 @@
               "step": "perks_t3",
               "currency": "Wraithstone",
               "cost": 1,
-              "upgrade": {"id": 51000113, "name": "Impaler Mastery", "action": "upgrade", "perks": ["perk/slayer/weapons/railspike_harpoon/ui/ui_melee_pip_on_headshot"]}
+              "upgrade": {"id": 51000113, "name": "Impaler Upgrade: Lobotomy", "action": "upgrade", "perks": ["perk/slayer/weapons/railspike_harpoon/ui/ui_melee_pip_on_headshot"]}
             }
           ],
           "quest": "quest_unlockable_weapon_rail_spike_gun_harpoon",
@@ -693,7 +693,7 @@
               "step": "perks_t1",
               "currency": "Gold",
               "cost": 75,
-              "upgrade": {"id": 51000114, "name": "Accelerator Charge Damage", "action": "upgrade", "perks": ["perk/slayer/weapons/plasma_accelerator/ui/ui_charge_damage"]}
+              "upgrade": {"id": 51000114, "name": "Accelerator Upgrade: Feedback", "action": "upgrade", "perks": ["perk/slayer/weapons/plasma_accelerator/ui/ui_charge_damage"]}
             },
             {
               "id": 51102015,
@@ -703,7 +703,7 @@
               "step": "perks_t2",
               "currency": "Gold",
               "cost": 150,
-              "upgrade": {"id": 51000115, "name": "Accelerator Recoil / Fire Rate", "action": "upgrade", "perks": ["perk/slayer/weapons/plasma_accelerator/ui/ui_reduced_recoil", "perk/slayer/weapons/plasma_accelerator/ui/ui_rate_of_fire"]}
+              "upgrade": {"id": 51000115, "name": "Accelerator Upgrade: Stabilizer / Modulator", "action": "upgrade", "perks": ["perk/slayer/weapons/plasma_accelerator/ui/ui_reduced_recoil", "perk/slayer/weapons/plasma_accelerator/ui/ui_rate_of_fire"]}
             },
             {
               "id": 51102016,
@@ -713,7 +713,7 @@
               "step": "perks_t3",
               "currency": "Ruby",
               "cost": 1,
-              "upgrade": {"id": 51000116, "name": "Accelerator Heatblast / Headshot Charge", "action": "upgrade", "perks": ["perk/slayer/weapons/plasma_accelerator/ui/ui_heatblast", "perk/slayer/weapons/plasma_accelerator/ui/ui_headshot_charge"]}
+              "upgrade": {"id": 51000116, "name": "Accelerator Upgrade: Heatblast / Mega Cell", "action": "upgrade", "perks": ["perk/slayer/weapons/plasma_accelerator/ui/ui_heatblast", "perk/slayer/weapons/plasma_accelerator/ui/ui_headshot_charge"]}
             },
             {
               "id": 51102017,
@@ -723,7 +723,7 @@
               "step": "perks_t4",
               "currency": "Wraithstone",
               "cost": 1,
-              "upgrade": {"id": 51000117, "name": "Accelerator Mastery", "action": "upgrade", "perks": ["perk/slayer/weapons/plasma_accelerator/ui/ui_supercharge_on_shield_explosion"]}
+              "upgrade": {"id": 51000117, "name": "Accelerator Upgrade: Overload", "action": "upgrade", "perks": ["perk/slayer/weapons/plasma_accelerator/ui/ui_supercharge_on_shield_explosion"]}
             }
           ],
           "quest": "quest_unlockable_weapon_plasma_rifle_accelerator",
@@ -735,7 +735,7 @@
             "quest": "quest_unlockable_weapon_plasma_rifle_accelerator_mastery",
             "stat": "STAT_WEAPON_PLASMA_ACCELERATOR_MASTERY_HIT",
             "threshold": 1000,
-            "requires": ["Accelerator Charge Damage", "Accelerator Heatblast / Headshot Charge"]
+            "requires": ["Accelerator Upgrade: Feedback", "Accelerator Upgrade: Heatblast / Mega Cell"]
           }
         },
         {
@@ -749,7 +749,7 @@
               "step": "perks_t1",
               "currency": "Gold",
               "cost": 100,
-              "upgrade": {"id": 51000118, "name": "Cycler Chain Lightning", "action": "upgrade", "perks": ["perk/slayer/weapons/plasma_twinbarrel/ui/ui_chain_lightning"]}
+              "upgrade": {"id": 51000118, "name": "Cycler Upgrade: Shock", "action": "upgrade", "perks": ["perk/slayer/weapons/plasma_twinbarrel/ui/ui_chain_lightning"]}
             },
             {
               "id": 51102019,
@@ -759,7 +759,7 @@
               "step": "perks_t2",
               "currency": "Gold",
               "cost": 200,
-              "upgrade": {"id": 51000119, "name": "Cycler Shock Damage", "action": "upgrade", "perks": ["perk/slayer/weapons/plasma_twinbarrel/ui/ui_enhanced_shock_damage"]}
+              "upgrade": {"id": 51000119, "name": "Cycler Upgrade: Amplify", "action": "upgrade", "perks": ["perk/slayer/weapons/plasma_twinbarrel/ui/ui_enhanced_shock_damage"]}
             },
             {
               "id": 51102020,
@@ -769,7 +769,7 @@
               "step": "perks_t3",
               "currency": "Ruby",
               "cost": 2,
-              "upgrade": {"id": 51000120, "name": "Cycler Stronger Chain Lightning", "action": "upgrade", "perks": ["perk/slayer/weapons/plasma_twinbarrel/ui/ui_enhanced_chain_lightning"]}
+              "upgrade": {"id": 51000120, "name": "Cycler Upgrade: Fulmination", "action": "upgrade", "perks": ["perk/slayer/weapons/plasma_twinbarrel/ui/ui_enhanced_chain_lightning"]}
             },
             {
               "id": 51102021,
@@ -779,7 +779,7 @@
               "step": "perks_t4",
               "currency": "Wraithstone",
               "cost": 1,
-              "upgrade": {"id": 51000121, "name": "Cycler Mastery", "action": "upgrade", "perks": ["perk/slayer/weapons/plasma_twinbarrel/ui/ui_supercharge_on_shield_explosion"]}
+              "upgrade": {"id": 51000121, "name": "Cycler Upgrade: Overload", "action": "upgrade", "perks": ["perk/slayer/weapons/plasma_twinbarrel/ui/ui_supercharge_on_shield_explosion"]}
             }
           ],
           "quest": "quest_unlockable_weapon_plasma_rifle_twin_barrel",
@@ -791,7 +791,7 @@
             "quest": "quest_unlockable_weapon_plasma_rifle_twin_barrel_mastery",
             "stat": "STAT_WEAPON_PLASMA_TWINBARREL_MASTERY_HIT",
             "threshold": 500,
-            "requires": ["Cycler Chain Lightning"]
+            "requires": ["Cycler Upgrade: Shock"]
           }
         },
         {
@@ -805,7 +805,7 @@
               "step": "perks_t1",
               "currency": "Gold",
               "cost": 250,
-              "upgrade": {"id": 51000122, "name": "Ravager Armor Drops", "action": "upgrade", "perks": ["perk/slayer/weapons/skullcrusher_choke/ui/ui_armor_drop"]}
+              "upgrade": {"id": 51000122, "name": "Ravager Upgrade: Vampirism", "action": "upgrade", "perks": ["perk/slayer/weapons/skullcrusher_choke/ui/ui_armor_drop"]}
             },
             {
               "id": 51102023,
@@ -815,7 +815,7 @@
               "step": "perks_t2",
               "currency": "Ruby",
               "cost": 3,
-              "upgrade": {"id": 51000123, "name": "Ravager Mobility / Spin Control", "action": "upgrade", "perks": ["perk/slayer/weapons/skullcrusher_choke/ui/ui_spinup_movespeed", "perk/slayer/weapons/skullcrusher_choke/ui/ui_slow_firerate"]}
+              "upgrade": {"id": 51000123, "name": "Ravager Upgrade: Ignition / Slow Burn", "action": "upgrade", "perks": ["perk/slayer/weapons/skullcrusher_choke/ui/ui_spinup_movespeed", "perk/slayer/weapons/skullcrusher_choke/ui/ui_slow_firerate"]}
             },
             {
               "id": 51102024,
@@ -825,7 +825,7 @@
               "step": "perks_t3",
               "currency": "Wraithstone",
               "cost": 1,
-              "upgrade": {"id": 51000124, "name": "Ravager Mastery", "action": "upgrade", "perks": ["perk/slayer/weapons/skullcrusher_choke/ui/ui_ammo_drop"]}
+              "upgrade": {"id": 51000124, "name": "Ravager Upgrade: Supplier", "action": "upgrade", "perks": ["perk/slayer/weapons/skullcrusher_choke/ui/ui_ammo_drop"]}
             }
           ],
           "quest": "quest_unlockable_weapon_skullcrusher_choke",
@@ -843,7 +843,7 @@
               "step": "perks_t1",
               "currency": "Gold",
               "cost": 100,
-              "upgrade": {"id": 51000125, "name": "Pulverizer Runic Skull", "action": "upgrade", "perks": ["perk/slayer/weapons/skullcrusher_pulverizer/ui/ui_enable_runic_skull"]}
+              "upgrade": {"id": 51000125, "name": "Pulverizer Upgrade: Runic Skull", "action": "upgrade", "perks": ["perk/slayer/weapons/skullcrusher_pulverizer/ui/ui_enable_runic_skull"]}
             },
             {
               "id": 51102026,
@@ -853,7 +853,7 @@
               "step": "perks_t2",
               "currency": "Ruby",
               "cost": 2,
-              "upgrade": {"id": 51000126, "name": "Pulverizer Melee Charge", "action": "upgrade", "perks": ["perk/slayer/weapons/skullcrusher_pulverizer/ui/ui_melee_runic_charge"]}
+              "upgrade": {"id": 51000126, "name": "Pulverizer Upgrade: Runic Strike", "action": "upgrade", "perks": ["perk/slayer/weapons/skullcrusher_pulverizer/ui/ui_melee_runic_charge"]}
             },
             {
               "id": 51102027,
@@ -863,7 +863,7 @@
               "step": "perks_t3",
               "currency": "Wraithstone",
               "cost": 1,
-              "upgrade": {"id": 51000127, "name": "Pulverizer Mastery", "action": "upgrade", "perks": ["perk/slayer/weapons/skullcrusher_pulverizer/ui/ui_increased_firerate"]}
+              "upgrade": {"id": 51000127, "name": "Pulverizer Upgrade: Flay", "action": "upgrade", "perks": ["perk/slayer/weapons/skullcrusher_pulverizer/ui/ui_increased_firerate"]}
             }
           ],
           "quest": "quest_unlockable_weapon_skullcrusher_pulverizer",
@@ -875,7 +875,7 @@
             "quest": "quest_unlockable_weapon_skullcrusher_pulverizer_mastery",
             "stat": "STAT_WEAPON_SKULLCRUSHER_PULVERIZER_MASTERY_HIT_REDUCED",
             "threshold": 250,
-            "requires": ["Pulverizer Runic Skull"]
+            "requires": ["Pulverizer Upgrade: Runic Skull"]
           }
         },
         {
@@ -889,7 +889,7 @@
               "step": "perks_t1",
               "currency": "Gold",
               "cost": 250,
-              "upgrade": {"id": 51000128, "name": "Rocket Launcher Fire Rate", "action": "upgrade", "perks": ["perk/slayer/weapons/launcher_rocket/ui/ui_fire_rate"]}
+              "upgrade": {"id": 51000128, "name": "Rocket Launcher Upgrade: Cannibalism", "action": "upgrade", "perks": ["perk/slayer/weapons/launcher_rocket/ui/ui_fire_rate"]}
             },
             {
               "id": 51102029,
@@ -899,7 +899,7 @@
               "step": "perks_t2",
               "currency": "Ruby",
               "cost": 3,
-              "upgrade": {"id": 51000129, "name": "Rocket Launcher Blast Damage / Self Damage", "action": "upgrade", "perks": ["perk/slayer/weapons/launcher_rocket/ui/ui_explosion_damage", "perk/slayer/weapons/launcher_rocket/ui/ui_impulse_self_damage"]}
+              "upgrade": {"id": 51000129, "name": "Rocket Launcher Upgrade: Cooked / Blood Sacrifice", "action": "upgrade", "perks": ["perk/slayer/weapons/launcher_rocket/ui/ui_explosion_damage", "perk/slayer/weapons/launcher_rocket/ui/ui_impulse_self_damage"]}
             },
             {
               "id": 51102030,
@@ -909,7 +909,7 @@
               "step": "perks_t3",
               "currency": "Wraithstone",
               "cost": 1,
-              "upgrade": {"id": 51000130, "name": "Rocket Launcher Mastery", "action": "upgrade", "perks": ["perk/slayer/weapons/launcher_rocket/ui/ui_ignite"]}
+              "upgrade": {"id": 51000130, "name": "Rocket Launcher Upgrade: Bloodlust", "action": "upgrade", "perks": ["perk/slayer/weapons/launcher_rocket/ui/ui_ignite"]}
             }
           ],
           "quest": "quest_unlockable_weapon_launcher_rocket",
@@ -921,7 +921,7 @@
             "quest": "quest_unlockable_weapon_launcher_rocket_mastery",
             "stat": "STAT_WEAPON_LAUNCHER_ROCKET_CANNIBALISM_HEALTH_EVENTS",
             "threshold": 50,
-            "requires": ["Rocket Launcher Fire Rate"]
+            "requires": ["Rocket Launcher Upgrade: Cannibalism"]
           }
         },
         {
@@ -935,7 +935,7 @@
               "step": "perks_t1",
               "currency": "Gold",
               "cost": 250,
-              "upgrade": {"id": 51000131, "name": "Grenade Launcher Death Clusters", "action": "upgrade", "perks": ["perk/slayer/weapons/launcher_grenade/ui/ui_death_clusters"]}
+              "upgrade": {"id": 51000131, "name": "Grenade Launcher Upgrade: Fragment", "action": "upgrade", "perks": ["perk/slayer/weapons/launcher_grenade/ui/ui_death_clusters"]}
             },
             {
               "id": 51102032,
@@ -945,7 +945,7 @@
               "step": "perks_t2",
               "currency": "Ruby",
               "cost": 3,
-              "upgrade": {"id": 51000132, "name": "Grenade Launcher Impact Clusters", "action": "upgrade", "perks": ["perk/slayer/weapons/launcher_grenade/ui/ui_impact_clusters"]}
+              "upgrade": {"id": 51000132, "name": "Grenade Launcher Upgrade: Rupture", "action": "upgrade", "perks": ["perk/slayer/weapons/launcher_grenade/ui/ui_impact_clusters"]}
             },
             {
               "id": 51102033,
@@ -955,7 +955,7 @@
               "step": "perks_t3",
               "currency": "Wraithstone",
               "cost": 1,
-              "upgrade": {"id": 51000133, "name": "Grenade Launcher Mastery", "action": "upgrade", "perks": ["perk/slayer/weapons/launcher_grenade/ui/ui_extra_clusters"]}
+              "upgrade": {"id": 51000133, "name": "Grenade Launcher Upgrade: Cataclysm", "action": "upgrade", "perks": ["perk/slayer/weapons/launcher_grenade/ui/ui_extra_clusters"]}
             }
           ],
           "quest": "quest_unlockable_weapon_launcher_grenade",
@@ -967,7 +967,7 @@
             "quest": "quest_unlockable_weapon_launcher_grenade_mastery",
             "stat": "STAT_WEAPON_LAUNCHER_GRENADE_CLUSTER_SPLASH_HIT",
             "threshold": 100,
-            "requires": ["Grenade Launcher Death Clusters"]
+            "requires": ["Grenade Launcher Upgrade: Fragment"]
           }
         },
         {
@@ -981,7 +981,7 @@
               "step": "perks_t1",
               "currency": "Gold",
               "cost": 150,
-              "upgrade": {"id": 51000134, "name": "Chainshot Perfect Catch Refund", "action": "upgrade", "perks": ["perk/slayer/weapons/reanimator_striker/ui/ui_refund_on_perfect_catch"]}
+              "upgrade": {"id": 51000134, "name": "Chainshot Upgrade: Eldritch Blessing", "action": "upgrade", "perks": ["perk/slayer/weapons/reanimator_striker/ui/ui_refund_on_perfect_catch"]}
             },
             {
               "id": 51102035,
@@ -991,7 +991,7 @@
               "step": "perks_t2",
               "currency": "Ruby",
               "cost": 3,
-              "upgrade": {"id": 51000135, "name": "Chainshot Explosion", "action": "upgrade", "perks": ["perk/slayer/weapons/reanimator_striker/ui/ui_explosion"]}
+              "upgrade": {"id": 51000135, "name": "Chainshot Upgrade: Gravitational Flux", "action": "upgrade", "perks": ["perk/slayer/weapons/reanimator_striker/ui/ui_explosion"]}
             },
             {
               "id": 51102036,
@@ -1001,7 +1001,7 @@
               "step": "perks_t3",
               "currency": "Wraithstone",
               "cost": 1,
-              "upgrade": {"id": 51000136, "name": "Chainshot Mastery", "action": "upgrade", "perks": ["perk/slayer/weapons/reanimator_striker/ui/ui_perfect_catch"]}
+              "upgrade": {"id": 51000136, "name": "Chainshot Upgrade: Cosmic Breach", "action": "upgrade", "perks": ["perk/slayer/weapons/reanimator_striker/ui/ui_perfect_catch"]}
             }
           ],
           "quest": "quest_unlockable_weapon_reanimator_striker",
@@ -1019,7 +1019,7 @@
               "step": "quest_unlockable_shield_parry_shockwave_large",
               "currency": "Gold",
               "cost": 50,
-              "upgrade": {"id": 51000137, "name": "Shield Parry Shockwave", "action": "upgrade", "perks": ["perk/slayer/shield/parry_shockwave_large"]},
+              "upgrade": {"id": 51000137, "name": "Shield Upgrade: Retaliation", "action": "upgrade", "perks": ["perk/slayer/shield/parry_shockwave_large"]},
               "quest": "quest_unlockable_shield_parry_shockwave_large"
             },
             {
@@ -1030,7 +1030,7 @@
               "step": "quest_unlockable_shield_throw_break_energy_shield",
               "currency": "Gold",
               "cost": 75,
-              "upgrade": {"id": 51000138, "name": "Shield Energy Shield Break", "action": "upgrade", "perks": ["perk/slayer/shield/throw_break_energy_shield"]},
+              "upgrade": {"id": 51000138, "name": "Shield Upgrade: Power Surge", "action": "upgrade", "perks": ["perk/slayer/shield/throw_break_energy_shield"]},
               "quest": "quest_unlockable_shield_throw_break_energy_shield"
             },
             {
@@ -1041,7 +1041,7 @@
               "step": "quest_unlockable_shield_throw_fodder_width",
               "currency": "Gold",
               "cost": 100,
-              "upgrade": {"id": 51000139, "name": "Shield Wider Throw", "action": "upgrade", "perks": ["perk/slayer/shield/throw_fodder_width"]},
+              "upgrade": {"id": 51000139, "name": "Shield Upgrade: Extended Edge", "action": "upgrade", "perks": ["perk/slayer/shield/throw_fodder_width"]},
               "quest": "quest_unlockable_shield_throw_fodder_width"
             },
             {
@@ -1052,7 +1052,7 @@
               "step": "quest_unlockable_shield_block_recharge_speed",
               "currency": "Gold",
               "cost": 125,
-              "upgrade": {"id": 51000140, "name": "Shield Block Recharge", "action": "upgrade", "perks": ["perk/slayer/shield/block_recharge_speed"]},
+              "upgrade": {"id": 51000140, "name": "Shield Upgrade: Steadfast", "action": "upgrade", "perks": ["perk/slayer/shield/block_recharge_speed"]},
               "quest": "quest_unlockable_shield_block_recharge_speed"
             },
             {
@@ -1063,7 +1063,7 @@
               "step": "quest_unlockable_shield_throw_flesh_shield_boost",
               "currency": "Ruby",
               "cost": 1,
-              "upgrade": {"id": 51000141, "name": "Shield Charged Throw", "action": "upgrade", "perks": ["perk/slayer/shield/throw_damage_charge_boost"]},
+              "upgrade": {"id": 51000141, "name": "Shield Upgrade: Harvester", "action": "upgrade", "perks": ["perk/slayer/shield/throw_damage_charge_boost"]},
               "quest": "quest_unlockable_shield_throw_flesh_shield_boost"
             },
             {
@@ -1074,7 +1074,7 @@
               "step": "quest_unlockable_shield_saw_increase_duration",
               "currency": "Ruby",
               "cost": 2,
-              "upgrade": {"id": 51000142, "name": "Shield Longer Saw Duration", "action": "upgrade", "perks": ["perk/slayer/shield/saw_increase_duration"]},
+              "upgrade": {"id": 51000142, "name": "Shield Upgrade: Blade Master", "action": "upgrade", "perks": ["perk/slayer/shield/saw_increase_duration"]},
               "quest": "quest_unlockable_shield_saw_increase_duration"
             }
           ]
@@ -1090,7 +1090,7 @@
               "step": "quest_unlockable_shield_rune_ground_fissure_distance",
               "currency": "Gold",
               "cost": 100,
-              "upgrade": {"id": 51000143, "name": "Ground Fissure Range", "action": "upgrade", "perks": ["perk/slayer/shield/ground_fissure_distance"]},
+              "upgrade": {"id": 51000143, "name": "Ground Fissure Upgrade: Aftershock", "action": "upgrade", "perks": ["perk/slayer/shield/ground_fissure_distance"]},
               "quest": "quest_unlockable_shield_rune_ground_fissure_distance"
             },
             {
@@ -1101,7 +1101,7 @@
               "step": "quest_unlockable_shield_rune_ground_fissure_loot",
               "currency": "Gold",
               "cost": 175,
-              "upgrade": {"id": 51000144, "name": "Ground Fissure Loot", "action": "upgrade", "perks": ["perk/slayer/shield/ground_fissure_loot"]},
+              "upgrade": {"id": 51000144, "name": "Ground Fissure Upgrade: Wavefront", "action": "upgrade", "perks": ["perk/slayer/shield/ground_fissure_loot"]},
               "quest": "quest_unlockable_shield_rune_ground_fissure_loot"
             },
             {
@@ -1112,7 +1112,7 @@
               "step": "quest_unlockable_shield_rune_ground_fissure_number",
               "currency": "Gold",
               "cost": 300,
-              "upgrade": {"id": 51000145, "name": "Ground Fissure Extra Fissures", "action": "upgrade", "perks": ["perk/slayer/shield/ground_fissure_number"]},
+              "upgrade": {"id": 51000145, "name": "Ground Fissure Upgrade: Megathrust", "action": "upgrade", "perks": ["perk/slayer/shield/ground_fissure_number"]},
               "quest": "quest_unlockable_shield_rune_ground_fissure_number"
             }
           ]
@@ -1129,7 +1129,7 @@
               "step": "quest_unlockable_shield_rune_holy_swarm_damage_1",
               "currency": "Gold",
               "cost": 100,
-              "upgrade": {"id": 51000146, "name": "Holy Swarm Extra Projectiles I", "action": "upgrade", "perks": ["perk/slayer/shield/holy_swarm_more_projectiles_1"]},
+              "upgrade": {"id": 51000146, "name": "Holy Swarm Upgrade: Outbreak", "action": "upgrade", "perks": ["perk/slayer/shield/holy_swarm_more_projectiles_1"]},
               "quest": "quest_unlockable_shield_rune_holy_swarm_damage_1"
             },
             {
@@ -1140,7 +1140,7 @@
               "step": "quest_unlockable_shield_rune_holy_swarm_damage_2",
               "currency": "Gold",
               "cost": 175,
-              "upgrade": {"id": 51000147, "name": "Holy Swarm Extra Projectiles II", "action": "upgrade", "perks": ["perk/slayer/shield/holy_swarm_more_projectiles_2"]},
+              "upgrade": {"id": 51000147, "name": "Holy Swarm Upgrade: Upsurge", "action": "upgrade", "perks": ["perk/slayer/shield/holy_swarm_more_projectiles_2"]},
               "quest": "quest_unlockable_shield_rune_holy_swarm_damage_2"
             },
             {
@@ -1151,7 +1151,7 @@
               "step": "quest_unlockable_shield_rune_holy_swarm_damage_3",
               "currency": "Gold",
               "cost": 300,
-              "upgrade": {"id": 51000148, "name": "Holy Swarm Extra Projectiles III", "action": "upgrade", "perks": ["perk/slayer/shield/holy_swarm_more_projectiles_3"]},
+              "upgrade": {"id": 51000148, "name": "Holy Swarm Upgrade: Plague", "action": "upgrade", "perks": ["perk/slayer/shield/holy_swarm_more_projectiles_3"]},
               "quest": "quest_unlockable_shield_rune_holy_swarm_damage_3"
             }
           ]
@@ -1168,7 +1168,7 @@
               "step": "quest_unlockable_shield_rune_auto_cannon_duration",
               "currency": "Gold",
               "cost": 100,
-              "upgrade": {"id": 51000149, "name": "Auto Cannon Duration", "action": "upgrade", "perks": ["perk/slayer/shield/auto_cannon_duration"]},
+              "upgrade": {"id": 51000149, "name": "Auto Cannon Upgrade: Extended Magazine", "action": "upgrade", "perks": ["perk/slayer/shield/auto_cannon_duration"]},
               "quest": "quest_unlockable_shield_rune_auto_cannon_duration"
             },
             {
@@ -1179,7 +1179,7 @@
               "step": "quest_unlockable_shield_rune_auto_cannon_mitigation",
               "currency": "Gold",
               "cost": 175,
-              "upgrade": {"id": 51000150, "name": "Auto Cannon Damage Reduction", "action": "upgrade", "perks": ["perk/slayer/shield/auto_cannon_mitigation"]},
+              "upgrade": {"id": 51000150, "name": "Auto Cannon Upgrade: Health Extractor", "action": "upgrade", "perks": ["perk/slayer/shield/auto_cannon_mitigation"]},
               "quest": "quest_unlockable_shield_rune_auto_cannon_mitigation"
             },
             {
@@ -1190,7 +1190,7 @@
               "step": "quest_unlockable_shield_rune_auto_cannon_firerate",
               "currency": "Gold",
               "cost": 300,
-              "upgrade": {"id": 51000151, "name": "Auto Cannon Fire Rate", "action": "upgrade", "perks": ["perk/slayer/shield/auto_cannon_firerate"]},
+              "upgrade": {"id": 51000151, "name": "Auto Cannon Upgrade: Rapid Fire", "action": "upgrade", "perks": ["perk/slayer/shield/auto_cannon_firerate"]},
               "quest": "quest_unlockable_shield_rune_auto_cannon_firerate"
             }
           ]
@@ -1207,7 +1207,7 @@
               "step": "quest_unlockable_shield_rune_heaven_splitter_duration",
               "currency": "Gold",
               "cost": 100,
-              "upgrade": {"id": 51000152, "name": "Heaven Splitter Duration", "action": "upgrade", "perks": ["perk/slayer/shield/heaven_splitter_duration"]},
+              "upgrade": {"id": 51000152, "name": "Heaven Splitter Upgrade: Induction", "action": "upgrade", "perks": ["perk/slayer/shield/heaven_splitter_duration"]},
               "quest": "quest_unlockable_shield_rune_heaven_splitter_duration"
             },
             {
@@ -1218,7 +1218,7 @@
               "step": "quest_unlockable_shield_rune_heaven_splitter_radius",
               "currency": "Gold",
               "cost": 175,
-              "upgrade": {"id": 51000153, "name": "Heaven Splitter Radius", "action": "upgrade", "perks": ["perk/slayer/shield/heaven_splitter_radius"]},
+              "upgrade": {"id": 51000153, "name": "Heaven Splitter Upgrade: Megaburst", "action": "upgrade", "perks": ["perk/slayer/shield/heaven_splitter_radius"]},
               "quest": "quest_unlockable_shield_rune_heaven_splitter_radius"
             },
             {
@@ -1229,7 +1229,7 @@
               "step": "quest_unlockable_shield_rune_heaven_splitter_shock",
               "currency": "Gold",
               "cost": 300,
-              "upgrade": {"id": 51000154, "name": "Heaven Splitter Shock", "action": "upgrade", "perks": ["perk/slayer/shield/heaven_splitter_shock"]},
+              "upgrade": {"id": 51000154, "name": "Heaven Splitter Upgrade: Gigawatt", "action": "upgrade", "perks": ["perk/slayer/shield/heaven_splitter_shock"]},
               "quest": "quest_unlockable_shield_rune_heaven_splitter_shock"
             }
           ]
@@ -1245,7 +1245,7 @@
               "step": "quest_unlockable_slayer_gauntlet_combo_damage",
               "currency": "Gold",
               "cost": 50,
-              "upgrade": {"id": 51000155, "name": "Power Gauntlet Combo Damage", "action": "upgrade", "perks": ["perk/slayer/melee/gauntlet/combo_damage"]},
+              "upgrade": {"id": 51000155, "name": "Power Gauntlet Upgrade: Finisher", "action": "upgrade", "perks": ["perk/slayer/melee/gauntlet/combo_damage"]},
               "quest": "quest_unlockable_slayer_gauntlet_combo_damage"
             },
             {
@@ -1256,7 +1256,7 @@
               "step": "quest_unlockable_slayer_gauntlet_parry_two_pips",
               "currency": "Gold",
               "cost": 100,
-              "upgrade": {"id": 51000156, "name": "Power Gauntlet Parry Recharge", "action": "upgrade", "perks": ["perk/slayer/melee/gauntlet/parry_two_pips"]},
+              "upgrade": {"id": 51000156, "name": "Power Gauntlet Upgrade: Duelist", "action": "upgrade", "perks": ["perk/slayer/melee/gauntlet/parry_two_pips"]},
               "quest": "quest_unlockable_slayer_gauntlet_parry_two_pips"
             },
             {
@@ -1267,7 +1267,7 @@
               "step": "quest_unlockable_slayer_gauntlet_shock",
               "currency": "Gold",
               "cost": 150,
-              "upgrade": {"id": 51000157, "name": "Power Gauntlet Shock", "action": "upgrade", "perks": ["perk/slayer/melee/gauntlet/shock"]},
+              "upgrade": {"id": 51000157, "name": "Power Gauntlet Upgrade: Jolt", "action": "upgrade", "perks": ["perk/slayer/melee/gauntlet/shock"]},
               "quest": "quest_unlockable_slayer_gauntlet_shock"
             },
             {
@@ -1278,7 +1278,7 @@
               "step": "quest_unlockable_slayer_gauntlet_additional_hit",
               "currency": "Ruby",
               "cost": 1,
-              "upgrade": {"id": 51000158, "name": "Power Gauntlet Extra Hit", "action": "upgrade", "perks": ["perk/slayer/melee/gauntlet/additional_hit"]},
+              "upgrade": {"id": 51000158, "name": "Power Gauntlet Upgrade: Encore", "action": "upgrade", "perks": ["perk/slayer/melee/gauntlet/additional_hit"]},
               "quest": "quest_unlockable_slayer_gauntlet_additional_hit"
             }
           ]
@@ -1294,7 +1294,7 @@
               "step": "quest_unlockable_slayer_flail_cooldown_reduction",
               "currency": "Gold",
               "cost": 75,
-              "upgrade": {"id": 51000159, "name": "Flail Cooldown", "action": "upgrade", "perks": ["perk/slayer/melee/flail/cooldown_reduction"]},
+              "upgrade": {"id": 51000159, "name": "Flail Upgrade: Conditioning", "action": "upgrade", "perks": ["perk/slayer/melee/flail/cooldown_reduction"]},
               "quest": "quest_unlockable_slayer_flail_cooldown_reduction"
             },
             {
@@ -1305,7 +1305,7 @@
               "step": "quest_unlockable_slayer_flail_burn",
               "currency": "Gold",
               "cost": 125,
-              "upgrade": {"id": 51000160, "name": "Flail Burn", "action": "upgrade", "perks": ["perk/slayer/melee/flail/burn"]},
+              "upgrade": {"id": 51000160, "name": "Flail Upgrade: Ignite", "action": "upgrade", "perks": ["perk/slayer/melee/flail/burn"]},
               "quest": "quest_unlockable_slayer_flail_burn"
             },
             {
@@ -1316,7 +1316,7 @@
               "step": "quest_unlockable_slayer_flail_break_armor",
               "currency": "Gold",
               "cost": 200,
-              "upgrade": {"id": 51000161, "name": "Flail Armor Break", "action": "upgrade", "perks": ["perk/slayer/melee/flail/break_armor"]},
+              "upgrade": {"id": 51000161, "name": "Flail Upgrade: Resonant", "action": "upgrade", "perks": ["perk/slayer/melee/flail/break_armor"]},
               "quest": "quest_unlockable_slayer_flail_break_armor"
             },
             {
@@ -1327,7 +1327,7 @@
               "step": "quest_unlockable_slayer_flail_aoe_burn",
               "currency": "Ruby",
               "cost": 2,
-              "upgrade": {"id": 51000162, "name": "Flail Area Burn", "action": "upgrade", "perks": ["perk/slayer/melee/flail/aoe_burn"]},
+              "upgrade": {"id": 51000162, "name": "Flail Upgrade: Engulf", "action": "upgrade", "perks": ["perk/slayer/melee/flail/aoe_burn"]},
               "quest": "quest_unlockable_slayer_flail_aoe_burn"
             }
           ]
@@ -1343,7 +1343,7 @@
               "step": "quest_unlockable_slayer_mace_execution_health",
               "currency": "Gold",
               "cost": 150,
-              "upgrade": {"id": 51000163, "name": "Dreadmace Execution Health", "action": "upgrade", "perks": ["perk/slayer/melee/mace/execution_health"]},
+              "upgrade": {"id": 51000163, "name": "Dreadmace Upgrade: Reaper", "action": "upgrade", "perks": ["perk/slayer/melee/mace/execution_health"]},
               "quest": "quest_unlockable_slayer_mace_execution_health"
             },
             {
@@ -1354,7 +1354,7 @@
               "step": "quest_unlockable_slayer_mace_aoe_damage",
               "currency": "Gold",
               "cost": 250,
-              "upgrade": {"id": 51000164, "name": "Dreadmace Area Damage", "action": "upgrade", "perks": ["perk/slayer/melee/mace/aoe_damage"]},
+              "upgrade": {"id": 51000164, "name": "Dreadmace Upgrade: Obliterator", "action": "upgrade", "perks": ["perk/slayer/melee/mace/aoe_damage"]},
               "quest": "quest_unlockable_slayer_mace_aoe_damage"
             },
             {
@@ -1365,7 +1365,7 @@
               "step": "quest_unlockable_slayer_mace_riposte",
               "currency": "Ruby",
               "cost": 3,
-              "upgrade": {"id": 51000165, "name": "Dreadmace Riposte", "action": "upgrade", "perks": ["perk/slayer/melee/mace/riposte"]},
+              "upgrade": {"id": 51000165, "name": "Dreadmace Upgrade: Riposte", "action": "upgrade", "perks": ["perk/slayer/melee/mace/riposte"]},
               "quest": "quest_unlockable_slayer_mace_riposte"
             }
           ]
