@@ -96,11 +96,12 @@ class CombatRating(Rule["DoomTheDarkAgesWorld"], game=catalog.GAME):
 
 
 def rating_target(world: DoomTheDarkAgesWorld, chapter: catalog.Chapter) -> int:
-    mode = world.options.logic_difficulty
-    if mode == "expert" or not chapter.get("slayer"):
+    mode = world.options.logic_difficulty.current_key
+    if mode == "nightmare" or not chapter.get("slayer"):
         return 0
     base = {1: 15, 2: 19}[chapter["number"]]
-    return base + (0 if chapter in world.starts else 4) + (8 if mode == "relaxed" else 0)
+    extra = {"aspiring_slayer": 8, "hurt_me_plenty": 4, "ultra_violence": 0}[mode]
+    return base + (0 if chapter in world.starts else 4) + extra
 
 
 def set_rules(world: DoomTheDarkAgesWorld) -> None:
@@ -172,4 +173,5 @@ def reward_rules(world: DoomTheDarkAgesWorld) -> None:
                 add_item_rule(location, lambda item: not item.advancement)
         count = min(len(eligible), (len(locations) * percentage + 99) // 100)
         for location in world.random.sample(eligible, count):
+            location.reserved_reward = True
             add_item_rule(location, lambda item: item.advancement or item.useful)

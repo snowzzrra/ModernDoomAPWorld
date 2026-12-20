@@ -135,18 +135,25 @@ class GoldPileChecks(Choice):
 
 
 class LogicDifficulty(Choice):
-    """Combat Rating required for Slayer chapter clears and the Hebeth commander.
-
-    Starting gear scores 23, or 15 with Split Shield Saw Capabilities.
-    Standard expects 15 for Khalim and 19 for Hebeth.
-    Add 4 for non-starting chapters. Relaxed adds 8. Expert skips the rating check.
-    This changes item placement. Choose your gameplay difficulty in the game.
+    """This only sets how much gear the randomizer expects for each Slayer chapter and the Hebeth Commander.
+    Easier settings expect more gear. Nightmare requires only the essentials.
+    Choose your actual difficulty in the game and customize it at any time.
     """
-    display_name = "Logic Difficulty"
-    option_expert = 0
-    option_standard = 1
-    option_relaxed = 2
-    default = option_standard
+    display_name = "Intended Logic Difficulty"
+    # keep numeric YAML values tied to the same equipment requirements
+    option_aspiring_slayer = 2
+    option_hurt_me_plenty = 3
+    option_ultra_violence = 1
+    option_nightmare = 0
+    default = option_ultra_violence
+
+    @classmethod
+    def get_option_name(cls, value: int) -> str:
+        return "Ultra-Violence" if value == cls.option_ultra_violence else super().get_option_name(value)
+
+    @classmethod
+    def from_text(cls, text: str):
+        return super().from_text(text.strip().replace(" ", "_").replace("-", "_"))
 
 
 class MaxLifeSigils(Range):
@@ -168,8 +175,8 @@ class ResourceProfile(Choice):
 
 
 class CurrencyDistribution(Choice):
-    """Concentrated uses the fewest packs. Balanced and Scattered split packs into
-    smaller amounts using extra checks. All three fund every Shrine purchase."""
+    """Split packs of 15 Rubies into three of 5, then one 2500 Gold into five of 500
+    when space allows. Balanced and Scattered split more packs than Concentrated."""
     display_name = "Currency Distribution"
     option_concentrated = 0
     option_balanced = 1
@@ -177,17 +184,30 @@ class CurrencyDistribution(Choice):
     default = option_concentrated
 
 
+class ExtraResources(Range):
+    """Extra Gold, Rubies and Wraithstones as a percentage of all Shrine costs.
+    Zero funds every purchase once. 100 doubles the budget. Each currency rounds up
+    to a full pack (25 Gold, 1 Ruby or 1 Wraithstone). Starting funds count toward the total.
+    Extra packs replace filler. Tight pools use larger packs and start with any overflow.
+    Random Gold fillers are separate and only appear between 1% and 99%."""
+    display_name = "Extra Resources"
+    range_start = 0
+    range_end = 100
+    default = 20
+
+
 class UsefulShrineRewards(Range):
     """Percentage of Shrine purchases reserved for useful or progression items, rounded up."""
     display_name = "Useful Shrine Rewards"
     range_start = 0
     range_end = 100
-    default = 0
+    default = 75
 
 
 class UsefulMasteryRewards(UsefulShrineRewards):
     """Percentage of Mastery Challenges reserved for useful or progression items, rounded up."""
     display_name = "Useful Mastery Rewards"
+    default = 50
 
 
 class MasteryRequirements(Choice):
@@ -210,7 +230,7 @@ class MissionChallengeProgression(DefaultOnToggle):
 
 
 class TrapPercentage(Range):
-    """Percentage of extra rewards replaced by traps, rounded down. Zero gives only consumables."""
+    """Percentage of spare checks reserved for traps before Extra Resources, rounded down."""
     display_name = "Trap Percentage"
     range_start = 0
     range_end = 100
@@ -282,6 +302,7 @@ class DarkAgesOptions(PerGameCommonOptions):
     add_secret_keys_to_pool: AddSecretKeysToPool
     gold_pile_checks: GoldPileChecks
     currency_distribution: CurrencyDistribution
+    extra_resources: ExtraResources
     useful_shrine_rewards: UsefulShrineRewards
     useful_mastery_rewards: UsefulMasteryRewards
     mastery_requirements: MasteryRequirements
@@ -303,8 +324,9 @@ option_groups = [
                              RouteBalance, StartingChapters, GoalChapterAsItem]),
     OptionGroup("Equipment", [StartingWeaponClass, StartingMelee, FirstBuild, SplitShieldSawCapabilities,
                               EarlyShieldBlock, AddSecretKeysToPool]),
-    OptionGroup("Shrine and Challenges", [GoldPileChecks, CurrencyDistribution, UsefulShrineRewards, UsefulMasteryRewards,
-                                          MasteryRequirements, MasteryProgression, MissionChallengeProgression]),
+    OptionGroup("Shrine and Challenges", [GoldPileChecks, CurrencyDistribution, ExtraResources, UsefulShrineRewards,
+                                          UsefulMasteryRewards, MasteryRequirements, MasteryProgression,
+                                          MissionChallengeProgression]),
     OptionGroup("Items and Traps", [MaxLifeSigils, ResourceProfile, FillerWeights, TrapPercentage, TrapSafety,
                                     EnabledTraps, TrapWeights]),
     OptionGroup("Multiworld", [DarkAgesDeathLink, DeathLinkMode]),

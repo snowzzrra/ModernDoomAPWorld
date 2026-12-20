@@ -5,7 +5,7 @@ from . import bases
 
 
 class TestLinear(bases.DarkAgesTestBase):
-    options: ClassVar = {"chapter_order": "linear", "logic_difficulty": "relaxed"}
+    options: ClassVar = {"chapter_order": "linear", "logic_difficulty": "aspiring_slayer", "extra_resources": 0}
 
     def test_local_key(self) -> None:
         self.assertNotIn("Secret Key Village of Khalim", [item.name for item in self.multiworld.itempool])
@@ -59,7 +59,7 @@ class TestChapterAccess(bases.DarkAgesTestBase):
 
 
 class TestRandomOrder(bases.DarkAgesTestBase):
-    options: ClassVar = {"chapter_order": "random_order", "logic_difficulty": "expert", "add_secret_keys_to_pool": True}
+    options: ClassVar = {"chapter_order": "random_order", "logic_difficulty": "nightmare", "add_secret_keys_to_pool": True}
 
 
 class TestExtraRewards(bases.DarkAgesTestBase):
@@ -80,7 +80,9 @@ class TestExtraRewards(bases.DarkAgesTestBase):
 
 
 class TestHebethStart(bases.DarkAgesTestBase):
-    options: ClassVar = {"chapter_order": "random_order", "chapter_count": 2, "split_shield_saw_capabilities": True}
+    options: ClassVar = {
+        "chapter_order": "random_order", "chapter_count": 2, "split_shield_saw_capabilities": True, "extra_resources": 0,
+    }
 
     def test_shield_damage_and_saw(self) -> None:
         leader = "Hebeth - Demonic Essence - Commander"

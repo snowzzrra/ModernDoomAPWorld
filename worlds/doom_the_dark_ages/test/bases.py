@@ -53,10 +53,13 @@ class DarkAgesTestBase(WorldTestBase):
                 self.assertEqual([n for n in route[index:] if regions[n].can_reach(state)], [chapter])
                 if chapter in (1, 2):
                     event = self.world.get_location(regions[chapter].name + " Complete")
-                    mode = self.world.options.logic_difficulty
                     if not index:
-                        ready = mode == "expert" or (mode == "standard" and (chapter == 1 or not split))
-                        self.assertEqual(event.can_reach(state), ready or (chapter == 1 and not split))
+                        mode = self.world.options.logic_difficulty
+                        if split:
+                            ready = mode == "nightmare" or (chapter == 1 and mode == "ultra_violence")
+                        else:
+                            ready = chapter == 1 or mode != "aspiring_slayer"
+                        self.assertEqual(event.can_reach(state), ready)
                     for item in (*catalog.capacities, "Shield Block"):
                         if event.can_reach(state):
                             break
