@@ -82,19 +82,32 @@ def early_equipment(world: DoomTheDarkAgesWorld, pool: Counter[str]) -> None:
 def shrine_funds(world: DoomTheDarkAgesWorld, initial: Counter[str], slots: int) -> Counter[str]:
     funds: Counter[str] = Counter()
     splits = []
+    grouped = world.options.gold_pile_checks == "grouped"
     for unit, packs in catalog.currencies.items():
         credit = sum(initial[pack["name"]] * pack["amount"] for pack in packs)
         remaining = max(0, catalog.budget[unit] - credit)
-        sizes = sorted(packs, key=lambda pack: -pack["amount"])
+        sizes = sorted((pack for pack in packs if grouped or not pack.get("grouped")),
+                       key=lambda pack: -pack["amount"])
         for pack in sizes:
             count, remaining = divmod(remaining, pack["amount"])
             funds[pack["name"]] = count
         if remaining:
             raise OptionError(f"Cannot supply the remaining {remaining} {unit} for {world.player_name}'s Shrine.")
-        for large, small in zip(sizes, sizes[1:]):
-            ratio, remainder = divmod(large["amount"], small["amount"])
-            if not remainder and ratio > 1:
-                splits.append((large["name"], small["name"], ratio))
+        for i, large in enumerate(sizes):
+            for small in sizes[i + 1:]:
+                ratio, remainder = divmod(large["amount"], small["amount"])
+                if not remainder:
+                    splits.append((large["name"], small["name"], ratio))
+                    break
+
+    # starting currency can leave more small change than the shortest route can hold
+    if grouped and funds.total() > slots:
+        change = (pack for packs in catalog.currencies.values() for pack in packs)
+        for pack in sorted(change, key=lambda entry: entry["amount"]):
+            name = pack["name"]
+            while funds[name] and funds.total() > slots:
+                funds[name] -= 1
+                world.push_precollected(world.create_item(name))
 
     # keep room outside the shop for the money that opens it
     pickups = sum(len(world.chapter_checks(ch)) for ch in world.route)
@@ -116,8 +129,7 @@ def filler_weights(options: DarkAgesOptions) -> dict[str, int]:
     profile = options.resource_profile
     if profile != "balanced":
         for name in weights:
-            item = catalog.items[name]
-            small = "weapon_class" in item or name in {"Small Health", "Small Armor", "10 Gold"}
+            small = name in {"Small Health", "Small Armor", "10 Gold", "Adaptive Ammo Cache"}
             if small == (profile == "lean"):
                 weights[name] *= 3
     return weights | options.filler_weights.value
