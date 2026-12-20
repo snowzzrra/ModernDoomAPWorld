@@ -329,9 +329,6 @@ TEMPLATES = {
         "Speed is fixed at 100% (normal) in this build. Your chosen speed ranges are saved in your player "
         "file."
     ),
-    ("apworld.notices", "speed_supported"): (
-        "Speed changes affect: {species}. Other enemies move at normal speed."
-    ),
     ("apworld.notices", "unprepared_start"): (
         "DOOM Eternal starting mission {mission} has no guaranteed combat preparation; keeping the configured"
         " loadout."
