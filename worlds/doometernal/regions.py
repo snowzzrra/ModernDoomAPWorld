@@ -34,6 +34,7 @@ from .logic import (
     VICTORY_REQUIREMENT_SUFFIXES,
     connection_requirement,
     crucible_challenge_enabled,
+    effective_victory_requirements,
     goal_endpoint_available,
     goal_endpoint_event_name,
     mission_clear_event_name,
@@ -82,7 +83,7 @@ def create_regions(world) -> None:
         region.add_event("Fixed Dash Acquisition", "Dash", location_type=DoomEternalLocation, item_type=DoomEternalItem)
 
     _create_completion_events(plan, multiworld, player)
-    _create_victory_events(multiworld, player)
+    _create_victory_events(world)
     _create_goal_events(world, plan, multiworld, player)
     regions = _connect_missions(world, hub, plan, multiworld, player)
     ordinary = [key for key in plan["sequence"] if key != plan["goal_stage"]]
@@ -177,10 +178,22 @@ def _create_completion_events(plan, multiworld, player):
                 dash.classification = ItemClassification.progression_skip_balancing
 
 
-def _create_victory_events(multiworld, player):
-    for location in list(multiworld.get_locations(player)):
+def _create_victory_events(world):
+    options = world.options
+    selected = set(options.additional_victory_requirements.value)
+    if not selected:
+        return
+    locations = [loc for loc in world.multiworld.get_locations(world.player) if loc.address is not None]
+    requirements = effective_victory_requirements(
+        selected,
+        {loc.name for loc in locations},
+        use_dlc_content=bool(options.use_dlc_content.value),
+        goal=options.goal.current_option_name,
+    )
+    suffixes = [(name, suffix) for name, suffix in VICTORY_REQUIREMENT_SUFFIXES.items() if name in requirements]
+    for location in locations:
         location_name = location.name
-        for requirement_name, suffix in VICTORY_REQUIREMENT_SUFFIXES.items():
+        for requirement_name, suffix in suffixes:
             if victory_location_matches(location_name, suffix):
                 region = location.parent_region
                 event_name = victory_requirement_location_event_name(requirement_name, location_name)
