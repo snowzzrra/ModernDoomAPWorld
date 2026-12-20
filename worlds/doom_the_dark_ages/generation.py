@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 from collections import Counter, defaultdict
+from math import ceil
 from typing import TYPE_CHECKING
 
 from Options import OptionError
@@ -79,15 +80,37 @@ def early_equipment(world: DoomTheDarkAgesWorld, pool: Counter[str]) -> None:
             early[world.random.choice(available)] = 1
 
 
-def shrine_funds(world: DoomTheDarkAgesWorld, initial: Counter[str], slots: int) -> Counter[str]:
+def shrine_funds(world: DoomTheDarkAgesWorld, initial: Counter[str], slots: int,
+                 trap_percent: int) -> tuple[Counter[str], int]:
+    funds = currency_packs(world, initial, slots, 0)
+    traps = max(0, slots - funds.total()) * trap_percent // 100
+    slots -= traps
+    if world.options.extra_resources:
+        funds = currency_packs(world, initial, slots, world.options.extra_resources.value)
+
+    if funds.total() > slots:
+        # one Wraithstone is worth a larger share of its budget than 25 Gold
+        change = sorted((pack["amount"] / catalog.budget[unit], pack["name"])
+                        for unit, packs in catalog.currencies.items() for pack in packs)
+        for _, name in change:
+            while funds[name] and funds.total() > slots:
+                funds[name] -= 1
+                world.push_precollected(world.create_item(name))
+    return funds, traps
+
+
+def currency_packs(world: DoomTheDarkAgesWorld, initial: Counter[str], slots: int, percent: int) -> Counter[str]:
     funds: Counter[str] = Counter()
     splits = []
     grouped = world.options.gold_pile_checks == "grouped"
     for unit, packs in catalog.currencies.items():
         credit = sum(initial[pack["name"]] * pack["amount"] for pack in packs)
-        remaining = max(0, catalog.budget[unit] - credit)
         sizes = sorted((pack for pack in packs if grouped or not pack.get("grouped")),
                        key=lambda pack: -pack["amount"])
+        budget = catalog.budget[unit]
+        quantum = sizes[-1]["amount"]
+        bonus = ceil(budget * percent / (100 * quantum)) * quantum
+        remaining = max(0, budget + bonus - credit)
         for pack in sizes:
             count, remaining = divmod(remaining, pack["amount"])
             funds[pack["name"]] = count
@@ -100,19 +123,18 @@ def shrine_funds(world: DoomTheDarkAgesWorld, initial: Counter[str], slots: int)
                     splits.append((large["name"], small["name"], ratio))
                     break
 
-    # starting currency can leave more small change than the shortest route can hold
-    if grouped and funds.total() > slots:
-        change = (pack for packs in catalog.currencies.values() for pack in packs)
-        for pack in sorted(change, key=lambda entry: entry["amount"]):
-            name = pack["name"]
-            while funds[name] and funds.total() > slots:
-                funds[name] -= 1
-                world.push_precollected(world.create_item(name))
-
     # keep room outside the shop for the money that opens it
     pickups = sum(len(world.chapter_checks(ch)) for ch in world.route)
-    extra = (slots - funds.total()) * world.options.currency_distribution.value // 3
-    extra = min(extra, pickups - funds.total() - len(world.locked))
+    room = max(0, min(slots, pickups - len(world.locked)) - funds.total())
+    rubies = min(funds["15 Rubies"], room // 2)
+    funds["15 Rubies"] -= rubies
+    funds["5 Rubies"] += 3 * rubies
+    room -= 2 * rubies
+    if room >= 4 and funds["2500 Gold"]:
+        funds["2500 Gold"] -= 1
+        funds["500 Gold"] += 5
+        room -= 4
+    extra = min(room, (slots - funds.total()) * world.options.currency_distribution.value // 3)
     while extra > 0:
         choices = [split for split in splits if funds[split[0]] and split[2] - 1 <= extra]
         if not choices:
@@ -132,4 +154,7 @@ def filler_weights(options: DarkAgesOptions) -> dict[str, int]:
             small = name in {"Small Health", "Small Armor", "10 Gold", "Adaptive Ammo Cache"}
             if small == (profile == "lean"):
                 weights[name] *= 3
-    return weights | options.filler_weights.value
+    weights.update(options.filler_weights.value)
+    if options.extra_resources.value in {0, 100}:
+        weights = {name: weight for name, weight in weights.items() if catalog.items[name]["action"] != "bonus_gold"}
+    return weights

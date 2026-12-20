@@ -38,6 +38,7 @@ class DarkAgesItem(Item):
 
 class DarkAgesLocation(Location):
     game = GAME
+    reserved_reward = False
 
 
 class DoomTheDarkAgesWeb(WebWorld):
@@ -183,7 +184,11 @@ class DoomTheDarkAgesWorld(World):
         pool -= initial
 
         slots = len(self.multiworld.get_unfilled_locations(self.player))
-        pool.update(generation.shrine_funds(self, initial, slots - pool.total()))
+        weights = {name: self.options.trap_weights.value.get(name, 1)
+                   for name in sorted(self.options.enabled_traps.value)}
+        trap_percent = self.options.trap_percentage.value if any(weights.values()) else 0
+        funds, count = generation.shrine_funds(self, initial, slots - pool.total(), trap_percent)
+        pool.update(funds)
         generation.early_equipment(self, pool)
         needed = pool.total()
         if needed > slots:
@@ -192,11 +197,7 @@ class DoomTheDarkAgesWorld(World):
                 "Increase Chapter Count or add equipment to start_inventory."
             )
         self.multiworld.itempool.extend(self.create_item(name) for name in pool.elements())
-        extras = slots - needed
-        weights = {name: self.options.trap_weights.value.get(name, 1)
-                   for name in sorted(self.options.enabled_traps.value)}
-        count = extras * self.options.trap_percentage.value // 100 if any(weights.values()) else 0
-        self.multiworld.itempool.extend(self.create_filler() for _ in range(extras - count))
+        self.multiworld.itempool.extend(self.create_filler() for _ in range(slots - needed - count))
         if count:
             traps = self.random.choices(list(weights), weights=list(weights.values()), k=count)
             self.multiworld.itempool.extend(self.create_item(name) for name in traps)
@@ -206,6 +207,12 @@ class DoomTheDarkAgesWorld(World):
 
     def generate_basic(self) -> None:
         rules.reward_rules(self)
+
+    def fill_hook(self, progitempool: list[Item], usefulitempool: list[Item], filleritempool: list[Item],
+                  fill_locations: list[Location]) -> None:
+        # item links can replace most of the pool with filler
+        if self.options.item_links:
+            fill_locations.sort(key=lambda loc: not (isinstance(loc, DarkAgesLocation) and loc.reserved_reward))
 
     def fill_slot_data(self) -> dict[str, Any]:
         return {
