@@ -284,6 +284,15 @@ class DeathLinkMode(Choice):
     default = option_soft
 
 
+class DeathsBeforeSending(Range):
+    """How many times you must die to send a DeathLink.
+    Change this during play with /deaths_before_sending N in the client."""
+    display_name = "Deaths Before Sending"
+    range_start = 1
+    range_end = 99
+    default = 1
+
+
 @dataclass
 class DarkAgesOptions(PerGameCommonOptions):
     logic_difficulty: LogicDifficulty
@@ -317,6 +326,7 @@ class DarkAgesOptions(PerGameCommonOptions):
     trap_weights: TrapWeights
     death_link: DarkAgesDeathLink
     death_link_mode: DeathLinkMode
+    deaths_before_sending: DeathsBeforeSending
 
 
 option_groups = [
@@ -329,7 +339,7 @@ option_groups = [
                                           MissionChallengeProgression]),
     OptionGroup("Items and Traps", [MaxLifeSigils, ResourceProfile, FillerWeights, TrapPercentage, TrapSafety,
                                     EnabledTraps, TrapWeights]),
-    OptionGroup("Multiworld", [DarkAgesDeathLink, DeathLinkMode]),
+    OptionGroup("Multiworld", [DarkAgesDeathLink, DeathLinkMode, DeathsBeforeSending]),
 ]
 option_presets = {
     "Story Order": {"chapter_order": "linear"},
