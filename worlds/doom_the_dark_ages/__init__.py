@@ -1,10 +1,12 @@
 from collections import Counter
 from collections.abc import Sequence
+from functools import cached_property
 from typing import Any, ClassVar
 
-from BaseClasses import Item, ItemClassification, Location, Region, Tutorial
+from BaseClasses import Item, ItemClassification, Location, MultiWorld, Region, Tutorial
 from Options import OptionError
 from worlds.AutoWorld import WebWorld, World
+from worlds.generic.Rules import add_item_rule
 from worlds.LauncherComponents import Component, Type, components, launch
 
 from . import catalog, generation, rules
@@ -34,6 +36,7 @@ components.append(
 
 class DarkAgesItem(Item):
     game = GAME
+    linked_reward: Item | None = None
 
 
 class DarkAgesLocation(Location):
@@ -161,11 +164,30 @@ class DoomTheDarkAgesWorld(World):
             classification = ItemClassification.useful
         return DarkAgesItem(name, classification, self.item_name_to_id[name], self.player)
 
-    def get_filler_item_name(self) -> str:
+    @cached_property
+    def _filler_weights(self) -> dict[str, int]:
         weights = generation.filler_weights(self.options)
-        if not any(weights.values()):
+        if group := self.multiworld.groups.get(self.player):
+            for player in group["players"]:
+                member = self.multiworld.worlds[player]
+                if isinstance(member, DoomTheDarkAgesWorld):
+                    allowed = generation.filler_weights(member.options)
+                    weights = {name: weight for name, weight in weights.items() if allowed.get(name)}
+            if not any(weights.values()):
+                raise OptionError(f"Item Link {self.player_name} needs a filler enabled for every member.")
+        elif not any(weights.values()):
             raise OptionError(f"{self.player_name} needs at least one positive Filler Weight.")
+        return weights
+
+    def get_filler_item_name(self) -> str:
+        weights = self._filler_weights
         return self.random.choices(list(weights), weights=list(weights.values()))[0]
+
+    def create_filler(self) -> DarkAgesItem:
+        item = self.create_item(self.get_filler_item_name())
+        if not item.useful and (self.player in self.multiworld.groups or self.options.item_links):
+            item.linked_reward = self.create_item("Life Sigil")
+        return item
 
     def create_items(self) -> None:
         initial = Counter(item.name for item in self.multiworld.precollected_items[self.player])
@@ -197,7 +219,8 @@ class DoomTheDarkAgesWorld(World):
                 "Increase Chapter Count or add equipment to start_inventory."
             )
         self.multiworld.itempool.extend(self.create_item(name) for name in pool.elements())
-        self.multiworld.itempool.extend(self.create_filler() for _ in range(slots - needed - count))
+        for _ in range(slots - needed - count):
+            self.multiworld.itempool.append(self.create_item(self.get_filler_item_name()))
         if count:
             traps = self.random.choices(list(weights), weights=list(weights.values()), k=count)
             self.multiworld.itempool.extend(self.create_item(name) for name in traps)
@@ -208,11 +231,39 @@ class DoomTheDarkAgesWorld(World):
     def generate_basic(self) -> None:
         rules.reward_rules(self)
 
-    def fill_hook(self, progitempool: list[Item], usefulitempool: list[Item], filleritempool: list[Item],
-                  fill_locations: list[Location]) -> None:
-        # item links can replace most of the pool with filler
-        if self.options.item_links:
-            fill_locations.sort(key=lambda loc: not (isinstance(loc, DarkAgesLocation) and loc.reserved_reward))
+    @classmethod
+    def stage_fill_hook(cls, multiworld: MultiWorld, progitempool: list[Item], usefulitempool: list[Item],
+                        filleritempool: list[Item], fill_locations: list[Location]) -> None:
+        if not multiworld.get_game_groups(cls.game):
+            return
+
+        def reserved(loc: Location) -> bool:
+            return isinstance(loc, DarkAgesLocation) and loc.reserved_reward
+
+        fill_locations.sort(key=reserved, reverse=True)
+        # only automatic replacements can cover a shortage after progression placement
+        for loc in fill_locations:
+            if not reserved(loc):
+                break
+            add_item_rule(loc, lambda item, accepts=loc.item_rule: (
+                isinstance(item, DarkAgesItem) and item.linked_reward is not None and accepts(item.linked_reward)
+            ), combine="or")
+
+    @classmethod
+    def stage_post_fill(cls, multiworld: MultiWorld) -> None:
+        if not multiworld.get_game_groups(cls.game):
+            return
+        for index, item in enumerate(multiworld.itempool):
+            if not isinstance(item, DarkAgesItem) or item.linked_reward is None:
+                continue
+            reward, item.linked_reward = item.linked_reward, None
+            loc = item.location
+            if isinstance(loc, DarkAgesLocation) and loc.reserved_reward:
+                if not loc.can_fill(multiworld.state, reward, check_access=False):
+                    raise OptionError(f"Cannot place {reward} at {loc}. Check the Item Link and reward settings.")
+                item.location = None
+                multiworld.itempool[index] = reward
+                multiworld.push_item(loc, reward, False)
 
     def fill_slot_data(self) -> dict[str, Any]:
         return {
