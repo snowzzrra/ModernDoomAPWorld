@@ -283,4 +283,5 @@ class DoomTheDarkAgesWorld(World):
             "loadout": [self.item_name_to_id[name] for name in self.loadout],
             "death_link": bool(self.options.death_link),
             "death_link_mode": self.options.death_link_mode.current_key,
+            "deaths_before_sending": self.options.deaths_before_sending.value,
         }
