@@ -147,23 +147,33 @@ class DarkAgesCommandProcessor(ClientCommandProcessor):
     ctx: "DarkAgesContext"
 
     def _cmd_deaths_before_sending(self, deaths: str = "") -> bool:
-        """Show or set local deaths per outgoing DeathLink (1 to 99). Changing it resets the count."""
+        """Show or set deaths per outgoing DeathLink for this slot (1 to 99). Changing it resets the count."""
+        if not self.ctx.listening() or not self.ctx.discovery or not self.ctx.server_seed_name:
+            self.output("Connect this client to your slot first.")
+            return False
+        root = self.ctx.discovery[0].parent
+        seed = self.ctx.server_seed_name.encode("utf-8").hex()
+        path = root / "deathlink" / seed / f"{self.ctx.team}-{self.ctx.slot}.json"
         try:
-            path = connection_path().with_name("deathlink.json")
             if deaths:
                 if not re.fullmatch(r"[1-9][0-9]?", deaths):
                     self.output("Use /deaths_before_sending 1 to 99.")
                     return False
                 interval = int(deaths)
                 write_json(path, interval)
+            elif path.exists():
+                interval = json.loads(path.read_text("utf-8"))
+            elif self.ctx.room_death_interval is not None:
+                interval = self.ctx.room_death_interval
             else:
-                interval = json.loads(path.read_text("utf-8")) if path.exists() else 1
-                if type(interval) is not int or not 1 <= interval <= 99:
-                    raise ValueError
+                legacy = root / "deathlink.json"
+                interval = json.loads(legacy.read_text("utf-8")) if legacy.exists() else 1
+            if type(interval) is not int or not 1 <= interval <= 99:
+                raise ValueError
         except (OSError, ValueError):
-            self.output("Check the game profile or set /deaths_before_sending 1 to restore the default.")
+            self.output("Check the game profile or set /deaths_before_sending 1.")
             return False
-        self.output(f"Deaths Before Sending: {interval}. This applies in rooms with DeathLink enabled.")
+        self.output(f"Deaths Before Sending: {interval}. Applies to this slot when DeathLink is enabled.")
         return True
 
     def _cmd_launch(self) -> bool:
@@ -187,7 +197,7 @@ class DarkAgesContext(CommonContext):
     game = GAME
     tags = CommonContext.tags | {"TextOnly"}
     items_handling = 0b111
-    want_slot_data = False
+    room_death_interval: int | None = None
     command_processor = DarkAgesCommandProcessor
     listener: asyncio.Task[None] | None = None
     discovery: tuple[Path, os.stat_result, int, str] | None = None
@@ -236,7 +246,10 @@ class DarkAgesContext(CommonContext):
         await self.send_connect()
 
     def on_package(self, cmd: str, args: dict) -> None:
-        if cmd != "Connected" or self.listening():
+        if cmd != "Connected":
+            return
+        self.room_death_interval = args.get("slot_data", {}).get("deaths_before_sending")
+        if self.listening():
             return
         self.stop_listener()
         try:
