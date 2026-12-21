@@ -635,7 +635,7 @@
           "quest": "quest_unlockable_weapon_rail_spike_gun_blackjack",
           "stat": "STAT_WEAPON_ACQUIRED_RAIL_SPIKE_GUN_BLACKJACK",
           "mastery": {
-            "id": 51102103, "scout": ["ui/challenges/weapon_mastery_blackjack_title"],
+            "id": 51102103, "scout": ["ui/challenges/weapon_mastery_blackjack_title", "ui/challenges/weapon_mastery_blackjack_desc"],
             "name": "Mastery Challenge - Shredder",
             "category": "Mastery Challenge",
             "quest": "quest_unlockable_weapon_rail_spike_gun_blackjack_mastery",
@@ -729,7 +729,7 @@
           "quest": "quest_unlockable_weapon_plasma_rifle_accelerator",
           "stat": "STAT_WEAPON_ACQUIRED_PLASMA_RIFLE_ACCELERATOR",
           "mastery": {
-            "id": 51102105, "scout": ["ui/challenges/weapon_mastery_accelerator_title"],
+            "id": 51102105, "scout": ["ui/challenges/weapon_mastery_accelerator_title", "ui/challenges/weapon_mastery_accelerator_desc"],
             "name": "Mastery Challenge - Accelerator",
             "category": "Mastery Challenge",
             "quest": "quest_unlockable_weapon_plasma_rifle_accelerator_mastery",
@@ -785,7 +785,7 @@
           "quest": "quest_unlockable_weapon_plasma_rifle_twin_barrel",
           "stat": "STAT_WEAPON_ACQUIRED_PLASMA_RIFLE_TWIN_BARREL",
           "mastery": {
-            "id": 51102106, "scout": ["ui/challenges/weapon_mastery_twin_barrel_title"],
+            "id": 51102106, "scout": ["ui/challenges/weapon_mastery_twin_barrel_title", "ui/challenges/weapon_mastery_twin_barrel_desc"],
             "name": "Mastery Challenge - Cycler",
             "category": "Mastery Challenge",
             "quest": "quest_unlockable_weapon_plasma_rifle_twin_barrel_mastery",
@@ -869,7 +869,7 @@
           "quest": "quest_unlockable_weapon_skullcrusher_pulverizer",
           "stat": "STAT_WEAPON_ACQUIRED_SKULLCRUSHER_PULVERIZER",
           "mastery": {
-            "id": 51102108, "scout": ["ui/challenges/weapon_mastery_pulverizer_title"],
+            "id": 51102108, "scout": ["ui/challenges/weapon_mastery_pulverizer_title", "ui/challenges/weapon_mastery_pulverizer_desc_alt"],
             "name": "Mastery Challenge - Pulverizer",
             "category": "Mastery Challenge",
             "quest": "quest_unlockable_weapon_skullcrusher_pulverizer_mastery",
@@ -915,7 +915,7 @@
           "quest": "quest_unlockable_weapon_launcher_rocket",
           "stat": "STAT_WEAPON_ACQUIRED_LAUNCHER_ROCKET",
           "mastery": {
-            "id": 51102109, "scout": ["ui/challenges/weapon_mastery_rocket_title"],
+            "id": 51102109, "scout": ["ui/challenges/weapon_mastery_rocket_title", "ui/challenges/weapon_mastery_rocket_desc"],
             "name": "Mastery Challenge - Rocket Launcher",
             "category": "Mastery Challenge",
             "quest": "quest_unlockable_weapon_launcher_rocket_mastery",
@@ -961,7 +961,7 @@
           "quest": "quest_unlockable_weapon_launcher_grenade",
           "stat": "STAT_WEAPON_ACQUIRED_LAUNCHER_GRENADE",
           "mastery": {
-            "id": 51102110, "scout": ["ui/challenges/weapon_mastery_grenade_title"],
+            "id": 51102110, "scout": ["ui/challenges/weapon_mastery_grenade_title", "ui/challenges/weapon_mastery_grenade_desc"],
             "name": "Mastery Challenge - Grenade Launcher",
             "category": "Mastery Challenge",
             "quest": "quest_unlockable_weapon_launcher_grenade_mastery",
