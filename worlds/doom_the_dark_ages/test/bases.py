@@ -52,9 +52,9 @@ class DarkAgesTestBase(WorldTestBase):
             for index, chapter in enumerate(route):
                 self.assertFalse(self.multiworld.has_beaten_game(state, self.player))
                 self.assertEqual([n for n in route[index:] if regions[n].can_reach(state)], [chapter])
-                if chapter in (1, 2):
+                if catalog.chapters[chapter - 1].get("slayer"):
                     event = self.world.get_location(regions[chapter].name + " Complete")
-                    if not index:
+                    if not index and chapter in (1, 2):
                         mode = self.world.options.logic_difficulty
                         if split:
                             ready = mode == "nightmare" or (chapter == 1 and mode == "ultra_violence")

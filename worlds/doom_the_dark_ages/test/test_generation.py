@@ -86,7 +86,8 @@ class TestExtraRewards(bases.DarkAgesTestBase):
 
 class TestHebethStart(bases.DarkAgesTestBase):
     options: ClassVar = {
-        "chapter_order": "random_order", "split_shield_saw_capabilities": True, "extra_resources": 0,
+        "chapter_order": "linear", "chapter_count": 6, "chapter_pool": ["2", "3", "4", "5", "6", "7"],
+        "split_shield_saw_capabilities": True, "extra_resources": 0,
     }
 
     def test_shield_damage_and_saw(self) -> None:
