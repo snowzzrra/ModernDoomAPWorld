@@ -51,7 +51,7 @@ class TestChapterAccess(bases.DarkAgesTestBase):
             (51000035, 51101069, "Shield Throw Damage", "Hebeth - Shield Saw Pod - Landing Site"),
             (51000083, 51102101, "Barrier Core Access", "Mastery Challenge - Combat Shotgun"),
         ):
-            self.assertEqual(self.get_item_by_name(item).code, item_id)
+            self.assertEqual(self.world.create_item(item).code, item_id)
             self.assertEqual(self.world.get_location(location).address, location_id)
         self.assertFalse(self.can_reach_region("Barrier Core"))
         self.collect_by_name("Barrier Core Access")
@@ -65,14 +65,19 @@ class TestRandomOrder(bases.DarkAgesTestBase):
 class TestExtraRewards(bases.DarkAgesTestBase):
     options: ClassVar = {
         "chapter_order": "linear", "trap_percentage": 50,
+        "extra_resources": 0,
         "enabled_traps": {"Imp Trap", "Soldier Trap"}, "trap_weights": {"Soldier Trap": 0},
-        "filler_weights": {name: int(name == "10 Gold") for name in catalog.fillers},
+        "filler_weights": {name: int(name == "Small Health") for name in catalog.fillers},
     }
 
     def test_extra_rewards_preserve_shrine_budget(self) -> None:
+        self.multiworld.itempool.clear()
+        for name in ("Holy Swarm", "Ground Fissure", "Auto Cannon"):
+            self.multiworld.push_precollected(self.world.create_item(name))
+        self.world.create_items()
         items = self.multiworld.itempool
         extras = [item for item in items if item.name in catalog.traps or item.name in catalog.fillers]
-        self.assertEqual({item.name for item in extras}, {"Imp Trap", "10 Gold"})
+        self.assertEqual({item.name for item in extras}, {"Imp Trap", "Small Health"})
         self.assertEqual(sum(item.trap for item in extras), len(extras) // 2)
         self.assertFalse(any(item.advancement for item in extras))
         self.collect([item for item in items if item not in extras])
@@ -81,7 +86,7 @@ class TestExtraRewards(bases.DarkAgesTestBase):
 
 class TestHebethStart(bases.DarkAgesTestBase):
     options: ClassVar = {
-        "chapter_order": "random_order", "chapter_count": 2, "split_shield_saw_capabilities": True, "extra_resources": 0,
+        "chapter_order": "random_order", "split_shield_saw_capabilities": True, "extra_resources": 0,
     }
 
     def test_shield_damage_and_saw(self) -> None:

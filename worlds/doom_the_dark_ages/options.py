@@ -24,14 +24,14 @@ class ChapterCount(Range):
     """Total chapters including the goal and a chapter with a Sentinel Shrine.
     The count adjusts to fit your pool, required chapters and the Shrine."""
     display_name = "Chapter Count"
-    range_start = 2
+    range_start = 6
     range_end = len(catalog.campaign["chapters"])
     default = range_end
 
 
 class ChapterPool(OptionSet):
     """List eligible chapters by name or number. Leave a chapter out to exclude it.
-    Include Hebeth for the Shrine. The goal, Barrier Core, is always included."""
+    Include a Sentinel Shrine before the goal. The last published chapter is always included."""
     display_name = "Chapter Pool"
     valid_keys = tuple(ch["name"] for ch in catalog.chapters)
     default = valid_keys
@@ -125,17 +125,8 @@ class AddSecretKeysToPool(Toggle):
     display_name = "Add Secret Keys to Pool"
 
 
-class GoldPileChecks(Choice):
-    """Grouped sends one check after you collect every small Gold pile in an area.
-    Individual sends one per pile. Medium piles and chests always count separately."""
-    display_name = "Gold Pile Checks"
-    option_grouped = 0
-    option_individual = 1
-    default = option_grouped
-
-
 class LogicDifficulty(Choice):
-    """This only sets how much gear the randomizer expects for each Slayer chapter and the Hebeth Commander.
+    """This only sets how much gear the randomizer expects for Slayer chapters and Demonic Essences.
     Easier settings expect more gear. Nightmare requires only the essentials.
     Choose your actual difficulty in the game and customize it at any time.
     """
@@ -225,7 +216,7 @@ class MasteryProgression(DefaultOnToggle):
 
 
 class MissionChallengeProgression(DefaultOnToggle):
-    """Allow progression items on Mission Challenges. These start in chapter 4."""
+    """Allow progression items on Mission Challenges."""
     display_name = "Mission Challenge Progression"
 
 
@@ -309,7 +300,6 @@ class DarkAgesOptions(PerGameCommonOptions):
     split_shield_saw_capabilities: SplitShieldSawCapabilities
     early_shield_block: EarlyShieldBlock
     add_secret_keys_to_pool: AddSecretKeysToPool
-    gold_pile_checks: GoldPileChecks
     currency_distribution: CurrencyDistribution
     extra_resources: ExtraResources
     useful_shrine_rewards: UsefulShrineRewards
@@ -334,7 +324,7 @@ option_groups = [
                              RouteBalance, StartingChapters, GoalChapterAsItem]),
     OptionGroup("Equipment", [StartingWeaponClass, StartingMelee, FirstBuild, SplitShieldSawCapabilities,
                               EarlyShieldBlock, AddSecretKeysToPool]),
-    OptionGroup("Shrine and Challenges", [GoldPileChecks, CurrencyDistribution, ExtraResources, UsefulShrineRewards,
+    OptionGroup("Shrine and Challenges", [CurrencyDistribution, ExtraResources, UsefulShrineRewards,
                                           UsefulMasteryRewards, MasteryRequirements, MasteryProgression,
                                           MissionChallengeProgression]),
     OptionGroup("Items and Traps", [MaxLifeSigils, ResourceProfile, FillerWeights, TrapPercentage, TrapSafety,

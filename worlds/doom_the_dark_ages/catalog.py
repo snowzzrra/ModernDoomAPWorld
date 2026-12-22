@@ -24,7 +24,6 @@ class ItemData(Entry):
 
 class Pack(ItemData):
     amount: int
-    grouped: NotRequired[bool]
 
 
 class Currency(TypedDict):
@@ -34,7 +33,6 @@ class Currency(TypedDict):
 
 class Check(Entry):
     category: str
-    members: NotRequired[list[int]]
     reward: NotRequired[str]
     requires: NotRequired[list[str]]
     physical: NotRequired[dict[str, int]]
@@ -59,7 +57,8 @@ class Chapter(TypedDict):
     name: str
     access: ItemData
     locations: list[Check]
-    gold_groups: NotRequired[list[Check]]
+    rating: NotRequired[int]
+    route_type: NotRequired[str]
     slayer: NotRequired[bool]
     shrines: NotRequired[list[str]]
 
@@ -67,6 +66,7 @@ class Chapter(TypedDict):
 class Campaign(TypedDict):
     key: str
     published_through: int
+    content_version: str
     items: list[ItemData]
     currencies: list[Currency]
     chapters: list[Chapter]
@@ -80,7 +80,6 @@ currencies = {currency["name"]: currency["packs"] for currency in campaign["curr
 budget: Counter[str] = Counter()
 items: dict[str, ItemData] = {it["name"]: it for it in campaign["items"]}
 locations: dict[str, Check] = {}
-individual_piles: set[int] = set()
 location_groups: dict[str, set[str]] = defaultdict(set)
 shop_checks: list[Level] = []
 masteries: list[Check] = []
@@ -101,13 +100,7 @@ for packs in currencies.values():
 for chapter in chapters:
     access = chapter["access"]
     items[access["name"]] = access
-    groups = chapter.get("gold_groups", [])
-    piles = {loc["id"]: loc for loc in chapter["locations"]}
-    for group in groups:
-        members = group["members"]
-        individual_piles.update(members)
-        group["physical"] = {"Gold": sum(piles.pop(i)["physical"]["Gold"] for i in members)}
-    for check in [*chapter["locations"], *groups]:
+    for check in chapter["locations"]:
         name = check["name"]
         locations[name] = check
         location_groups[chapter["name"]].add(name)

@@ -63,7 +63,7 @@ class DoomTheDarkAgesWeb(WebWorld):
 
 
 class DoomTheDarkAgesWorld(World):
-    """Explore the Sentinel homeworld, trade at the Shrine and defend the Barrier Core."""
+    """Explore the Sentinel homeworld, trade at the Shrine and complete the campaign."""
 
     game = GAME
     web = DoomTheDarkAgesWeb()
@@ -90,7 +90,9 @@ class DoomTheDarkAgesWorld(World):
         self.starts = selected[:1]
         self.locked = []
         if order == "chapter_access":
-            self.starts = self.random.sample(selected, min(self.options.starting_chapters.value, len(selected)))
+            first = self.random.choice([ch for ch in selected if ch.get("slayer")])
+            others = [ch for ch in selected if ch != first]
+            self.starts = [first, *self.random.sample(others, min(self.options.starting_chapters.value - 1, len(others)))]
             self.locked = [ch for ch in selected if ch not in self.starts]
             if self.goal_as_item:
                 self.locked.append(goal)
@@ -123,13 +125,8 @@ class DoomTheDarkAgesWorld(World):
                 self.push_precollected(self.create_item(name))
 
     def chapter_checks(self, chapter: catalog.Chapter) -> list[catalog.Check]:
-        grouped = self.options.gold_pile_checks == "grouped"
-        checks = [check for check in chapter["locations"]
-                  if (self.options.add_secret_keys_to_pool or check["category"] != "Secret Key")
-                  and not (grouped and check["id"] in catalog.individual_piles)]
-        if grouped:
-            checks.extend(chapter.get("gold_groups", []))
-        return checks
+        return [check for check in chapter["locations"]
+                if self.options.add_secret_keys_to_pool or check["category"] != "Secret Key"]
 
     def create_regions(self) -> None:
         def region(name: str, checks: Sequence[catalog.Check] = ()) -> Region:
@@ -267,9 +264,7 @@ class DoomTheDarkAgesWorld(World):
 
     def fill_slot_data(self) -> dict[str, Any]:
         return {
-            "world_version": self.world_version.as_simple_string(),
-            "mission_complete_checks": True,
-            "gold_pile_checks": self.options.gold_pile_checks.current_key,
+            "world_version": catalog.campaign["content_version"],
             "campaign": catalog.campaign["key"],
             "chapter_order": self.options.chapter_order.current_key,
             "chapters": [chapter["number"] for chapter in self.route],

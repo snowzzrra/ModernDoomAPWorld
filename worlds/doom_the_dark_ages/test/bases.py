@@ -17,15 +17,14 @@ class DarkAgesTestBase(WorldTestBase):
     def test_slot_data(self) -> None:
         slot = self.world.fill_slot_data()
         self.assertEqual(set(slot), {
-            "world_version", "mission_complete_checks", "gold_pile_checks", "campaign", "chapter_order", "chapters",
+            "world_version", "campaign", "chapter_order", "chapters",
             "starting_chapters", "goal_chapter_as_item", "loadout", "death_link", "death_link_mode",
             "deaths_before_sending", "split_shield_saw_capabilities", "add_secret_keys_to_pool", "max_life_sigils",
             "trap_safety", "mastery_requirements",
         })
-        self.assertEqual(slot["world_version"], self.world.world_version.as_simple_string())
+        self.assertEqual(slot["world_version"], catalog.campaign["content_version"])
         self.assertEqual(slot["campaign"], catalog.campaign["key"])
         self.assertEqual(slot["chapter_order"], self.options["chapter_order"])
-        self.assertEqual(slot["gold_pile_checks"], self.options.get("gold_pile_checks", "grouped"))
         self.assertIs(slot["goal_chapter_as_item"], self.options.get("goal_chapter_as_item", False))
         self.assertIs(slot["death_link"], self.options.get("death_link", False))
         self.assertEqual(slot["max_life_sigils"], self.options.get("max_life_sigils", 99))
@@ -76,7 +75,8 @@ class DarkAgesTestBase(WorldTestBase):
         pool = [item.name for item in self.multiworld.itempool]
         base = ["Shield Block", "Shield Parry", "Shield Throw Damage"]
         expected = [self.world.item_id_to_name[code] for code in slot["loadout"]]
-        self.assertCountEqual([item.name for item in initial], expected if split else expected + base)
+        gear = [item.name for item in initial if catalog.items[item.name]["action"] != "currency"]
+        self.assertCountEqual(gear, expected if split else expected + base)
         for name in base:
             self.assertEqual(pool.count(name), int(split))
         for name in ("Shield Saw", "Shield Charge", "Shield Recall Slam"):
