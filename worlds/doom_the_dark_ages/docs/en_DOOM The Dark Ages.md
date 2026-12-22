@@ -21,10 +21,11 @@ to keep it even at count two. Required chapters must be in the pool.
 **Route Balance** spaces out long and vehicle chapters in Random Order.
 Only Barrier Core fits either group in this release.
 
-**Logic Difficulty** sets the Combat Rating for Slayer chapter clears and the Hebeth commander.
+**Intended Logic Difficulty** sets the Combat Rating for Slayer chapter clears and the Hebeth commander.
 Starting equipment scores 23, or 15 with **Split Shield Saw Capabilities** enabled.
-Standard expects 15 for Village of Khalim and 19 for Hebeth.
-Relaxed adds 8. Both add 4 outside your starting chapters. Expert skips the rating check.
+Ultra-Violence, the default, expects 15 for Village of Khalim and 19 for Hebeth.
+Hurt Me Plenty adds 4 and Aspiring Slayer adds 8. All three add 4 outside your starting
+chapters. Nightmare skips the rating check.
 Shield Block, each capacity level and each additional weapon class give 4 points.
 Extra melee weapons and other usable shield abilities give 2 each.
 Pick your difficulty and modifiers in the game. Tutorials stay off during the AP session.
@@ -63,13 +64,14 @@ Original, Half or Quarter, rounded up. For example, 150 becomes 75 or 38.
 
 **Useful Shrine Rewards** and **Useful Mastery Rewards** reserve a percentage
 of checks for useful or progression items, rounded up. Excluded checks stay
-excluded. Turn off **Mastery Progression** or **Mission Challenge Progression**
+excluded. They default to 75% and 50%. Turn off **Mastery Progression** or **Mission Challenge Progression**
 to keep progression items out of those checks. Mission Challenges start in chapter 4.
 
 The generator reserves the full Shrine budget before rolling extra rewards.
 **Currency Distribution** defaults to Concentrated. Balanced and Scattered
-use more checks for smaller packs. **Resource Profile** defaults to Balanced.
-Lean favors small refills and single ammo types. Generous favors larger
+use more checks for smaller packs. **Extra Resources** adds 20% on top of the
+Shrine budget by default. **Resource Profile** defaults to Balanced.
+Lean favors small refills and Adaptive Ammo Cache. Generous favors larger
 refills, power-ups and extra lives. **Filler Weights** overrides the profile.
 **10 Gold**, **Gold Pouch (25 Gold)** and **Gold Pouch (50 Gold)** are filler.
 **Royal Treasury (100 Gold)** is useful. All four add spending money.
@@ -90,9 +92,9 @@ Use **Filler Weights** and **Trap Weights** to adjust frequency. Zero excludes a
 **DeathLink** shares deaths while you control the Slayer on regular difficulties.
 Soft lets a life sigil protect you. Hardcore bypasses life sigils.
 DeathLink stays off in Pandemonium, Ultra-Nightmare and the Atlan.
-In the client, use `/deaths_before_sending 3` to send one DeathLink every
-three local deaths. The default is one. The HUD shows checks found and
-deaths left before the next send.
+**Deaths Before Sending** sends one DeathLink every so many local deaths. The default is one.
+Use `/deaths_before_sending 3` in the client to change it during play. The HUD shows
+checks found in your chapter and deaths left before the next send.
 
 ## Install and play
 
