@@ -198,6 +198,7 @@ class DarkAgesContext(CommonContext):
     tags = CommonContext.tags | {"TextOnly"}
     items_handling = 0b111
     room_death_interval: int | None = None
+    playtest_token: str | None = None
     command_processor = DarkAgesCommandProcessor
     listener: asyncio.Task[None] | None = None
     discovery: tuple[Path, os.stat_result, int, str] | None = None
@@ -308,6 +309,7 @@ class DarkAgesContext(CommonContext):
                     "seed": self.server_seed_name,
                     "team": self.team,
                     "player": self.slot,
+                    **({"playtest": self.playtest_token} if self.playtest_token else {}),
                 }).encode()
                 writer.write(hmac.digest(key, proof + payload, "sha256") + payload)
                 await writer.drain()
