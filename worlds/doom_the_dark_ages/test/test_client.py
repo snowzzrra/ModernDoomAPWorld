@@ -30,7 +30,7 @@ class TestConnectionFile(unittest.IsolatedAsyncioTestCase):
 
     async def connect(self) -> None:
         await process_server_cmd(self.ctx, {
-            "cmd": "Connected", "team": 0, "slot": 1,
+            "cmd": "Connected", "team": 0, "slot": 1, "slot_data": {"deaths_before_sending": 1},
             "slot_info": {"1": NetworkSlot("Atlan", client.GAME, SlotType.player)},
             "players": [], "missing_locations": [], "checked_locations": [],
         })

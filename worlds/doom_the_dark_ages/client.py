@@ -163,14 +163,11 @@ class DarkAgesCommandProcessor(ClientCommandProcessor):
                 write_json(path, interval)
             elif path.exists():
                 interval = json.loads(path.read_text("utf-8"))
-            elif self.ctx.room_death_interval is not None:
-                interval = self.ctx.room_death_interval
             else:
-                legacy = root / "deathlink.json"
-                interval = json.loads(legacy.read_text("utf-8")) if legacy.exists() else 1
+                interval = self.ctx.room_options["deaths_before_sending"]
             if type(interval) is not int or not 1 <= interval <= 99:
                 raise ValueError
-        except (OSError, ValueError):
+        except (OSError, ValueError, KeyError):
             self.output("Check the game profile or set /deaths_before_sending 1.")
             return False
         self.output(f"Deaths Before Sending: {interval}. Applies to this slot when DeathLink is enabled.")
@@ -197,8 +194,7 @@ class DarkAgesContext(CommonContext):
     game = GAME
     tags = CommonContext.tags | {"TextOnly"}
     items_handling = 0b111
-    room_death_interval: int | None = None
-    playtest_token: str | None = None
+    room_options: dict
     command_processor = DarkAgesCommandProcessor
     listener: asyncio.Task[None] | None = None
     discovery: tuple[Path, os.stat_result, int, str] | None = None
@@ -249,7 +245,7 @@ class DarkAgesContext(CommonContext):
     def on_package(self, cmd: str, args: dict) -> None:
         if cmd != "Connected":
             return
-        self.room_death_interval = args.get("slot_data", {}).get("deaths_before_sending")
+        self.room_options = args["slot_data"]
         if self.listening():
             return
         self.stop_listener()
@@ -291,6 +287,16 @@ class DarkAgesContext(CommonContext):
         return bool(self.listener and not self.listener.done() and self.server
                     and not self.server.socket.closed and self.slot is not None and self.owns_address())
 
+    def connection_details(self) -> dict:
+        return {
+            "server": server_url(self.server_address or ""),
+            "slot": self.auth,
+            "password": self.password or "",
+            "seed": self.server_seed_name,
+            "team": self.team,
+            "player": self.slot,
+        }
+
     async def listen(self, sock: socket.socket, key: bytes, port: int) -> None:
         owner = asyncio.current_task()
 
@@ -302,15 +308,7 @@ class DarkAgesContext(CommonContext):
                 expected = hmac.digest(key, nonce + port.to_bytes(2, "big"), "sha256")
                 if not hmac.compare_digest(proof, expected) or self.listener is not owner or not self.listening():
                     return
-                payload = json.dumps({
-                    "server": server_url(self.server_address or ""),
-                    "slot": self.auth,
-                    "password": self.password or "",
-                    "seed": self.server_seed_name,
-                    "team": self.team,
-                    "player": self.slot,
-                    **({"playtest": self.playtest_token} if self.playtest_token else {}),
-                }).encode()
+                payload = json.dumps(self.connection_details()).encode()
                 writer.write(hmac.digest(key, proof + payload, "sha256") + payload)
                 await writer.drain()
             except (OSError, ValueError, asyncio.IncompleteReadError, asyncio.TimeoutError):
