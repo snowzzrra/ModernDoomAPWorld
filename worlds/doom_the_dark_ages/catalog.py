@@ -36,6 +36,7 @@ class Check(Entry):
     reward: NotRequired[str]
     requires: NotRequired[list[str]]
     physical: NotRequired[dict[str, int]]
+    funds: NotRequired[dict[str, int]]
     collect: NotRequired[dict[str, int]]
     needs_secret_key: NotRequired[bool]
 

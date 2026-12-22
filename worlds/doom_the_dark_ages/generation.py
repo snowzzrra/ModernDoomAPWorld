@@ -109,6 +109,12 @@ def shrine_funds(world: DoomTheDarkAgesWorld, initial: Counter[str], slots: int,
 def currency_packs(world: DoomTheDarkAgesWorld, initial: Counter[str], slots: int, percent: int) -> Counter[str]:
     funds: Counter[str] = Counter()
     splits = []
+    rewards: Counter[str] = Counter()
+    for chapter in world.route:
+        for check in world.chapter_checks(chapter):
+            rewards.update(check.get("funds", {}))
+            if check["category"] == "Ruby":
+                rewards.update(check["physical"])
     for unit, packs in catalog.currencies.items():
         credit = sum(initial[pack["name"]] * pack["amount"] for pack in packs)
         sizes = sorted(packs, key=lambda pack: -pack["amount"])
@@ -116,9 +122,13 @@ def currency_packs(world: DoomTheDarkAgesWorld, initial: Counter[str], slots: in
         quantum = sizes[-1]["amount"]
         bonus = ceil(budget * percent / (100 * quantum)) * quantum
         remaining = max(0, budget + bonus - credit)
+        # keep map and challenge rewards inside the Shrine budget
+        singles = min(remaining, rewards[unit]) // quantum
+        remaining -= singles * quantum
         for pack in sizes:
             count, remaining = divmod(remaining, pack["amount"])
             funds[pack["name"]] = count
+        funds[sizes[-1]["name"]] += singles
         if remaining:
             raise OptionError(f"Cannot supply the remaining {remaining} {unit} for {world.player_name}'s Shrine.")
         for i, large in enumerate(sizes):
