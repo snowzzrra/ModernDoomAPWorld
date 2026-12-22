@@ -44,22 +44,23 @@ class PhysicalCollection(Rule["DoomTheDarkAgesWorld"], game=catalog.GAME):
     sources: tuple[str, ...]
 
     def _instantiate(self, world: DoomTheDarkAgesWorld) -> Rule.Resolved:
-        return self.Resolved(self.challenge, tuple(self.sources), player=world.player)
+        sources = tuple((name, tuple(sorted(requirements(world, name)))) for name in self.sources)
+        return self.Resolved(self.challenge, sources, player=world.player)
 
     class Resolved(Rule.Resolved):
         challenge: str
-        sources: tuple[str, ...]
+        sources: tuple[tuple[str, tuple[str, ...]], ...]
 
         def _evaluate(self, state: CollectionState) -> bool:
             # challenges count the original pickups, regardless of their AP rewards
             totals: Counter[str] = Counter()
-            for name in self.sources:
-                if state.has_all(catalog.requirements[name], self.player):
+            for name, items in self.sources:
+                if state.has_all(items, self.player):
                     totals.update(catalog.locations[name]["physical"])
             return all(totals[key] >= count for key, count in catalog.locations[self.challenge]["collect"].items())
 
         def item_dependencies(self) -> dict[str, set[int]]:
-            return {item: {id(self)} for name in self.sources for item in catalog.requirements[name]}
+            return {item: {id(self)} for _, items in self.sources for item in items}
 
 
 def combat_rating(state: CollectionState, player: int) -> int:
@@ -99,9 +100,18 @@ def rating_target(world: DoomTheDarkAgesWorld, chapter: catalog.Chapter) -> int:
     mode = world.options.logic_difficulty.current_key
     if mode == "nightmare" or not chapter.get("slayer"):
         return 0
-    base = {1: 15, 2: 19}[chapter["number"]]
+    base = chapter["rating"]
     extra = {"aspiring_slayer": 8, "hurt_me_plenty": 4, "ultra_violence": 0}[mode]
     return base + (0 if chapter in world.starts else 4) + extra
+
+
+def requirements(world: DoomTheDarkAgesWorld, name: str) -> set[str]:
+    required = catalog.requirements[name]
+    if not world.options.add_secret_keys_to_pool:
+        required = required - catalog.secret_keys
+    if not world.options.split_shield_saw_capabilities:
+        required = required.difference(catalog.shield_capabilities)
+    return required
 
 
 def set_rules(world: DoomTheDarkAgesWorld) -> None:
@@ -119,24 +129,19 @@ def set_rules(world: DoomTheDarkAgesWorld) -> None:
 
         target = rating_target(world, chapter)
         readiness: Rule = CombatRating(target) if target else HasAll()
-        if target:
-            world.set_rule(world.get_location(cleared(chapter)), readiness)
 
         checks = world.chapter_checks(chapter)
         for check in checks:
             name = check["name"]
-            required = catalog.requirements[name]
-            if not world.options.add_secret_keys_to_pool:
-                required = required - catalog.secret_keys
-            if not world.options.split_shield_saw_capabilities:
-                required = required.difference(catalog.shield_capabilities)
-            rule: Rule = HasAll(*sorted(required))
+            rule: Rule = HasAll(*sorted(requirements(world, name)))
             if check["category"] in {"Essence", "Mission Complete"}:
                 rule &= readiness
             if check.get("collect"):
                 sources = tuple(source["name"] for source in checks if "physical" in source)
                 rule &= PhysicalCollection(name, sources)
             world.set_rule(world.get_location(name), rule)
+            if check["category"] == "Mission Complete":
+                world.set_rule(world.get_location(cleared(chapter)), rule)
 
     for tree in catalog.campaign["shop"]:
         rule = HasAll(*sorted(catalog.required_items([tree["base"]])))
