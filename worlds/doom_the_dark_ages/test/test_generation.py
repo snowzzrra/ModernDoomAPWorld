@@ -86,7 +86,7 @@ class TestExtraRewards(bases.DarkAgesTestBase):
 
 class TestHebethStart(bases.DarkAgesTestBase):
     options: ClassVar = {
-        "chapter_order": "linear", "chapter_count": 6, "chapter_pool": ["2", "3", "4", "5", "6", "7"],
+        "chapter_order": "linear", "chapter_count": 6, "chapter_pool": ["2", "3", "4", "5", "6"],
         "split_shield_saw_capabilities": True, "extra_resources": 0,
     }
 
