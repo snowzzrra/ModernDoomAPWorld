@@ -113,7 +113,7 @@ def currency_packs(world: DoomTheDarkAgesWorld, initial: Counter[str], slots: in
     for chapter in world.route:
         for check in world.chapter_checks(chapter):
             rewards.update(check.get("funds", {}))
-            if check["category"] == "Ruby":
+            if check["category"] in {"Ruby", "Wraithstone"}:
                 rewards.update(check["physical"])
     for unit, packs in catalog.currencies.items():
         credit = sum(initial[pack["name"]] * pack["amount"] for pack in packs)
